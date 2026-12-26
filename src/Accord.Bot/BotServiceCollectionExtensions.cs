@@ -43,7 +43,7 @@ public static class BotServiceCollectionExtensions
             .AddParser<TimeSpanParser>()
             .AddAutocompleteProvider<DiagnosticAutocompleteProvider>();
 
-        services
+        var commands = services
             .AddPagination()
             .AddCommandTree()
             .WithCommandGroup<ParticipationCommandGroup>()
@@ -71,6 +71,9 @@ public static class BotServiceCollectionExtensions
             .WithCommandGroup<ChangelogCommandGroup>()
             .WithCommandGroup<HelpForumCommandGroup>()
             .WithCommandGroup<RssCommandGroup>();
+
+        if (discordConfiguration.GetValue<bool>("ModMailEnabled"))
+            commands.WithCommandGroup<ModMailCommandGroup>();
 
         services
             .AddScoped<IPermissionUserProvider, PermissionUserFactory>()

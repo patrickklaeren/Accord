@@ -37,6 +37,8 @@ var discordCdnBaseUrl = builder.AddParameter(
     name: "discord-cdn-base-url",
     secret: false);
 
+var modMailEnabled = builder.AddParameter("modmail-enabled");
+
 var shlinkApiKey = builder.AddParameter(
     name: "shlink-api-key",
     secret: true)
@@ -91,6 +93,7 @@ var app = builder
     .WithEnvironment("Discord__ClientSecret", discordClientSecret)
     .WithEnvironment("Discord__GuildId", discordGuildId)
     .WithEnvironment("Discord__CdnBaseUrl", discordCdnBaseUrl)
+    .WithEnvironment("Discord__ModMailEnabled", modMailEnabled)
     .WithEnvironment("AppBaseUrl", appBaseUrl)
     .WithEnvironment("ReplBaseUrl", repl.GetEndpoint("http"))
     .WithEnvironment("PasteBaseUrl", paste.GetEndpoint("http"))
