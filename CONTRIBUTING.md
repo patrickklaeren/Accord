@@ -42,9 +42,15 @@ Start via `Accord.AppHost`. This will apply migrations automatically via Entity 
 
 ### AppHost parameters
 
-Optional parameter values are defined under `Parameters` in `src/Accord.AppHost/appsettings.json`. User secrets, environment-specific settings, environment variables, and command-line arguments can override them through normal .NET configuration.
+The `Parameters` section in `src/Accord.AppHost/appsettings.json` supplies application defaults. Override them with user secrets or environment variables such as `Parameters__ollama_model`. Keep secrets out of the JSON file. The web app keeps its logging and allowed hosts in `src/Accord.Web/appsettings.json`.
 
-For example, set `Parameters:ollama-base-url` in development secrets to the Ollama server URL and optionally set `Parameters:ollama-model`. For an AppHost environment variable, use `Parameters__ollama-base-url`. AppHost forwards the resolved values to the web application as `Ollama__BaseUrl` and `Ollama__Model`; those application keys are different from the AppHost parameter keys. When running the web project directly, use `Ollama:BaseUrl` and `Ollama:Model` instead.
+Aspire injects the PostgreSQL connection string as `ConnectionStrings__accord` through the `accord` database reference. When running Accord.Web directly, supply that connection string and the other application settings from the [self-hosting guide](README.md#how-to-self-host) through environment variables or user secrets.
+
+The following integrations are optional.
+
+- Set `Parameters:ollama-base-url` to your Ollama server URL. Accord uses `qwen3:0.6b` unless you set `Parameters:ollama-model`. When running the web project directly, use `Ollama:BaseUrl` and `Ollama:Model`.
+- Set `Parameters:shlink-api-key` before starting the AppHost to run Shlink locally and enable `/shorten`. Published Compose deployments can supply the key at deployment time.
+- Set `Parameters:sentry-dsn` to enable Sentry. You can also set `Parameters:sentry-environment` to override the environment name.
 
 ## Architecture
 

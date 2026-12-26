@@ -35,7 +35,10 @@ using Microsoft.EntityFrameworkCore;
 var builder = WebApplication
     .CreateBuilder(args);
 
-builder.WebHost.UseSentry();
+if (!string.IsNullOrWhiteSpace(builder.Configuration["Sentry:Dsn"]))
+{
+    builder.WebHost.UseSentry();
+}
 
 var accordConfiguration = new AccordConfiguration();
 builder.Configuration.Bind(accordConfiguration);
@@ -106,8 +109,14 @@ builder.Services.AddHttpClient<GodboltApiService>(x =>
 
 builder.Services.AddHttpClient<ShlinkApiService>(x =>
     {
-        x.BaseAddress = new Uri(builder.Configuration["Shlink:BaseUrl"]!);
-        x.DefaultRequestHeaders.Add("X-Api-Key", builder.Configuration["Shlink:ApiKey"]);
+        var apiKey = builder.Configuration["Shlink:ApiKey"];
+        if (!string.IsNullOrWhiteSpace(apiKey)
+            && Uri.TryCreate(builder.Configuration["Shlink:BaseUrl"], UriKind.Absolute, out var baseUrl)
+            && baseUrl.Scheme is "http" or "https")
+        {
+            x.BaseAddress = baseUrl;
+            x.DefaultRequestHeaders.Add("X-Api-Key", apiKey);
+        }
     })
     .AddPolicyHandler(HttpPolicyExtensions.HandleTransientHttpError().WaitAndRetryAsync(2, _ => TimeSpan.FromSeconds(5)));
 

@@ -18,6 +18,11 @@ public class ShlinkApiService(HttpClient httpClient, UserPermissionService userP
             return ServiceResponse.Fail<string>("Missing permission to shorten URL");
         }
 
+        if (httpClient.BaseAddress is null)
+        {
+            return ServiceResponse.Fail<string>("Link shortening is not configured on this server.");
+        }
+
         var request = new ShlinkShortenUrlRequest
         {
             Url = url,

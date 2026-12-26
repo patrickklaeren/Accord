@@ -19,4 +19,10 @@
     <!-- MVC*/API* analyzers ship only in the Web SDK. The Web SDK is included with every .NET SDK. -->
     <None Include="$(MSBuildSDKsPath)\Microsoft.NET.Sdk.Web\analyzers\cs\*.dll" CopyToOutputDirectory="PreserveNewest" LinkBase="analyzers\websdk" />
   </ItemGroup>
+  <!-- The harvester loads these assemblies at runtime. They target a newer Roslyn than the .NET 11 SDK compiler. -->
+  <Target Name="ExcludeHarvestedCodeStyleAnalyzers" BeforeTargets="CoreCompile">
+    <ItemGroup>
+      <Analyzer Remove="$(PkgMicrosoft_CodeAnalysis_CSharp_CodeStyle)\analyzers\dotnet\cs\*.dll" />
+    </ItemGroup>
+  </Target>
 </Project>
