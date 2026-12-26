@@ -83,6 +83,10 @@ This bot is intended for **single-guild** usage.
 
 ## Report to ModMail
 
+Reporting is disabled by default. After configuring Ticket Tool, set `Parameters:modmail-enabled` to `true` in the AppHost or `Discord__ModMailEnabled=true` when hosting Accord directly. Restart Accord to update the Discord command menu.
+
+Each member can send one report every two minutes across all channels. If they try again sooner, only they see when they can retry. The cooldown starts when Accord attempts to send the report and resets when the bot restarts.
+
 Use two Ticket Tool panels so each report opens with the right details. In the Ticket Tool dashboard, select your server and open **Panel Configs**. Keep the original panel connected to the **Create ticket** button in `#report`. Select **Clone** and name the copy **Accord Reports** for right-click reports. Both panels can use the same support team and ticket category. [Panel settings](https://docs.tickettool.xyz/dashboard/panel-configs#clone)
 
 ### Create ticket in `#report`

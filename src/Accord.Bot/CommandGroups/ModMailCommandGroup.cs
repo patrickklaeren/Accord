@@ -18,7 +18,7 @@ namespace Accord.Bot.CommandGroups;
 
 public class ModMailCommandGroup(ICommandContext commandContext, FeedbackService feedbackService,
     IMediator mediator, IDiscordRestChannelAPI channelApi, DiscordConfiguration configuration,
-    JumpLinkHelper jumpLinks, ILogger<ModMailCommandGroup> logger) : AccordCommandGroup
+    JumpLinkHelper jumpLinks, ModMailRateLimiter rateLimiter, ILogger<ModMailCommandGroup> logger) : AccordCommandGroup
 {
     [Command("Report to ModMail"), CommandType(ApplicationCommandType.Message), Ephemeral]
     public async Task<IResult> Report(ulong message)
@@ -38,6 +38,10 @@ public class ModMailCommandGroup(ICommandContext commandContext, FeedbackService
                 : "Several channels have the ModMail flag. Ask a moderator to run `/channel-flag remove type:ModMail` in each extra channel, keeping the private channel Ticket Tool monitors.";
             return await feedbackService.SendContextualAsync(setup, ct: CancellationToken);
         }
+
+        if (!rateLimiter.TryAcquire(context.UserId.Value, out var retryAt))
+            return await feedbackService.SendContextualAsync(
+                $"You can send another report <t:{retryAt.ToUnixTimeSeconds()}:R>.", ct: CancellationToken);
 
         var messageLink = jumpLinks.FromIds(context.ChannelId.Value, message);
         var command = $"{configuration.TicketToolPrefix}new {context.UserId.Value} Reported message: {messageLink}";
