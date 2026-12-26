@@ -41,7 +41,6 @@ public sealed class OllamaService(IHttpClientFactory httpClientFactory, IOptions
     private Uri? GetGenerateEndpoint()
     {
         if (string.IsNullOrWhiteSpace(options.Value.BaseUrl)
-            || string.IsNullOrWhiteSpace(options.Value.Model)
             || !Uri.TryCreate(options.Value.BaseUrl.TrimEnd('/') + "/", UriKind.Absolute, out var baseUri)
             || baseUri.Scheme is not ("http" or "https"))
         {

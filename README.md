@@ -30,13 +30,14 @@ services:
       AppBaseUrl: ${APPBASEURL}
       ReplBaseUrl: ${REPLBASEURL}
       PasteBaseUrl: ${PASTEBASEURL}
-      Discord__ClientSecret: ${DISCORD_CLIENTID}
+      Discord__ClientSecret: ${DISCORD_CLIENTSECRET}
       Discord__ClientId: ${DISCORD_CLIENTID}
       Discord__GuildId: ${DISCORD_GUILDID}
+      Discord__CdnBaseUrl: ${DISCORD_CDNBASEURL}
       Discord__BotToken: ${DISCORD_BOTTOKEN}
-      Shlink__BaseUrl: ${SHLINK_BASEURL}
-      Shlink__APIKey: ${SHLINK_APIKEY}
-      Ollama__BaseUrl: ${OLLAMA_BASEURL}
+      Shlink__BaseUrl: ${SHLINK_BASEURL:-}
+      Shlink__ApiKey: ${SHLINK_APIKEY:-}
+      Ollama__BaseUrl: ${OLLAMA_BASEURL:-}
 ```
 
 Accord can optionally connect to a C# REPL service, via the REPL module. You can self-host this:
@@ -57,11 +58,11 @@ When using the REPL service, Accord also makes use of a "paste service", in this
       - "8088:8088"
 ```
 
-Accord also has a link shortening service via https://github.com/shlinkio/shlink. You can self-host this:
+Accord can use [Shlink](https://github.com/getshlink/shlink) for link shortening. You can self-host it with Docker.
 
 ```yml
   shlink:
-    image: "ghcr.io/shlinkio/shlink:latest"
+    image: "ghcr.io/getshlink/shlink:latest"
     ports:
       - "8080:8080"
 ```
@@ -76,8 +77,11 @@ Accord also has a link shortening service via https://github.com/shlinkio/shlink
 | `Discord__ClientSecret`     | Client secret of your Discord application.                                                                                                                                                                                                                                                            |
 | `Discord__GuildId`          | Guild (server) snowflake ID that the bot will connect to.                                                                                                                                                                                                                                             |
 | `Discord__BotToken`         | Bot token of your Discord application.                                                                                                                                                                                                                                                                |
-| `Shlink__BaseUrl`           | Base URL to the Shlink instance for link shortening. If you do not intend to use this service, set the value to `http://`. Otherwise, configure it to point to the appropriate service endpoint.                                                                                                      |
-| `Shlink__ApiKey`            | API Key generated in your Shlink instance in order for the Rest API to authenticate requests.                                                                                                                                                                                                         |
+| `Discord__CdnBaseUrl`       | Discord CDN base URL for avatars, icons and emoji. Set this when running outside Aspire. The AppHost supplies it from `Parameters:discord-cdn-base-url`. |
+| `Shlink__BaseUrl`           | Optional HTTP or HTTPS URL of your Shlink instance. |
+| `Shlink__ApiKey`            | Optional API key for Shlink. Link shortening requires both the URL and key. |
+| `Sentry__Dsn`               | Optional DSN to enable Sentry error reporting. |
+| `Sentry__Environment`       | Optional environment name for Sentry. |
 
 This bot is intended for **single-guild** usage.
 
@@ -85,7 +89,7 @@ This bot is intended for **single-guild** usage.
 
 Accord can categorise new member messages in its configured guild using Ollama as `Recruitment` (self-promotion or advertising) or `other`.
 
-Set `Ollama__BaseUrl` (or `Ollama:BaseUrl` in configuration) to your Ollama server, for example `http://localhost:11434`. Accord defaults to `qwen3:0.6b`, which must already be available on the Ollama server.
+Set `Ollama__BaseUrl` (or `Ollama:BaseUrl` in configuration) to your Ollama server, for example `http://localhost:11434`. Accord uses `qwen3:0.6b` when `Ollama__Model` is missing or blank. The selected model must already be available on the Ollama server.
 
 An unset or invalid Ollama URL, a disabled option, or a missing run option disables analysis. Ollama failures, timeouts (30 seconds), and invalid classifications are logged and skipped. Analysis uses its own bounded background queue, so it does not delay message logging or existing spam checks. Direct messages, bots, system users, webhooks, and empty messages are excluded. The bot continues to operate without an Ollama endpoint.
 
