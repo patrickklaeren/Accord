@@ -4,19 +4,20 @@ using System.Threading.Tasks;
 using Accord.Bot.Helpers;
 using Accord.Domain.Model;
 using Accord.Services.ChannelFlags;
+using Accord.Services.Messaging;
 using Accord.Services.UserMessages;
-using MediatR;
 using Remora.Discord.API.Abstractions.Rest;
 using Remora.Discord.API.Objects;
 using Remora.Rest.Core;
 
 namespace Accord.Bot.RequestHandlers;
 
-public class CryptoScamAlertHandler(IDiscordRestChannelAPI discordRestChannelApi, IMediator mediator) : IRequestHandler<CryptoScamAlertRequest>
+[RegisterTransient]
+public class CryptoScamAlertHandler(IDiscordRestChannelAPI discordRestChannelApi, IDispatcher dispatcher) : IRequestHandler<CryptoScamAlertRequest>
 {
     public async Task Handle(CryptoScamAlertRequest request, CancellationToken cancellationToken)
     {
-        var channelsToPostTo = await mediator.Send(new GetChannelsWithFlagRequest(ChannelFlagType.RaidLogs), cancellationToken);
+        var channelsToPostTo = await dispatcher.Send(new GetChannelsWithFlagRequest(ChannelFlagType.RaidLogs), cancellationToken);
 
         var handle = DiscordFormatter.UserIdToMention(request.DiscordUserId);
         var embed = new Embed(Title: $"🤖 Possible scam posted by {handle}",

@@ -5,10 +5,10 @@ using System.Threading.Tasks;
 using Accord.Bot.Helpers;
 using Accord.Domain.Model;
 using Accord.Services;
+using Accord.Services.Messaging;
 using Accord.Services.UserHistories;
 using Accord.Services.Users;
 using Humanizer;
-using MediatR;
 using Remora.Discord.API.Abstractions.Gateway.Events;
 using Remora.Discord.API.Abstractions.Objects;
 using Remora.Discord.API.Abstractions.Rest;
@@ -18,7 +18,7 @@ using Remora.Results;
 
 namespace Accord.Bot.Responders;
 
-public class ModerationActionResponder(IMediator mediator,
+public class ModerationActionResponder(IDispatcher dispatcher,
     DiscordConfiguration discordConfiguration,
     PermissionUserFactory permissionUserFactory,
     IDiscordRestGuildAPI guildApi) 
@@ -55,7 +55,7 @@ public class ModerationActionResponder(IMediator mediator,
 
         if (message is not null)
         {
-            await mediator.Send(message, cancellationToken);            
+            await dispatcher.Send(message, cancellationToken);
         }
 
         return Result.FromSuccess();
@@ -139,7 +139,7 @@ public class ModerationActionResponder(IMediator mediator,
 
                 if (isMuted)
                 {
-                    var autoUnmuteAtDateTime = await mediator.Send(new ScheduleVoiceAutoUnmuteForUserRequest(targetUserId), cancellationToken);
+                    var autoUnmuteAtDateTime = await dispatcher.Send(new ScheduleVoiceAutoUnmuteForUserRequest(targetUserId), cancellationToken);
                     var content = "Permanently muted in voice";
 
                     if (autoUnmuteAtDateTime is not null)
@@ -154,7 +154,7 @@ public class ModerationActionResponder(IMediator mediator,
                         UserHistoryType.Mute);   
                 }
 
-                await mediator.Publish(new UnscheduleVoiceAutoUnmuteForUserRequest(targetUserId), cancellationToken);
+                await dispatcher.Publish(new UnscheduleVoiceAutoUnmuteForUserRequest(targetUserId), cancellationToken);
                 
                 return new AddUserHistoryRequest(
                     targetUserId,

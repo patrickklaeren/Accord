@@ -4,8 +4,8 @@ using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 using Accord.Bot.Helpers;
+using Accord.Services.Messaging;
 using Accord.Services.PromotionCampaigns;
-using MediatR;
 using Remora.Discord.API.Abstractions.Gateway.Events;
 using Remora.Discord.API.Abstractions.Objects;
 using Remora.Discord.API.Abstractions.Rest;
@@ -17,7 +17,7 @@ using Remora.Results;
 namespace Accord.Bot.Responders;
 
 public class PromotionCampaignVoteResponder(
-    IMediator mediator,
+    IDispatcher dispatcher,
     IDiscordRestInteractionAPI interactionApi,
     IDiscordRestUserAPI userApi,
     PromotionCampaignMessageFactory promotionCampaignMessageFactory,
@@ -93,7 +93,7 @@ public class PromotionCampaignVoteResponder(
         }
 
         var votingUserId = gatewayEvent.Member.Value.User.Value.ID.Value;
-        var response = await mediator.Send(new VoteOnPromotionCampaignRequest(campaignId, votingUserId, vote), ct);
+        var response = await dispatcher.Send(new VoteOnPromotionCampaignRequest(campaignId, votingUserId, vote), ct);
 
         if (!response.Success)
         {
@@ -161,7 +161,7 @@ public class PromotionCampaignVoteResponder(
 
         if (profileUserId <= int.MaxValue)
         {
-            var campaign = await mediator.Send(new GetPromotionCampaignRequest((int)profileUserId), ct);
+            var campaign = await dispatcher.Send(new GetPromotionCampaignRequest((int)profileUserId), ct);
 
             if (campaign is null)
             {

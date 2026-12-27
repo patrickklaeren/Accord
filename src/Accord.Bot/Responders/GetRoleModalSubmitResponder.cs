@@ -2,8 +2,8 @@ using System;
 using System.Threading;
 using System.Threading.Tasks;
 using Accord.Services;
+using Accord.Services.Messaging;
 using Accord.Services.TimedRoles;
-using MediatR;
 using Microsoft.Extensions.Logging;
 using Remora.Discord.API.Abstractions.Gateway.Events;
 using Remora.Discord.API.Abstractions.Objects;
@@ -14,7 +14,7 @@ using Remora.Results;
 
 namespace Accord.Bot.Responders;
 
-public class GetRoleModalSubmitResponder(IMediator mediator, IDiscordRestInteractionAPI interactionApi,
+public class GetRoleModalSubmitResponder(IDispatcher dispatcher, IDiscordRestInteractionAPI interactionApi,
     DiscordConfiguration configuration, ILogger<GetRoleModalSubmitResponder> logger) : IResponder<IInteractionCreate>
 {
     public async Task<Result> RespondAsync(IInteractionCreate gatewayEvent, CancellationToken ct)
@@ -54,7 +54,7 @@ public class GetRoleModalSubmitResponder(IMediator mediator, IDiscordRestInterac
                 }
                 else
                 {
-                    var response = await mediator.Send(new CompleteRoleChallengeRequest(
+                    var response = await dispatcher.Send(new CompleteRoleChallengeRequest(
                         gatewayEvent.Member.Value.User.Value.ID.Value, roleId, challenge[1], answer), ct);
                     message = response.Success ? "Role assigned! It will be removed after 30 minutes." : response.ErrorMessage;
                 }

@@ -4,7 +4,7 @@ using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 using Accord.Domain;
-using MediatR;
+using Accord.Services.Messaging;
 using Microsoft.EntityFrameworkCore;
 
 namespace Accord.Services.Tags;
@@ -29,6 +29,7 @@ public sealed record TagOverviewDto(
     DateTimeOffset AddedDateTime
 );
 
+[RegisterTransient]
 public sealed class GetTagsHandler(AccordContext db) : IRequestHandler<GetTagsRequest, GetTagsResponse>
 {
     public async Task<GetTagsResponse> Handle(GetTagsRequest request, CancellationToken cancellationToken)

@@ -3,7 +3,6 @@
     <PackageReference Include="AutoRegisterInject" />
     <PackageReference Include="Humanizer.Core" />
     <PackageReference Include="LazyCache" />
-    <PackageReference Include="MediatR" />
     <PackageReference Include="Microsoft.Extensions.Options.ConfigurationExtensions" />
     <PackageReference Include="Remora.Discord" />
     <PackageReference Include="TimeSpanParserUtil" />

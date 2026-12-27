@@ -1,8 +1,8 @@
 ﻿using System.ComponentModel;
 using System.Threading.Tasks;
 using Accord.Bot.Helpers;
+using Accord.Services.Messaging;
 using Accord.Services.Starboard;
-using MediatR;
 using Remora.Commands.Attributes;
 using Remora.Discord.API.Abstractions.Objects;
 using Remora.Discord.Commands.Attributes;
@@ -15,7 +15,7 @@ namespace Accord.Bot.CommandGroups;
 
 [Group("starboard")]
 public class StarboardCommandGroup(ICommandContext commandContext, 
-    IMediator mediator, 
+    IDispatcher dispatcher,
     FeedbackService feedbackService) 
     : AccordCommandGroup
 {
@@ -24,7 +24,7 @@ public class StarboardCommandGroup(ICommandContext commandContext,
     {
         var commandProxy = commandContext.GetCommandProxy();
         
-        var response = await mediator.Send(new AddStarboardChannelRequest(null, commandProxy.ChannelId.Value));
+        var response = await dispatcher.Send(new AddStarboardChannelRequest(null, commandProxy.ChannelId.Value));
 
         await response.GetAction(
             async () => await feedbackService.SendContextualAsync("Success! This channel is now a default starboard!"),
@@ -39,7 +39,7 @@ public class StarboardCommandGroup(ICommandContext commandContext,
     {
         var commandProxy = commandContext.GetCommandProxy();
         
-        await mediator.Send(new DeleteStarboardChannelRequest(commandProxy.ChannelId.Value));
+        await dispatcher.Send(new DeleteStarboardChannelRequest(commandProxy.ChannelId.Value));
         return await feedbackService.SendContextualAsync("Success! This channel is no longer a default starboard!");
     }
     
@@ -48,7 +48,7 @@ public class StarboardCommandGroup(ICommandContext commandContext,
     {
         var commandProxy = commandContext.GetCommandProxy();
         
-        var response = await mediator.Send(new AddStarboardChannelRequest(commandProxy.ChannelId.Value, starboardChannel.ID.Value));
+        var response = await dispatcher.Send(new AddStarboardChannelRequest(commandProxy.ChannelId.Value, starboardChannel.ID.Value));
 
         await response.GetAction(
             async () => await feedbackService.SendContextualAsync($"Success! This channel now only posts starred messages to {starboardChannel.Name}"),
@@ -63,7 +63,7 @@ public class StarboardCommandGroup(ICommandContext commandContext,
     {
         var commandProxy = commandContext.GetCommandProxy();
         
-        await mediator.Send(new DeleteStarboardOriginChannelRequest(commandProxy.ChannelId.Value));
+        await dispatcher.Send(new DeleteStarboardOriginChannelRequest(commandProxy.ChannelId.Value));
         return await feedbackService.SendContextualAsync("This channel now posts to the default starboard(s), if any!");
     }
 }

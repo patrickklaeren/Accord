@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Threading.Tasks;
 using Accord.Services.Changelog;
-using MediatR;
+using Accord.Services.Messaging;
 using Remora.Commands.Attributes;
 using Remora.Discord.API.Abstractions.Objects;
 using Remora.Discord.API.Objects;
@@ -12,14 +12,14 @@ using Remora.Results;
 
 namespace Accord.Bot.CommandGroups;
 
-public class ChangelogCommandGroup(FeedbackService feedbackService, IMediator mediator) 
+public class ChangelogCommandGroup(FeedbackService feedbackService, IDispatcher dispatcher)
     : AccordCommandGroup
 {
     [Command("changelog")]
     [Description("Shows the latest release notes from the Accord GitHub repository")]
     public async Task<IResult> Latest()
     {
-        var response = await mediator.Send(new GetChangelogRequest());
+        var response = await dispatcher.Send(new GetChangelogRequest());
 
         if (response.Failure)
         {

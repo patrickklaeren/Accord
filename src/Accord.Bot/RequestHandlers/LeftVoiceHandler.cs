@@ -5,24 +5,25 @@ using Accord.Bot.Helpers;
 using Accord.Domain.Model;
 using Accord.Services.ChannelFlags;
 using Accord.Services.Helpers;
+using Accord.Services.Messaging;
 using Accord.Services.VoiceSessions;
 using Humanizer;
-using MediatR;
 using Remora.Discord.API.Abstractions.Rest;
 using Remora.Discord.API.Objects;
 using Remora.Rest.Core;
 
 namespace Accord.Bot.RequestHandlers;
 
+[RegisterTransient]
 public class LeftVoiceHandler(IDiscordRestChannelAPI channelApi, 
     IDiscordRestGuildAPI guildApi, 
-    IMediator mediator,
+    IDispatcher dispatcher,
     ThumbnailHelper thumbnailHelper) 
     : INotificationHandler<LeftVoiceRequest>
 {
     public async Task Handle(LeftVoiceRequest request, CancellationToken cancellationToken)
     {
-        var channels = await mediator.Send(new GetChannelsWithFlagRequest(ChannelFlagType.VoiceLogs), cancellationToken);
+        var channels = await dispatcher.Send(new GetChannelsWithFlagRequest(ChannelFlagType.VoiceLogs), cancellationToken);
 
         if (!channels.Any())
             return;

@@ -3,8 +3,8 @@ using System.ComponentModel;
 using System.Threading.Tasks;
 using Accord.Bot.Helpers;
 using Accord.Domain.Model;
+using Accord.Services.Messaging;
 using Accord.Services.Permissions;
-using MediatR;
 using Remora.Commands.Attributes;
 using Remora.Discord.API.Abstractions.Objects;
 using Remora.Discord.API.Abstractions.Rest;
@@ -21,7 +21,7 @@ namespace Accord.Bot.CommandGroups;
 public class UnmuteCommandGroup(ICommandContext commandContext,
     IDiscordRestGuildAPI guildApi,
     PermissionUserFactory permissionUserFactory,
-    IMediator mediator, 
+    IDispatcher dispatcher,
     FeedbackService feedbackService) 
     : AccordCommandGroup
 {
@@ -31,7 +31,7 @@ public class UnmuteCommandGroup(ICommandContext commandContext,
         var proxy = commandContext.GetCommandProxy();
         var actingUser = await commandContext.ToPermissionUser(permissionUserFactory);
 
-        var hasPermission = await mediator.Send(new UserHasPermissionRequest(actingUser,
+        var hasPermission = await dispatcher.Send(new UserHasPermissionRequest(actingUser,
             PermissionType.TemporaryMute));
 
         if (!hasPermission)

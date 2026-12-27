@@ -1,8 +1,8 @@
 ﻿using System.Linq;
 using Accord.Domain.Model;
-using MediatR;
 using System.Threading;
 using System.Threading.Tasks;
+using Accord.Services.Messaging;
 using Accord.Services.Permissions;
 using Microsoft.EntityFrameworkCore;
 
@@ -11,6 +11,7 @@ namespace Accord.Services.ChannelFlags;
 public sealed record AddChannelFlagRequest(PermissionUser User, ChannelFlagType Flag, ulong DiscordChannelId) 
     : IRequest<ServiceResponse>;
 
+[RegisterTransient]
 internal class AddChannelFlagHandler(UserPermissionService userPermissionService, 
     ChannelFlagService channelFlagService) : IRequestHandler<AddChannelFlagRequest, ServiceResponse>
 {

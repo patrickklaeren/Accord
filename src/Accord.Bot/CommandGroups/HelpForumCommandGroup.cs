@@ -2,8 +2,8 @@
 using System.Threading.Tasks;
 using Accord.Bot.Helpers;
 using Accord.Services.HelpForum;
+using Accord.Services.Messaging;
 using Humanizer;
-using MediatR;
 using Remora.Commands.Attributes;
 using Remora.Discord.API.Abstractions.Rest;
 using Remora.Discord.Commands.Attributes;
@@ -19,7 +19,7 @@ public class HelpForumCommandGroup(
     FeedbackService feedbackService,
     IDiscordRestChannelAPI channelApi,
     PermissionUserFactory permissionUserFactory,
-    IMediator mediator) : AccordCommandGroup
+    IDispatcher dispatcher) : AccordCommandGroup
 {
     [Command("solve"), Description("Mark the current channel as solved (usually for help forums)"), Ephemeral]
     public async Task<IResult> Solve()
@@ -27,7 +27,7 @@ public class HelpForumCommandGroup(
         var context = commandContext.GetCommandProxy();
         var user = await commandContext.ToPermissionUser(permissionUserFactory);
 
-        var response = await mediator.Send(new CanCloseHelpForumPostRequest(user, context.ChannelId.Value));
+        var response = await dispatcher.Send(new CanCloseHelpForumPostRequest(user, context.ChannelId.Value));
 
         if (!response.Success)
         {
@@ -55,7 +55,7 @@ public class HelpForumCommandGroup(
         var context = commandContext.GetCommandProxy();
         var user = await commandContext.ToPermissionUser(permissionUserFactory);
 
-        var response = await mediator.Send(new CanCloseHelpForumPostRequest(user, context.ChannelId.Value));
+        var response = await dispatcher.Send(new CanCloseHelpForumPostRequest(user, context.ChannelId.Value));
 
         if (!response.Success)
         {

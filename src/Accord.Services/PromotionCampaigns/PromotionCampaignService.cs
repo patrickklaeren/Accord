@@ -6,9 +6,9 @@ using System.Threading.Tasks;
 using Accord.Domain;
 using Accord.Domain.Model;
 using Accord.Services.ChannelFlags;
+using Accord.Services.Messaging;
 using Accord.Services.Permissions;
 using Accord.Services.Users;
-using MediatR;
 using Microsoft.EntityFrameworkCore;
 
 namespace Accord.Services.PromotionCampaigns;
@@ -18,7 +18,7 @@ public class PromotionCampaignService(AccordContext db,
     UserService userService, 
     UserPermissionService userPermissionService,
     ChannelFlagService channelFlagService,
-    IMediator mediator)
+    IDispatcher dispatcher)
 {
     public async Task<ServiceResponse<PromotionCampaignDto>> AddCampaign(
         PermissionUser forUser,
@@ -79,7 +79,7 @@ public class PromotionCampaignService(AccordContext db,
 
         foreach (var channel in channelIds)
         {
-            var response = await mediator.Send(new RelayNewPromotionCampaignToDiscordRequest(channel, dto), cancellationToken);
+            var response = await dispatcher.Send(new RelayNewPromotionCampaignToDiscordRequest(channel, dto), cancellationToken);
 
             if (response is null)
                 continue;
@@ -138,7 +138,7 @@ public class PromotionCampaignService(AccordContext db,
         
         foreach (var output in campaign.Outputs)
         {
-            await mediator.Send(new RelayExistingPromotionCampaignToDiscordRequest(output.DiscordChannelId, output.DiscordMessageId, dto), cancellationToken);
+            await dispatcher.Send(new RelayExistingPromotionCampaignToDiscordRequest(output.DiscordChannelId, output.DiscordMessageId, dto), cancellationToken);
         }
 
         return ServiceResponse.Ok(dto);
@@ -238,7 +238,7 @@ public class PromotionCampaignService(AccordContext db,
             return ServiceResponse.Fail<PromotionCampaignDto>("Campaign is not open");
         }
 
-        var applyRoleResponse = await mediator.Send(new ApplyPromotionCampaignRoleToDiscordRequest(
+        var applyRoleResponse = await dispatcher.Send(new ApplyPromotionCampaignRoleToDiscordRequest(
             campaign.Id,
             campaign.ForUserId,
             campaign.ToDiscordRoleId,
@@ -257,7 +257,7 @@ public class PromotionCampaignService(AccordContext db,
         {
             foreach (var output in campaign.Outputs)
             {
-                await mediator.Send(new RelayApprovedPromotionCampaignToDiscordRequest(output.DiscordChannelId, response.Value!), cancellationToken);
+                await dispatcher.Send(new RelayApprovedPromotionCampaignToDiscordRequest(output.DiscordChannelId, response.Value!), cancellationToken);
             }
         }
 
@@ -278,7 +278,7 @@ public class PromotionCampaignService(AccordContext db,
 
         foreach (var output in campaign.Outputs)
         {
-            await mediator.Send(new RelayExistingPromotionCampaignToDiscordRequest(output.DiscordChannelId,
+            await dispatcher.Send(new RelayExistingPromotionCampaignToDiscordRequest(output.DiscordChannelId,
                 output.DiscordMessageId,
                 dto), 
                 cancellationToken);

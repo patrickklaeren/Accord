@@ -1,8 +1,8 @@
 using System;
 using System.Threading;
 using System.Threading.Tasks;
+using Accord.Services.Messaging;
 using Accord.Services.TimedRoles;
-using MediatR;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
@@ -22,7 +22,7 @@ public class TimedRolesHostedService(IServiceScopeFactory scopeFactory,
                 try
                 {
                     using var scope = scopeFactory.CreateScope();
-                    await scope.ServiceProvider.GetRequiredService<IMediator>()
+                    await scope.ServiceProvider.GetRequiredService<IDispatcher>()
                         .Send(new RevokeExpiredRolesRequest(), stoppingToken);
                 }
                 catch (OperationCanceledException) when (stoppingToken.IsCancellationRequested)

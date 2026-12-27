@@ -3,8 +3,8 @@ using System.Drawing;
 using System.Threading;
 using System.Threading.Tasks;
 using Accord.Bot.Helpers;
+using Accord.Services.Messaging;
 using Accord.Services.Starboard;
-using MediatR;
 using Remora.Discord.API.Abstractions.Objects;
 using Remora.Discord.API.Abstractions.Rest;
 using Remora.Discord.API.Objects;
@@ -13,6 +13,7 @@ using Remora.Results;
 
 namespace Accord.Bot.RequestHandlers;
 
+[RegisterTransient]
 public class RelayStarboardEntryToDiscordHandler(
     EmbedFactory embedFactory,
     IDiscordRestChannelAPI channelApi,

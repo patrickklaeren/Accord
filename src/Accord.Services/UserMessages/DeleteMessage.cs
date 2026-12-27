@@ -4,19 +4,20 @@ using System.Threading.Tasks;
 using Accord.Domain;
 using Accord.Domain.Model;
 using Accord.Services.ChannelFlags;
+using Accord.Services.Messaging;
 using Accord.Services.Starboard;
-using MediatR;
 using Microsoft.EntityFrameworkCore;
 
 namespace Accord.Services.UserMessages;
 
 public sealed record DeleteMessageRequest(ulong DiscordMessageId) : IRequest;
 
+[RegisterTransient]
 internal class DeleteMessageHandler(
     AccordContext db,
     StarboardService starboardService,
     ChannelFlagService channelFlagService,
-    IMediator mediator) : IRequestHandler<DeleteMessageRequest>
+    IDispatcher dispatcher) : IRequestHandler<DeleteMessageRequest>
 {
     public async Task Handle(DeleteMessageRequest request, CancellationToken cancellationToken)
     {
@@ -30,7 +31,7 @@ internal class DeleteMessageHandler(
 
         if (!await channelFlagService.ChannelHasFlag(message.DiscordChannelId, ChannelFlagType.DoNotLogMessages, cancellationToken))
         {
-            await mediator.Publish(new RelayMessageDeleteToDiscord(request.DiscordMessageId,
+            await dispatcher.Publish(new RelayMessageDeleteToDiscord(request.DiscordMessageId,
                     message.DiscordChannelId,
                     message.UserId,
                     message.Content,

@@ -2,21 +2,22 @@
 using System.Threading.Tasks;
 using Accord.Domain.Model;
 using Accord.Services.ChannelFlags;
+using Accord.Services.Messaging;
 using Accord.Services.Permissions;
-using MediatR;
 
 namespace Accord.Services.HelpForum;
 
 public sealed record CanCloseHelpForumPostRequest(PermissionUser User, ulong DiscordChannelId) : IRequest<ServiceResponse>;
 
+[RegisterTransient]
 internal class CanCloseHelpForumPostHandler(ChannelFlagService channelFlagService, 
     UserPermissionService userPermissionService,
-    IMediator mediator) 
+    IDispatcher dispatcher)
     : IRequestHandler<CanCloseHelpForumPostRequest,ServiceResponse>
 {
     public async Task<ServiceResponse> Handle(CanCloseHelpForumPostRequest request, CancellationToken cancellationToken)
     {
-        var discordChannelResponse = await mediator.Send(new GetDiscordGuildChannelRequest(request.DiscordChannelId), cancellationToken);
+        var discordChannelResponse = await dispatcher.Send(new GetDiscordGuildChannelRequest(request.DiscordChannelId), cancellationToken);
 
         if (!discordChannelResponse.Success)
         {

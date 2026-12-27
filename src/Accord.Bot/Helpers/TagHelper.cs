@@ -4,13 +4,13 @@ using System.Linq;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using Accord.Bot.Extensions;
+using Accord.Services.Messaging;
 using Accord.Services.Tags;
-using MediatR;
 
 namespace Accord.Bot.Helpers;
 
 [RegisterScoped]
-public partial class TagHelper(IMediator mediator)
+public partial class TagHelper(IDispatcher dispatcher)
 {
     [GeneratedRegex(@"\$(\S+)\b", RegexOptions.IgnoreCase | RegexOptions.Compiled)]
     private partial Regex InlineTagRegex();
@@ -39,6 +39,6 @@ public partial class TagHelper(IMediator mediator)
             return [];
 
         var tagNames = matches.Select(m => m.Groups[1].Value).Distinct(StringComparer.OrdinalIgnoreCase).ToArray();
-        return await mediator.Send(new GetTagsContentsRequest(tagNames));
+        return await dispatcher.Send(new GetTagsContentsRequest(tagNames));
     }
 }

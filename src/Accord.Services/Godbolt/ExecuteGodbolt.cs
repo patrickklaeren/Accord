@@ -1,13 +1,14 @@
 using System.Threading;
 using System.Threading.Tasks;
+using Accord.Services.Messaging;
 using Accord.Services.Paste;
-using MediatR;
 
 namespace Accord.Services.Godbolt;
 
 public sealed record ExecuteGodboltRequest(string Code, string Language, string Arguments)
     : IRequest<ServiceResponse<ExecuteGodboltResultDto>>;
 
+[RegisterTransient]
 internal class ExecuteGodboltHandler(GodboltApiService godboltApiService,
     PasteApiService pasteApiService)
     : IRequestHandler<ExecuteGodboltRequest, ServiceResponse<ExecuteGodboltResultDto>>

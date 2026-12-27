@@ -1,11 +1,12 @@
 ﻿using System.Threading;
 using System.Threading.Tasks;
-using MediatR;
+using Accord.Services.Messaging;
 
 namespace Accord.Services.Users;
 
 public sealed record GetUserProfileRequest(ulong DiscordUserId) : IRequest<GetUserProfileDto?>;
 
+[RegisterTransient]
 internal class GetUserProfileHandler(UserProfileService userProfileService) 
     : IRequestHandler<GetUserProfileRequest, GetUserProfileDto?>
 {

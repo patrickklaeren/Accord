@@ -2,8 +2,8 @@ using System;
 using System.Threading;
 using System.Threading.Tasks;
 using Accord.Bot.Helpers;
+using Accord.Services.Messaging;
 using Accord.Services.Rss;
-using MediatR;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
@@ -29,14 +29,14 @@ public class RssPollingHostedService(
                 using var scope = serviceScopeFactory.CreateScope();
                 var services = scope.ServiceProvider;
 
-                var mediator = services.GetRequiredService<IMediator>();
+                var dispatcher = services.GetRequiredService<IDispatcher>();
                 var channelApi = services.GetRequiredService<IDiscordRestChannelAPI>();
 
-                var feedIds = await mediator.Send(new GetFeedIdsToReadRequest(), stoppingToken);
+                var feedIds = await dispatcher.Send(new GetFeedIdsToReadRequest(), stoppingToken);
 
                 foreach (var feedId in feedIds)
                 {
-                    var result = await mediator.Send(new GetNewPostsFromFeedRequest(feedId), stoppingToken);
+                    var result = await dispatcher.Send(new GetNewPostsFromFeedRequest(feedId), stoppingToken);
 
                     foreach (var post in result.NewPosts)
                     {

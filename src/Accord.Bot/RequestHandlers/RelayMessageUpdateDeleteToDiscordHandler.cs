@@ -6,17 +6,18 @@ using System.Threading.Tasks;
 using Accord.Bot.Helpers;
 using Accord.Domain.Model;
 using Accord.Services.ChannelFlags;
+using Accord.Services.Messaging;
 using Accord.Services.UserMessages;
-using MediatR;
 using Remora.Discord.API.Abstractions.Rest;
 using Remora.Discord.API.Objects;
 using Remora.Rest.Core;
 
 namespace Accord.Bot.RequestHandlers;
 
+[RegisterTransient]
 public class RelayMessageUpdateDeleteToDiscordHandler(IDiscordRestChannelAPI channelApi, 
     IDiscordRestUserAPI userApi,
-    IMediator mediator,
+    IDispatcher dispatcher,
     ThumbnailHelper thumbnailHelper,
     JumpLinkHelper jumpLinkHelper) : 
     INotificationHandler<RelayMessageUpdateToDiscord>,
@@ -27,7 +28,7 @@ public class RelayMessageUpdateDeleteToDiscordHandler(IDiscordRestChannelAPI cha
 
     public async Task Handle(RelayMessageUpdateToDiscord request, CancellationToken cancellationToken)
     {
-        var channelsToPostTo = await mediator.Send(new GetChannelsWithFlagRequest(ChannelFlagType.MessageLogs), cancellationToken);
+        var channelsToPostTo = await dispatcher.Send(new GetChannelsWithFlagRequest(ChannelFlagType.MessageLogs), cancellationToken);
 
         if (!channelsToPostTo.Any())
             return;
@@ -57,7 +58,7 @@ public class RelayMessageUpdateDeleteToDiscordHandler(IDiscordRestChannelAPI cha
 
     public async Task Handle(RelayMessageDeleteToDiscord request, CancellationToken cancellationToken)
     {
-        var channelsToPostTo = await mediator.Send(new GetChannelsWithFlagRequest(ChannelFlagType.MessageLogs), cancellationToken);
+        var channelsToPostTo = await dispatcher.Send(new GetChannelsWithFlagRequest(ChannelFlagType.MessageLogs), cancellationToken);
 
         if (!channelsToPostTo.Any())
             return;

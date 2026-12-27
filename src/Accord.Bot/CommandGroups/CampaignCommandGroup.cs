@@ -4,8 +4,8 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using Accord.Bot.Helpers;
+using Accord.Services.Messaging;
 using Accord.Services.PromotionCampaigns;
-using MediatR;
 using Remora.Commands.Attributes;
 using Remora.Discord.API.Abstractions.Objects;
 using Remora.Discord.API.Objects;
@@ -20,7 +20,7 @@ namespace Accord.Bot.CommandGroups;
 [Group("campaign")]
 public class CampaignCommandGroup(
     ICommandContext commandContext,
-    IMediator mediator,
+    IDispatcher dispatcher,
     PermissionUserFactory permissionUserFactory,
     FeedbackService feedbackService) : AccordCommandGroup
 {
@@ -35,7 +35,7 @@ public class CampaignCommandGroup(
         var executingUser = await commandContext.ToPermissionUser(permissionUserFactory);
         var vouchingUser = await permissionUserFactory.FromId(vouchedForByUser.User.Value.ID.Value);
 
-        var response = await mediator.Send(new CreatePromotionCampaignRequest(
+        var response = await dispatcher.Send(new CreatePromotionCampaignRequest(
             executingUser,
             executingUser,
             vouchingUser,
@@ -59,7 +59,7 @@ public class CampaignCommandGroup(
         var targetUser = await permissionUserFactory.FromId(user.User.Value.ID.Value);
         var vouchingUser = await commandContext.ToPermissionUser(permissionUserFactory);
 
-        var response = await mediator.Send(new CreatePromotionCampaignRequest(
+        var response = await dispatcher.Send(new CreatePromotionCampaignRequest(
             targetUser,
             vouchingUser,
             vouchingUser,
@@ -76,7 +76,7 @@ public class CampaignCommandGroup(
     public async Task<IResult> Close(int campaignId)
     {
         var user = commandContext.GetExecutingUser();
-        var response = await mediator.Send(new ClosePromotionCampaignRequest(campaignId, user.ID.Value));
+        var response = await dispatcher.Send(new ClosePromotionCampaignRequest(campaignId, user.ID.Value));
 
         await response.GetAction(
             async () => await feedbackService.SendContextualAsync($"Campaign #{campaignId} closed!"),
@@ -89,7 +89,7 @@ public class CampaignCommandGroup(
     public async Task<IResult> Approve(int campaignId)
     {
         var user = commandContext.GetExecutingUser();
-        var response = await mediator.Send(new ApprovePromotionCampaignRequest(campaignId, user.ID.Value));
+        var response = await dispatcher.Send(new ApprovePromotionCampaignRequest(campaignId, user.ID.Value));
 
         await response.GetAction(
             async () => await feedbackService.SendContextualAsync($"Campaign #{campaignId} approved"),
@@ -101,7 +101,7 @@ public class CampaignCommandGroup(
     [RequireDiscordPermission(DiscordPermission.Administrator), Command("list"), Description("List active promotion campaigns"), Ephemeral]
     public async Task<IResult> List()
     {
-        var campaigns = await mediator.Send(new GetActivePromotionCampaignsRequest());
+        var campaigns = await dispatcher.Send(new GetActivePromotionCampaignsRequest());
 
         if (!campaigns.Any())
         {
@@ -129,7 +129,7 @@ public class CampaignCommandGroup(
     [RequireDiscordPermission(DiscordPermission.Administrator), Command("details"), Description("Show promotion campaign details and votes"), Ephemeral]
     public async Task<IResult> Details(int campaignId)
     {
-        var campaign = await mediator.Send(new GetPromotionCampaignDetailsRequest(campaignId));
+        var campaign = await dispatcher.Send(new GetPromotionCampaignDetailsRequest(campaignId));
 
         if (campaign is null)
         {

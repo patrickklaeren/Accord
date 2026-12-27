@@ -3,7 +3,7 @@ using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 using Accord.Domain;
-using MediatR;
+using Accord.Services.Messaging;
 using Microsoft.EntityFrameworkCore;
 
 namespace Accord.Services.Participation;
@@ -13,6 +13,7 @@ public sealed record GetLeaderboardRequest : IRequest<Leaderboard>;
 public sealed record Leaderboard(List<MessageUser> MessageUsers);
 public record MessageUser(ulong DiscordUserId, float ParticipationPoints);
 
+[RegisterTransient]
 public class GetLeaderboardHandler(AccordContext db) : IRequestHandler<GetLeaderboardRequest, Leaderboard>
 {
 

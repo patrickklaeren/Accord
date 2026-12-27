@@ -3,8 +3,8 @@ using System.ComponentModel;
 using System.Threading.Tasks;
 using Accord.Bot.Helpers;
 using Accord.Domain.Model;
+using Accord.Services.Messaging;
 using Accord.Services.RunOptions;
-using MediatR;
 using Remora.Commands.Attributes;
 using Remora.Discord.API.Abstractions.Objects;
 using Remora.Discord.Commands.Attributes;
@@ -14,12 +14,12 @@ using Remora.Results;
 
 namespace Accord.Bot.CommandGroups;
 
-public class RunOptionCommandGroup(IMediator mediator, FeedbackService feedbackService) : AccordCommandGroup
+public class RunOptionCommandGroup(IDispatcher dispatcher, FeedbackService feedbackService) : AccordCommandGroup
 {
     [RequireDiscordPermission(DiscordPermission.Administrator), Command("configure"), Description("Configure an option for the bot"), Ephemeral]
     public async Task<IResult> Configure(RunOptionKey type, string value)
     {
-        var response = await mediator.Send(new UpdateRunOptionRequest(type, value));
+        var response = await dispatcher.Send(new UpdateRunOptionRequest(type, value));
 
         if (response.Success)
         {
@@ -32,7 +32,7 @@ public class RunOptionCommandGroup(IMediator mediator, FeedbackService feedbackS
     [RequireDiscordPermission(DiscordPermission.Administrator), Command("configure-query"), Description("Query configuration for its current value"), Ephemeral]
     public async Task<IResult> Query(RunOptionKey type)
     {
-        var response = await mediator.Send(new GetRunOptionRequest(type));
+        var response = await dispatcher.Send(new GetRunOptionRequest(type));
         return await feedbackService.SendContextualAsync($"{type}: {response}");
     }
 }

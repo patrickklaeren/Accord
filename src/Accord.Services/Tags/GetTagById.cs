@@ -3,7 +3,7 @@ using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 using Accord.Domain;
-using MediatR;
+using Accord.Services.Messaging;
 using Microsoft.EntityFrameworkCore;
 
 namespace Accord.Services.Tags;
@@ -12,6 +12,7 @@ public sealed record GetTagByIdRequest(int Id) : IRequest<TagDetailsDto?>;
 public sealed record TagAliasDto(int Id, string Name);
 public sealed record TagDetailsDto(int Id, string Name, string Content, IReadOnlyList<TagAliasDto> Aliases);
 
+[RegisterTransient]
 public sealed class GetTagByIdHandler(AccordContext db) : IRequestHandler<GetTagByIdRequest, TagDetailsDto?>
 {
     public Task<TagDetailsDto?> Handle(GetTagByIdRequest request, CancellationToken cancellationToken) =>

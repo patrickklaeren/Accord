@@ -1,12 +1,13 @@
 using System.Threading;
 using System.Threading.Tasks;
-using MediatR;
+using Accord.Services.Messaging;
 
 namespace Accord.Services.TimedRoles;
 
 public sealed record CompleteRoleChallengeRequest(ulong DiscordUserId, ulong DiscordRoleId,
     string Keyword, string Answer) : IRequest<ServiceResponse>;
 
+[RegisterTransient]
 public class CompleteRoleChallengeHandler(TimedRoleService timedRoleService)
     : IRequestHandler<CompleteRoleChallengeRequest, ServiceResponse>
 {

@@ -1,8 +1,8 @@
 using System;
 using System.Threading;
 using System.Threading.Tasks;
+using Accord.Services.Messaging;
 using Accord.Services.Users;
-using MediatR;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
@@ -26,14 +26,14 @@ public class DemocraticDownVotingEventQueueProcessor(ILogger<DemocraticDownVotin
                 using var scope = serviceScopeFactory.CreateScope();
                 var services = scope.ServiceProvider;
 
-                var mediator = services.GetRequiredService<IMediator>();
+                var dispatcher = services.GetRequiredService<IDispatcher>();
 
                 if (queuedItem is IEnsureUserExistsRequest userEvent)
                 {
-                    await mediator.Send(new EnsureUserExistsRequest(userEvent.DiscordUserId), stoppingToken);
+                    await dispatcher.Send(new EnsureUserExistsRequest(userEvent.DiscordUserId), stoppingToken);
                 }
 
-                await mediator.Send(queuedItem, stoppingToken);
+                await dispatcher.Send(queuedItem, stoppingToken);
             }
             catch (Exception ex)
             {

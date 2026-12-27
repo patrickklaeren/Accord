@@ -2,7 +2,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using Accord.Domain;
 using Accord.Domain.Model;
-using MediatR;
+using Accord.Services.Messaging;
 using Microsoft.EntityFrameworkCore;
 
 namespace Accord.Services.Permissions;
@@ -10,6 +10,7 @@ namespace Accord.Services.Permissions;
 public sealed record AddPermissionForRoleRequest(ulong DiscordRoleId, PermissionType Permission) : IRequest;
 public sealed record AddPermissionForUserRequest(ulong DiscordUserId, PermissionType Permission) : IRequest;
 
+[RegisterTransient]
 public class AddPermissionHandler(UserPermissionService userPermissionService) : IRequestHandler<AddPermissionForUserRequest>, IRequestHandler<AddPermissionForRoleRequest>
 {
     public async Task Handle(AddPermissionForUserRequest request, CancellationToken cancellationToken)

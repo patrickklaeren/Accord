@@ -3,7 +3,7 @@ using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 using Accord.Domain;
-using MediatR;
+using Accord.Services.Messaging;
 using Microsoft.EntityFrameworkCore;
 
 namespace Accord.Services.Users;
@@ -11,6 +11,7 @@ namespace Accord.Services.Users;
 public sealed record GetUserNameDiffRequest(ulong DiscordUserId, string DiscordUsername, string? DiscordNickname) : IRequest<UserNameDiffResponse>;
 public sealed record UserNameDiffResponse(bool HasDiff, List<string> Messages);
 
+[RegisterTransient]
 public class GetUserNameDiffHandler(AccordContext db) : IRequestHandler<GetUserNameDiffRequest, UserNameDiffResponse>
 {
     public async Task<UserNameDiffResponse> Handle(GetUserNameDiffRequest request, CancellationToken cancellationToken)

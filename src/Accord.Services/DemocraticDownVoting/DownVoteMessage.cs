@@ -3,9 +3,9 @@ using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 using Accord.Domain.Model;
+using Accord.Services.Messaging;
 using Accord.Services.Permissions;
 using Accord.Services.RunOptions;
-using MediatR;
 
 namespace Accord.Services.DemocraticDownVoting;
 
@@ -14,9 +14,10 @@ public sealed record DownVoteMessageRequest(PermissionUser UserBeingDownVoted,
     ulong DiscordMessageId,
     ulong DiscordChannelId) : IRequest;
 
+[RegisterTransient]
 internal class DownVoteMessageHandler(UserPermissionService userPermissionService,
     RunOptionService runOptionService,
-    IMediator mediator)
+    IDispatcher dispatcher)
     : IRequestHandler<DownVoteMessageRequest>
 {
     public async Task Handle(DownVoteMessageRequest request, CancellationToken cancellationToken)
@@ -46,7 +47,7 @@ internal class DownVoteMessageHandler(UserPermissionService userPermissionServic
 
         var numberOfReactionsRequired = await runOptionService.GetOption<int>(RunOptionKey.DemocraticDownVotesRequired);
 
-        var messageWithReactions = await mediator
+        var messageWithReactions = await dispatcher
             .Send(new GetDiscordMessageReactionsRequest(request.DiscordChannelId, request.DiscordMessageId, DemocraticDownVotingConstants.EMOJI),
                 cancellationToken);
 
@@ -63,7 +64,7 @@ internal class DownVoteMessageHandler(UserPermissionService userPermissionServic
         if (numberOfReactions < numberOfReactionsRequired)
             return;
 
-        await mediator
+        await dispatcher
             .Send(new RelayDownVotedMessageToDiscordRequest(request.DiscordMessageId, request.DiscordChannelId, request.UserBeingDownVoted.DiscordUserId, downvotedByUserIds),
                 cancellationToken);
     }

@@ -3,8 +3,8 @@ using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 using Accord.Bot.Helpers;
+using Accord.Services.Messaging;
 using Accord.Services.UserBotMessages;
-using MediatR;
 using Remora.Discord.API.Abstractions.Gateway.Events;
 using Remora.Discord.API.Abstractions.Objects;
 using Remora.Discord.API.Abstractions.Rest;
@@ -14,7 +14,7 @@ using Remora.Results;
 
 namespace Accord.Bot.Responders;
 
-public class TagResponder(TagHelper tagHelper, IDiscordRestChannelAPI channelApi, IMediator mediator) : IResponder<IMessageCreate>
+public class TagResponder(TagHelper tagHelper, IDiscordRestChannelAPI channelApi, IDispatcher dispatcher) : IResponder<IMessageCreate>
 {
     public async Task<Result> RespondAsync(IMessageCreate gatewayEvent, CancellationToken ct = new CancellationToken())
     {
@@ -33,7 +33,7 @@ public class TagResponder(TagHelper tagHelper, IDiscordRestChannelAPI channelApi
 
             if (reply.IsSuccess)
             {
-                await mediator.Publish(new AddUserBotMessageRequest(reply.Entity.ID.Value, reply.Entity.ChannelID.Value, gatewayEvent.Author.ID.Value), ct);
+                await dispatcher.Publish(new AddUserBotMessageRequest(reply.Entity.ID.Value, reply.Entity.ChannelID.Value, gatewayEvent.Author.ID.Value), ct);
             }
         }
 

@@ -6,8 +6,8 @@ using System.Threading;
 using System.Threading.Tasks;
 using Accord.Bot.Helpers;
 using Accord.Services.CodeEvaluation;
+using Accord.Services.Messaging;
 using Accord.Services.UserBotMessages;
-using MediatR;
 using Remora.Discord.API.Abstractions.Gateway.Events;
 using Remora.Discord.API.Abstractions.Objects;
 using Remora.Discord.API.Abstractions.Rest;
@@ -20,7 +20,7 @@ namespace Accord.Bot.Responders;
 public class EvalResponder(ThumbnailHelper thumbnailHelper,
     JumpLinkHelper jumpLinkHelper,
     IDiscordRestChannelAPI channelApi,
-    IMediator mediator) : IResponder<IMessageCreate>
+    IDispatcher dispatcher) : IResponder<IMessageCreate>
 {
     private const string COMMAND_ONE = "!eval";
     private const string COMMAND_TWO = "!exec";
@@ -64,7 +64,7 @@ public class EvalResponder(ThumbnailHelper thumbnailHelper,
 
         var workingMessage = workingMessageResult.Entity;
 
-        await mediator.Publish(new AddUserBotMessageRequest(workingMessage.ID.Value,
+        await dispatcher.Publish(new AddUserBotMessageRequest(workingMessage.ID.Value,
             workingMessage.ChannelID.Value,
             executingUser.ID.Value));
         
@@ -78,7 +78,7 @@ public class EvalResponder(ThumbnailHelper thumbnailHelper,
 
         try
         {
-            var replResult = await mediator.Send(new ExecuteEvalRequest(sanitised));
+            var replResult = await dispatcher.Send(new ExecuteEvalRequest(sanitised));
 
             if (!replResult.Success)
             {

@@ -4,10 +4,11 @@ using System.Threading.Tasks;
 using Accord.Bot.Helpers;
 using Accord.Services;
 using Accord.Services.Guilds;
-using MediatR;
+using Accord.Services.Messaging;
 
 namespace Accord.Bot.Services;
 
+[RegisterTransient]
 public class GetGuildMemberHandler(DiscordCache discordCache) 
     : IRequestHandler<GetGuildMemberRequest, ServiceResponse<DiscordGuildMemberDto>>
 {

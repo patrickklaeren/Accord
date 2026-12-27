@@ -2,9 +2,9 @@ using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 using Accord.Domain.Model;
+using Accord.Services.Messaging;
 using Accord.Services.Permissions;
 using Accord.Services.RunOptions;
-using MediatR;
 
 namespace Accord.Services.Spam;
 
@@ -15,12 +15,13 @@ public sealed record AddSpamCheckMessageRequest(
     ulong DiscordUserId
 ) : IRequest;
 
+[RegisterTransient]
 internal class AddSpamCheckMessageHandler(
     RunOptionService runOptionService,
     SpamAnalysisService spamAnalysis,
     UserPermissionService userPermissionService,
     IPermissionUserProvider permissionUserProvider,
-    IMediator mediator)
+    IDispatcher dispatcher)
     : IRequestHandler<AddSpamCheckMessageRequest>
 {
     public async Task Handle(AddSpamCheckMessageRequest request, CancellationToken cancellationToken)
@@ -57,7 +58,7 @@ internal class AddSpamCheckMessageHandler(
             .Append(new SpamMatch(request.DiscordMessageId, request.DiscordMessageChannelId))
             .ToList();
 
-        await mediator.Publish(
+        await dispatcher.Publish(
             new CleanUpSpamInDiscordRequest(request.DiscordUserId, allMessages, timeoutInSeconds),
             cancellationToken);
     }

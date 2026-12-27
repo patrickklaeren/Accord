@@ -5,14 +5,15 @@ using System.Threading;
 using System.Threading.Tasks;
 using Accord.Domain;
 using Accord.Domain.Model;
+using Accord.Services.Messaging;
 using LazyCache;
-using MediatR;
 using Microsoft.EntityFrameworkCore;
 
 namespace Accord.Services.Users;
 
 public sealed record GetUserRequest(ulong DiscordUserId) : IRequest<ServiceResponse<UserDto>>;
 
+[RegisterTransient]
 internal class GetUserHandler(UserService userService) 
     : IRequestHandler<GetUserRequest, ServiceResponse<UserDto>>
 {

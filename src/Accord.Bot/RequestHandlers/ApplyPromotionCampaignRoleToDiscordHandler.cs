@@ -1,13 +1,14 @@
 using System.Threading;
 using System.Threading.Tasks;
 using Accord.Services;
+using Accord.Services.Messaging;
 using Accord.Services.PromotionCampaigns;
-using MediatR;
 using Remora.Discord.API.Abstractions.Rest;
 using Remora.Rest.Core;
 
 namespace Accord.Bot.RequestHandlers;
 
+[RegisterTransient]
 public class ApplyPromotionCampaignRoleToDiscordHandler(
     IDiscordRestGuildAPI guildApi,
     DiscordConfiguration discordConfiguration) : IRequestHandler<ApplyPromotionCampaignRoleToDiscordRequest, bool>

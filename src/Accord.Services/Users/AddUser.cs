@@ -2,7 +2,7 @@
 using System.Threading;
 using System.Threading.Tasks;
 using Accord.Domain.Model;
-using MediatR;
+using Accord.Services.Messaging;
 
 namespace Accord.Services.Users;
 
@@ -13,6 +13,7 @@ public sealed record AddUserRequest(
     string? DiscordNickname,
     DateTimeOffset JoinedDateTime) : IRequest;
 
+[RegisterTransient]
 internal class AddUserHandler(UserService userService) : IRequestHandler<AddUserRequest>
 {
     public async Task Handle(AddUserRequest request, CancellationToken cancellationToken)

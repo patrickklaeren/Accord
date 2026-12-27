@@ -1,13 +1,14 @@
 ﻿using System.Threading;
 using System.Threading.Tasks;
 using Accord.Services;
+using Accord.Services.Messaging;
 using Accord.Services.UserBotMessages;
-using MediatR;
 using Remora.Discord.API.Abstractions.Rest;
 using Remora.Rest.Core;
 
 namespace Accord.Bot.RequestHandlers;
 
+[RegisterTransient]
 public class DeleteDiscordMessageHandler(IDiscordRestChannelAPI channelApi) : IRequestHandler<DeleteDiscordMessageRequest, ServiceResponse>
 {
     public async Task<ServiceResponse> Handle(DeleteDiscordMessageRequest request, CancellationToken cancellationToken)

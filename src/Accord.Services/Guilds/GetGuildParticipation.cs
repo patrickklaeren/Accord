@@ -3,7 +3,7 @@ using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 using Accord.Domain;
-using MediatR;
+using Accord.Services.Messaging;
 using Microsoft.EntityFrameworkCore;
 
 namespace Accord.Services.Guilds;
@@ -16,6 +16,7 @@ public sealed record GuildParticipationResponse(
     ulong? MostActiveChannelId,
     long MostActiveChannelMessages);
 
+[RegisterTransient]
 public sealed class GetGuildParticipationHandler(AccordContext db)
     : IRequestHandler<GetGuildParticipationRequest, GuildParticipationResponse>
 {
