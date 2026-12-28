@@ -53,6 +53,7 @@ public static class DisplayNames
         ChannelFlagType.IgnoredFromXp => "Ignored from XP",
         ChannelFlagType.JoinLeaveLogs => "Join/leave logs",
         PermissionType.CreateShortUrls => "Create short URLs",
+        PermissionType.CanLeaseVoiceChannels => "Lease voice channels",
         _ => Regex.Replace(value.ToString(), "(?<!^)([A-Z])", " $1")
     };
 }

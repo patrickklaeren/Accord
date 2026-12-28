@@ -24,7 +24,8 @@ public enum ChannelFlagType
     MessageLogs = 12,
     DoNotLogMessages = 13,
     PromotionCampaigns = 14,
-    ModMail = 15
+    ModMail = 15,
+    VoiceLeaseCategory = 16
 }
 
 public class ChannelFlagEntityTypeConfiguration : IEntityTypeConfiguration<ChannelFlag>

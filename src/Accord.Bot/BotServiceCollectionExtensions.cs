@@ -70,7 +70,8 @@ public static class BotServiceCollectionExtensions
             .WithCommandGroup<UnmuteCommandGroup>()
             .WithCommandGroup<ChangelogCommandGroup>()
             .WithCommandGroup<HelpForumCommandGroup>()
-            .WithCommandGroup<RssCommandGroup>();
+            .WithCommandGroup<RssCommandGroup>()
+            .WithCommandGroup<VoiceChannelLeasingCommandGroup>();
 
         if (discordConfiguration.GetValue<bool>("ModMailEnabled"))
             commands.WithCommandGroup<ModMailCommandGroup>();
@@ -96,6 +97,7 @@ public static class BotServiceCollectionExtensions
             .AddResponder<GetRoleModalSubmitResponder>()
             .AddResponder<TagResponder>()
             .AddResponder<VoiceStateResponder>()
+            .AddResponder<VoiceChannelLeaseSeedResponder>()
             .AddResponder<EvalResponder>()
             .AddResponder<GodboltModalSubmitResponder>()
             .AddResponder<LinkedMessageResponder>()

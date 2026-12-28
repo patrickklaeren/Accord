@@ -33,6 +33,7 @@ public enum PermissionType
     BypassDownVotes = 11,
     RoleCanBeCampaignedFor = 12,
     CanBeRequested = 13,
+    CanLeaseVoiceChannels = 14,
 }
 
 public class UserPermissionEntityTypeConfiguration : IEntityTypeConfiguration<UserPermission>

@@ -133,7 +133,8 @@ if (!string.IsNullOrWhiteSpace(builder.Configuration["Discord:BotToken"]))
         .AddHostedService<BotHostedService>()
         .AddHostedService<RemindersHostedService>()
         .AddHostedService<TimedRolesHostedService>()
-        .AddHostedService<RssPollingHostedService>();
+        .AddHostedService<RssPollingHostedService>()
+        .AddHostedService<VoiceChannelLeaseCleanupHostedService>();
 }
 
 builder.Services.AddHostedService<CoreEventQueueProcessor>();
