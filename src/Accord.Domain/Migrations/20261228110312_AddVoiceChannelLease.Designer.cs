@@ -12,8 +12,8 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 namespace Accord.Domain.Migrations;
 
 [DbContext(typeof(AccordContext))]
-[Migration("20261228110312_HardDeleteVoiceChannelLeases")]
-partial class _20261228110312_HardDeleteVoiceChannelLeases
+[Migration("20261228110312_AddVoiceChannelLease")]
+partial class _20261228110312_AddVoiceChannelLease
 {
     /// <inheritdoc />
     protected override void BuildTargetModel(ModelBuilder modelBuilder)
