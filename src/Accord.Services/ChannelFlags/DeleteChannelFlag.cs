@@ -2,14 +2,15 @@
 using System.Threading.Tasks;
 using Accord.Domain;
 using Accord.Domain.Model;
+using Accord.Services.Messaging;
 using Accord.Services.Permissions;
-using MediatR;
 using Microsoft.EntityFrameworkCore;
 
 namespace Accord.Services.ChannelFlags;
 
 public sealed record DeleteChannelFlagRequest(PermissionUser User, ChannelFlagType Flag, ulong DiscordChannelId) : IRequest<ServiceResponse>;
 
+[RegisterTransient]
 internal class DeleteChannelFlagHandler(ChannelFlagService channelFlagService,
     UserPermissionService userPermissionService) 
     : IRequestHandler<DeleteChannelFlagRequest, ServiceResponse>

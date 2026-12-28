@@ -2,8 +2,8 @@ using System;
 using System.Threading;
 using System.Threading.Tasks;
 using Accord.Bot.Helpers;
+using Accord.Services.Messaging;
 using Accord.Services.VoiceChannelLeasing;
-using MediatR;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 
@@ -32,9 +32,9 @@ public class VoiceChannelLeaseCleanupHostedService(
             return;
 
         using var scope = serviceScopeFactory.CreateScope();
-        var mediator = scope.ServiceProvider.GetRequiredService<IMediator>();
+        var dispatcher = scope.ServiceProvider.GetRequiredService<IDispatcher>();
 
-        var leases = await mediator.Send(new GetActiveVoiceChannelLeasesRequest(), stoppingToken);
+        var leases = await dispatcher.Send(new GetActiveVoiceChannelLeasesRequest(), stoppingToken);
 
         foreach (var lease in leases)
         {
@@ -46,7 +46,7 @@ public class VoiceChannelLeaseCleanupHostedService(
             if (isWithinCreationGrace && !occupancyTracker.HasEverBeenOccupied(lease.DiscordChannelId))
                 continue;
 
-            await mediator.Send(
+            await dispatcher.Send(
                 new CloseVoiceChannelLeaseRequest(lease.Id, null),
                 stoppingToken);
         }

@@ -1,4 +1,4 @@
-using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
 namespace Accord.Domain.Model;
@@ -24,7 +24,8 @@ public enum ChannelFlagType
     MessageLogs = 12,
     DoNotLogMessages = 13,
     PromotionCampaigns = 14,
-    VoiceLeaseCategory = 15
+    ModMail = 15,
+    VoiceLeaseCategory = 16
 }
 
 public class ChannelFlagEntityTypeConfiguration : IEntityTypeConfiguration<ChannelFlag>

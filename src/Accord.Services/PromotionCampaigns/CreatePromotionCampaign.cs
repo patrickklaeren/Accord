@@ -1,7 +1,7 @@
 using System.Threading;
 using System.Threading.Tasks;
+using Accord.Services.Messaging;
 using Accord.Services.Permissions;
-using MediatR;
 
 namespace Accord.Services.PromotionCampaigns;
 
@@ -11,6 +11,7 @@ public sealed record CreatePromotionCampaignRequest(
     PermissionUser VouchedForByUser,
     ulong ToDiscordRoleId) : IRequest<ServiceResponse<PromotionCampaignDto>>;
 
+[RegisterTransient]
 internal class CreatePromotionCampaignHandler(PromotionCampaignService promotionCampaignService)
     : IRequestHandler<CreatePromotionCampaignRequest, ServiceResponse<PromotionCampaignDto>>
 {

@@ -2,13 +2,14 @@ using System.Threading;
 using System.Threading.Tasks;
 using Accord.Bot.Helpers;
 using Accord.Services;
+using Accord.Services.Messaging;
 using Accord.Services.VoiceChannelLeasing;
-using MediatR;
 using Remora.Discord.API.Abstractions.Rest;
 using Remora.Rest.Core;
 
 namespace Accord.Bot.RequestHandlers;
 
+[RegisterTransient]
 public class DeleteLeasedVoiceChannelHandler(
     IDiscordRestChannelAPI channelApi,
     VoiceChannelLeaseOccupancyTracker occupancyTracker)

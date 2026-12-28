@@ -1,4 +1,4 @@
-using MediatR;
+using Accord.Services.Messaging;
 
 namespace Accord.Services.Users;
 

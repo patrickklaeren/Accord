@@ -5,15 +5,17 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using Accord.Bot.Helpers;
+using Accord.Services.Messaging;
+using Accord.Services.UserBotMessages;
 using Accord.Services.UserHistories;
 using Humanizer;
-using MediatR;
 using Remora.Commands.Attributes;
 using Remora.Discord.API.Abstractions.Objects;
 using Remora.Discord.API.Objects;
 using Remora.Discord.Commands.Contexts;
 using Remora.Discord.Commands.Feedback.Messages;
 using Remora.Discord.Commands.Feedback.Services;
+using Remora.Discord.Pagination;
 using Remora.Discord.Pagination.Extensions;
 using Remora.Results;
 
@@ -22,7 +24,7 @@ namespace Accord.Bot.CommandGroups;
 [Group("history")]
 public class HistoryCommandGroup(ICommandContext commandContext, 
     PermissionUserFactory permissionUserFactory,
-    IMediator mediator, 
+    IDispatcher dispatcher,
     FeedbackService feedbackService,
     ThumbnailHelper thumbnailHelper) 
     : AccordCommandGroup
@@ -30,11 +32,11 @@ public class HistoryCommandGroup(ICommandContext commandContext,
     [Command("get"), Description("Get a single history record")]
     public async Task<IResult> Get(int noteId)
     {
-        var history = await mediator.Send(new GetUserHistoryRequest(noteId));
+        var history = await dispatcher.Send(new GetUserHistoryRequest(noteId));
 
         if (history is null)
         {
-            return await feedbackService.SendContextualAsync($"Record #{noteId:0000} not found");
+            return await SendHistoryMessageAsync([new Embed(Description: $"Record #{noteId:0000} not found")]);
         }
         
         var addedByMention = DiscordFormatter.UserIdToMention(history.AddedByUserId);
@@ -53,10 +55,7 @@ public class HistoryCommandGroup(ICommandContext commandContext,
             Fields: fields
         );
 
-        await feedbackService.SendContextualAsync(embeds: new[] { embed },
-            options: new FeedbackMessageOptions(AllowedMentions: new AllowedMentions(Parse: new List<MentionType>())));
-
-        return Result.FromSuccess();
+        return await SendHistoryMessageAsync([embed]);
     }
     
     [Command("delete"), Description("Delete a note from history")]
@@ -64,7 +63,7 @@ public class HistoryCommandGroup(ICommandContext commandContext,
     {
         var user = await commandContext.ToPermissionUser(permissionUserFactory);
 
-        var response = await mediator.Send(new DeleteUserHistoryRequest(noteId, user));
+        var response = await dispatcher.Send(new DeleteUserHistoryRequest(noteId, user));
 
         await response.GetAction(
             async () => await feedbackService.SendContextualAsync($"Note #{noteId:0000} removed from history"),
@@ -77,22 +76,40 @@ public class HistoryCommandGroup(ICommandContext commandContext,
     [Command("list"), Description("List all history for a user")]
     public async Task<IResult> List(IUser user)
     {
-        var response = await mediator.Send(new GetUserHistoriesRequest(user.ID.Value));
+        var response = await dispatcher.Send(new GetUserHistoriesRequest(user.ID.Value));
 
         if (!response.Any())
         {
-            return await feedbackService.SendContextualAsync("No history notes for this user");
+            return await SendHistoryMessageAsync([new Embed(Description: "No history notes for this user")]);
         }
 
         var pages = BuildPages(response, user);
 
+        return await SendHistoryMessageAsync(pages);
+    }
+
+    private async Task<IResult> SendHistoryMessageAsync(IReadOnlyList<Embed> pages)
+    {
         var proxy = commandContext.GetCommandProxy();
 
-        return await feedbackService.SendContextualPaginatedMessageAsync(
+        var message = await feedbackService.SendContextualPaginatedMessageAsync(
             proxy.UserId,
-            pages, 
+            pages,
+            appearance: PaginatedAppearanceOptions.Default with
+            {
+                Close = new ButtonComponent(ButtonComponentStyle.Danger, Label: "Close"),
+                Help = null
+            },
             options: new FeedbackMessageOptions(AllowedMentions: new AllowedMentions(Parse: new List<MentionType>()))
         );
+
+        if (message.IsSuccess)
+        {
+            await dispatcher.Publish(new AddUserBotMessageRequest(message.Entity.ID.Value,
+                message.Entity.ChannelID.Value, proxy.UserId.Value));
+        }
+
+        return message;
     }
 
     private IReadOnlyList<Embed> BuildPages(IReadOnlyCollection<UserHistoryDto> histories, IUser user)

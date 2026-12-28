@@ -5,8 +5,8 @@ using System.Threading;
 using System.Threading.Tasks;
 using Accord.Bot.Helpers;
 using Accord.Services.Godbolt;
+using Accord.Services.Messaging;
 using Accord.Services.UserBotMessages;
-using MediatR;
 using Remora.Discord.API.Abstractions.Gateway.Events;
 using Remora.Discord.API.Abstractions.Objects;
 using Remora.Discord.API.Abstractions.Rest;
@@ -17,7 +17,7 @@ using Remora.Results;
 namespace Accord.Bot.Responders;
 
 public class GodboltModalSubmitResponder(
-    IMediator mediator,
+    IDispatcher dispatcher,
     IDiscordRestInteractionAPI interactionApi,
     ThumbnailHelper thumbnailHelper
 ) : IResponder<IInteractionCreate>
@@ -58,7 +58,7 @@ public class GodboltModalSubmitResponder(
         if (!deferResult.IsSuccess)
             return deferResult;
 
-        var response = await mediator.Send(new ExecuteGodboltRequest(code, language, arguments), ct);
+        var response = await dispatcher.Send(new ExecuteGodboltRequest(code, language, arguments), ct);
 
         Embed embed;
 
@@ -76,7 +76,7 @@ public class GodboltModalSubmitResponder(
             token,
             embeds: new[] { embed }, ct: ct);
 
-        await mediator.Publish(new AddUserBotMessageRequest(editResult.Entity.ID.Value, editResult.Entity.ChannelID.Value, user.ID.Value), ct);
+        await dispatcher.Publish(new AddUserBotMessageRequest(editResult.Entity.ID.Value, editResult.Entity.ChannelID.Value, user.ID.Value), ct);
 
         return (Result)editResult;
     }

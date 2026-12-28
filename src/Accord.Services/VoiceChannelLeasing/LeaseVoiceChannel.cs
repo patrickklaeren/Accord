@@ -1,7 +1,7 @@
 using System.Threading;
 using System.Threading.Tasks;
+using Accord.Services.Messaging;
 using Accord.Services.Permissions;
-using MediatR;
 
 namespace Accord.Services.VoiceChannelLeasing;
 
@@ -11,6 +11,7 @@ public sealed record LeaseVoiceChannelRequest(
     string ChannelName,
     int? MaxUsers) : IRequest<ServiceResponse<VoiceChannelLeaseDto>>;
 
+[RegisterTransient]
 internal class LeaseVoiceChannelHandler(VoiceChannelLeasingService voiceChannelLeasingService)
     : IRequestHandler<LeaseVoiceChannelRequest, ServiceResponse<VoiceChannelLeaseDto>>
 {

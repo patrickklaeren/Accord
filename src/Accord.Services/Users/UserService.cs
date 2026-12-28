@@ -4,9 +4,9 @@ using System.Threading;
 using System.Threading.Tasks;
 using Accord.Domain;
 using Accord.Domain.Model;
+using Accord.Services.Messaging;
 using Accord.Services.RunOptions;
 using LazyCache;
-using MediatR;
 using Microsoft.EntityFrameworkCore;
 
 namespace Accord.Services.Users;
@@ -15,7 +15,7 @@ namespace Accord.Services.Users;
 public class UserService(AccordContext db, 
     RunOptionService runOptionService, 
     IAppCache appCache,
-    IMediator mediator)
+    IDispatcher dispatcher)
 {
     public async Task EnsureUserExists(ulong userId, CancellationToken cancellationToken)
     {
@@ -159,7 +159,7 @@ public class UserService(AccordContext db,
         if (user.AutoUnmuteAtDateTime is null || user.AutoUnmuteAtDateTime > DateTimeOffset.UtcNow)
             return;
 
-        await mediator.Publish(new VoiceUnmuteUserInDiscordRequest(discordUserId), cancellationToken);
+        await dispatcher.Publish(new VoiceUnmuteUserInDiscordRequest(discordUserId), cancellationToken);
     }
 
     private void InvalidateCache(ulong discordUserId)

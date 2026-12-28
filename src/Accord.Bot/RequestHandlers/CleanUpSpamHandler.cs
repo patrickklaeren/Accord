@@ -2,13 +2,14 @@ using System;
 using System.Threading;
 using System.Threading.Tasks;
 using Accord.Services;
+using Accord.Services.Messaging;
 using Accord.Services.Spam;
-using MediatR;
 using Remora.Discord.API.Abstractions.Rest;
 using Remora.Rest.Core;
 
 namespace Accord.Bot.RequestHandlers;
 
+[RegisterTransient]
 public class CleanUpSpamHandler(DiscordConfiguration discordConfiguration, 
     IDiscordRestChannelAPI channelApi,
     IDiscordRestGuildAPI guildApi)

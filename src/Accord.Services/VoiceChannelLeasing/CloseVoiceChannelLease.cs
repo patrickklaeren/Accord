@@ -1,6 +1,6 @@
 using System.Threading;
 using System.Threading.Tasks;
-using MediatR;
+using Accord.Services.Messaging;
 
 namespace Accord.Services.VoiceChannelLeasing;
 
@@ -8,6 +8,7 @@ public sealed record CloseVoiceChannelLeaseRequest(
     int LeaseId,
     ulong? ClosedByUserId) : IRequest<ServiceResponse>;
 
+[RegisterTransient]
 internal class CloseVoiceChannelLeaseHandler(VoiceChannelLeasingService voiceChannelLeasingService)
     : IRequestHandler<CloseVoiceChannelLeaseRequest, ServiceResponse>
 {

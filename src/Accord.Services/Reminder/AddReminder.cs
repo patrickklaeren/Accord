@@ -1,13 +1,14 @@
 ﻿using System;
 using System.Threading;
 using System.Threading.Tasks;
+using Accord.Services.Messaging;
 using Accord.Services.Users;
-using MediatR;
 
 namespace Accord.Services.Reminder;
 
 public sealed record AddReminderRequest(ulong DiscordUserId, ulong DiscordChannelId, TimeSpan TimeSpan, string Message) : IRequest<ServiceResponse>;
 
+[RegisterTransient]
 internal class AddReminderHandler(UserService userService, UserReminderService userReminderService) : IRequestHandler<AddReminderRequest, ServiceResponse>
 {
     public async Task<ServiceResponse> Handle(AddReminderRequest request, CancellationToken cancellationToken)

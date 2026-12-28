@@ -4,8 +4,8 @@ using System.Drawing;
 using System.Threading.Tasks;
 using Accord.Bot.Helpers;
 using Accord.Services.LinkPreviews;
+using Accord.Services.Messaging;
 using Accord.Services.Shlink;
-using MediatR;
 using Remora.Commands.Attributes;
 using Remora.Discord.API.Objects;
 using Remora.Discord.Commands.Contexts;
@@ -18,7 +18,7 @@ public class LinkShortnerCommandGroup(
     ICommandContext commandContext,
     PermissionUserFactory permissionUserFactory,
     FeedbackService feedbackService,
-    IMediator mediator)
+    IDispatcher dispatcher)
     : AccordCommandGroup
 {
     [Command("shorten"), Description("Shorten a URL")]
@@ -35,7 +35,7 @@ public class LinkShortnerCommandGroup(
         }
         
         var user = await commandContext.ToPermissionUser(permissionUserFactory);
-        var response = await mediator.Send(new ShortenUrlRequest(user, url.ToString()));
+        var response = await dispatcher.Send(new ShortenUrlRequest(user, url.ToString()));
 
         if (!response.Success)
         {
@@ -49,7 +49,7 @@ public class LinkShortnerCommandGroup(
     {
         var preview = originalUrl.Host switch
         {
-            "lab.razor.fyi" => await mediator.Send(new PreviewLabRazorFyiRequest(originalUrl)),
+            "lab.razor.fyi" => await dispatcher.Send(new PreviewLabRazorFyiRequest(originalUrl)),
             _ => null,
         };
 

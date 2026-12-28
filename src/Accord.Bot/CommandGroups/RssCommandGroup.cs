@@ -2,8 +2,8 @@ using System.ComponentModel;
 using System.Linq;
 using System.Threading.Tasks;
 using Accord.Bot.Helpers;
+using Accord.Services.Messaging;
 using Accord.Services.Rss;
-using MediatR;
 using Remora.Commands.Attributes;
 using Remora.Discord.API.Abstractions.Objects;
 using Remora.Discord.API.Objects;
@@ -18,7 +18,7 @@ namespace Accord.Bot.CommandGroups;
 
 [Group("rss")]
 public class RssCommandGroup(ICommandContext commandContext,
-    IMediator mediator,
+    IDispatcher dispatcher,
     FeedbackService feedbackService) : AccordCommandGroup
 {
     [Command("list")]
@@ -29,7 +29,7 @@ public class RssCommandGroup(ICommandContext commandContext,
     {
         commandContext.TryGetChannelID(out var channelId);
 
-        var feeds = await mediator.Send(new GetFeedsInChannelRequest(channelId.Value));
+        var feeds = await dispatcher.Send(new GetFeedsInChannelRequest(channelId.Value));
 
         if (feeds.Count == 0)
         {
@@ -72,7 +72,7 @@ public class RssCommandGroup(ICommandContext commandContext,
     {
         commandContext.TryGetChannelID(out var channelId);
 
-        await mediator.Send(new AddFeedRequest(channelId.Value, url));
+        await dispatcher.Send(new AddFeedRequest(channelId.Value, url));
 
         return await feedbackService.SendContextualAsync("RSS feed added to this channel");
     }
@@ -83,7 +83,7 @@ public class RssCommandGroup(ICommandContext commandContext,
     [Ephemeral]
     public async Task<IResult> RemoveFeed(int id)
     {
-        await mediator.Send(new RemoveFeedRequest(id));
+        await dispatcher.Send(new RemoveFeedRequest(id));
 
         return await feedbackService.SendContextualAsync($"RSS feed #{id} removed");
     }
@@ -94,7 +94,7 @@ public class RssCommandGroup(ICommandContext commandContext,
     [Ephemeral]
     public async Task<IResult> RetryFeed(int id)
     {
-        await mediator.Send(new RetryFeedRequest(id));
+        await dispatcher.Send(new RetryFeedRequest(id));
 
         return await feedbackService.SendContextualAsync($"RSS feed #{id} will retry on next poll");
     }

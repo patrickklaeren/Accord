@@ -1,12 +1,13 @@
 ﻿using System;
 using System.Threading;
 using System.Threading.Tasks;
-using MediatR;
+using Accord.Services.Messaging;
 
 namespace Accord.Services.LinkPreviews;
 
 public sealed record PreviewLabRazorFyiRequest(Uri Url) : IRequest<string?>;
 
+[RegisterTransient]
 internal class PreviewLabRazorFyiHandler : IRequestHandler<PreviewLabRazorFyiRequest, string?>
 {
     public Task<string?> Handle(PreviewLabRazorFyiRequest request, CancellationToken cancellationToken)

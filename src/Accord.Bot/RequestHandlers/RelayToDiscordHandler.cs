@@ -7,9 +7,9 @@ using Accord.Bot.Helpers;
 using Accord.Domain.Model;
 using Accord.Services;
 using Accord.Services.ChannelFlags;
+using Accord.Services.Messaging;
 using Accord.Services.UserHistories;
 using Accord.Services.UserMessages;
-using MediatR;
 using Remora.Discord.API.Abstractions.Objects;
 using Remora.Discord.API.Abstractions.Rest;
 using Remora.Discord.API.Objects;
@@ -17,8 +17,9 @@ using Remora.Rest.Core;
 
 namespace Accord.Bot.RequestHandlers;
 
+[RegisterTransient]
 public class RelayToDiscordHandler(
-    IMediator mediator,
+    IDispatcher dispatcher,
     IDiscordRestChannelAPI channelApi,
     IDiscordRestUserAPI userApi,
     ThumbnailHelper thumbnailHelper)
@@ -32,7 +33,7 @@ public class RelayToDiscordHandler(
 {
     public async Task Handle(RelayKickToDiscordRequest request, CancellationToken cancellationToken)
     {
-        var channelsToPostTo = await mediator.Send(new GetChannelsWithFlagRequest(ChannelFlagType.UserHistoryLogs), cancellationToken);
+        var channelsToPostTo = await dispatcher.Send(new GetChannelsWithFlagRequest(ChannelFlagType.UserHistoryLogs), cancellationToken);
 
         if (!channelsToPostTo.Any())
             return;
@@ -50,7 +51,7 @@ public class RelayToDiscordHandler(
 
     public async Task Handle(RelayBanToDiscordRequest request, CancellationToken cancellationToken)
     {
-        var channelsToPostTo = await mediator.Send(new GetChannelsWithFlagRequest(ChannelFlagType.UserHistoryLogs), cancellationToken);
+        var channelsToPostTo = await dispatcher.Send(new GetChannelsWithFlagRequest(ChannelFlagType.UserHistoryLogs), cancellationToken);
 
         if (!channelsToPostTo.Any())
             return;
@@ -68,7 +69,7 @@ public class RelayToDiscordHandler(
 
     public async Task Handle(RelayUnbanToDiscordRequest request, CancellationToken cancellationToken)
     {
-        var channelsToPostTo = await mediator.Send(new GetChannelsWithFlagRequest(ChannelFlagType.UserHistoryLogs), cancellationToken);
+        var channelsToPostTo = await dispatcher.Send(new GetChannelsWithFlagRequest(ChannelFlagType.UserHistoryLogs), cancellationToken);
 
         if (!channelsToPostTo.Any())
             return;
@@ -86,7 +87,7 @@ public class RelayToDiscordHandler(
 
     public async Task Handle(RelayMuteToDiscordRequest request, CancellationToken cancellationToken)
     {
-        var channelsToPostTo = await mediator.Send(new GetChannelsWithFlagRequest(ChannelFlagType.UserHistoryLogs), cancellationToken);
+        var channelsToPostTo = await dispatcher.Send(new GetChannelsWithFlagRequest(ChannelFlagType.UserHistoryLogs), cancellationToken);
 
         if (!channelsToPostTo.Any())
             return;
@@ -104,7 +105,7 @@ public class RelayToDiscordHandler(
 
     public async Task Handle(RelayUnmuteToDiscordRequest request, CancellationToken cancellationToken)
     {
-        var channelsToPostTo = await mediator.Send(new GetChannelsWithFlagRequest(ChannelFlagType.UserHistoryLogs), cancellationToken);
+        var channelsToPostTo = await dispatcher.Send(new GetChannelsWithFlagRequest(ChannelFlagType.UserHistoryLogs), cancellationToken);
 
         if (!channelsToPostTo.Any())
             return;
@@ -122,7 +123,7 @@ public class RelayToDiscordHandler(
 
     public async Task Handle(RelayWarningToDiscordRequest request, CancellationToken cancellationToken)
     {
-        var channelsToPostTo = await mediator.Send(new GetChannelsWithFlagRequest(ChannelFlagType.UserHistoryLogs), cancellationToken);
+        var channelsToPostTo = await dispatcher.Send(new GetChannelsWithFlagRequest(ChannelFlagType.UserHistoryLogs), cancellationToken);
 
         if (!channelsToPostTo.Any())
             return;
@@ -140,7 +141,7 @@ public class RelayToDiscordHandler(
 
     public async Task Handle(RelayNoteToDiscordRequest request, CancellationToken cancellationToken)
     {
-        var channelsToPostTo = await mediator.Send(new GetChannelsWithFlagRequest(ChannelFlagType.UserHistoryLogs), cancellationToken);
+        var channelsToPostTo = await dispatcher.Send(new GetChannelsWithFlagRequest(ChannelFlagType.UserHistoryLogs), cancellationToken);
 
         if (!channelsToPostTo.Any())
             return;

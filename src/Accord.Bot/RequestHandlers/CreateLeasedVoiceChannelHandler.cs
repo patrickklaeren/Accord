@@ -4,24 +4,25 @@ using Accord.Bot.Helpers;
 using Accord.Domain.Model;
 using Accord.Services;
 using Accord.Services.ChannelFlags;
+using Accord.Services.Messaging;
 using Accord.Services.VoiceChannelLeasing;
-using MediatR;
 using Remora.Discord.API.Abstractions.Rest;
 using Remora.Rest.Core;
 
 namespace Accord.Bot.RequestHandlers;
 
+[RegisterTransient]
 public class CreateLeasedVoiceChannelHandler(
     IDiscordRestGuildAPI guildApi,
     VoiceChannelLeaseOccupancyTracker occupancyTracker,
-    IMediator mediator)
+    IDispatcher dispatcher)
     : IRequestHandler<CreateLeasedVoiceChannelRequest, ServiceResponse<CreatedVoiceChannelDto>>
 {
     public async Task<ServiceResponse<CreatedVoiceChannelDto>> Handle(
         CreateLeasedVoiceChannelRequest request,
         CancellationToken cancellationToken)
     {
-        var leaseCategoryIds = await mediator.Send(
+        var leaseCategoryIds = await dispatcher.Send(
             new GetChannelsWithFlagRequest(ChannelFlagType.VoiceLeaseCategory),
             cancellationToken);
 

@@ -1,37 +1,5 @@
 [
   {
-    "code": "API1000",
-    "message": "Action returns undeclared status code",
-    "severity": "Warning",
-    "category": "Usage",
-    "url": null,
-    "description": null
-  },
-  {
-    "code": "API1001",
-    "message": "Action returns undeclared success result",
-    "severity": "Warning",
-    "category": "Usage",
-    "url": null,
-    "description": null
-  },
-  {
-    "code": "API1002",
-    "message": "Action documents status code that is not returned",
-    "severity": "Info",
-    "category": "Usage",
-    "url": null,
-    "description": null
-  },
-  {
-    "code": "API1003",
-    "message": "Action methods on ApiController instances do not require explicit model validation check",
-    "severity": "Info",
-    "category": "Usage",
-    "url": null,
-    "description": null
-  },
-  {
     "code": "ASP0000",
     "message": "Do not call \u0027IServiceCollection.BuildServiceProvider\u0027 in \u0027ConfigureServices\u0027",
     "severity": "Warning",
@@ -52,7 +20,7 @@
     "message": "Do not use model binding attributes with route handlers",
     "severity": "Warning",
     "category": "Usage",
-    "url": "https://aka.ms/aspnet/analyzers",
+    "url": "https://learn.microsoft.com/aspnet/core/diagnostics/asp0003",
     "description": null
   },
   {
@@ -60,7 +28,7 @@
     "message": "Do not use action results with route handlers",
     "severity": "Warning",
     "category": "Usage",
-    "url": "https://aka.ms/aspnet/analyzers",
+    "url": "https://learn.microsoft.com/aspnet/core/diagnostics/asp0004",
     "description": null
   },
   {
@@ -68,7 +36,7 @@
     "message": "Do not place attribute on method called by route handler lambda",
     "severity": "Warning",
     "category": "Usage",
-    "url": "https://aka.ms/aspnet/analyzers",
+    "url": "https://learn.microsoft.com/aspnet/core/diagnostics/asp0005",
     "description": null
   },
   {
@@ -76,7 +44,7 @@
     "message": "Do not use non-literal sequence numbers",
     "severity": "Warning",
     "category": "Usage",
-    "url": "https://aka.ms/aspnet/analyzers",
+    "url": "https://learn.microsoft.com/aspnet/core/diagnostics/asp0006",
     "description": null
   },
   {
@@ -84,7 +52,7 @@
     "message": "Route parameter and argument optionality is mismatched",
     "severity": "Warning",
     "category": "Usage",
-    "url": "https://aka.ms/aspnet/analyzers",
+    "url": "https://learn.microsoft.com/aspnet/core/diagnostics/asp0007",
     "description": null
   },
   {
@@ -92,7 +60,7 @@
     "message": "Do not use ConfigureWebHost with WebApplicationBuilder.Host",
     "severity": "Error",
     "category": "Usage",
-    "url": "https://aka.ms/aspnet/analyzers",
+    "url": "https://learn.microsoft.com/aspnet/core/diagnostics/asp0008",
     "description": null
   },
   {
@@ -100,7 +68,7 @@
     "message": "Do not use Configure with WebApplicationBuilder.WebHost",
     "severity": "Error",
     "category": "Usage",
-    "url": "https://aka.ms/aspnet/analyzers",
+    "url": "https://learn.microsoft.com/aspnet/core/diagnostics/asp0009",
     "description": null
   },
   {
@@ -108,7 +76,7 @@
     "message": "Do not use UseStartup with WebApplicationBuilder.WebHost",
     "severity": "Error",
     "category": "Usage",
-    "url": "https://aka.ms/aspnet/analyzers",
+    "url": "https://learn.microsoft.com/aspnet/core/diagnostics/asp0010",
     "description": null
   },
   {
@@ -116,7 +84,7 @@
     "message": "Suggest using builder.Logging over Host.ConfigureLogging or WebHost.ConfigureLogging",
     "severity": "Warning",
     "category": "Usage",
-    "url": "https://aka.ms/aspnet/analyzers",
+    "url": "https://learn.microsoft.com/aspnet/core/diagnostics/asp0011",
     "description": null
   },
   {
@@ -124,7 +92,7 @@
     "message": "Suggest using builder.Services over Host.ConfigureServices or WebHost.ConfigureServices",
     "severity": "Warning",
     "category": "Usage",
-    "url": "https://aka.ms/aspnet/analyzers",
+    "url": "https://learn.microsoft.com/aspnet/core/diagnostics/asp0012",
     "description": null
   },
   {
@@ -132,7 +100,7 @@
     "message": "Suggest switching from using Configure methods to WebApplicationBuilder.Configuration",
     "severity": "Warning",
     "category": "Usage",
-    "url": "https://aka.ms/aspnet/analyzers",
+    "url": "https://learn.microsoft.com/aspnet/core/diagnostics/asp0013",
     "description": null
   },
   {
@@ -140,7 +108,7 @@
     "message": "Suggest using top level route registrations",
     "severity": "Warning",
     "category": "Usage",
-    "url": "https://aka.ms/aspnet/analyzers",
+    "url": "https://learn.microsoft.com/aspnet/core/diagnostics/asp0014",
     "description": null
   },
   {
@@ -148,7 +116,7 @@
     "message": "Suggest using IHeaderDictionary properties",
     "severity": "Info",
     "category": "Usage",
-    "url": "https://aka.ms/aspnet/analyzers",
+    "url": "https://learn.microsoft.com/aspnet/core/diagnostics/asp0015",
     "description": null
   },
   {
@@ -156,7 +124,7 @@
     "message": "Do not return a value from RequestDelegate",
     "severity": "Warning",
     "category": "Usage",
-    "url": "https://aka.ms/aspnet/analyzers",
+    "url": "https://learn.microsoft.com/aspnet/core/diagnostics/asp0016",
     "description": null
   },
   {
@@ -164,7 +132,7 @@
     "message": "Invalid route pattern",
     "severity": "Warning",
     "category": "Usage",
-    "url": "https://aka.ms/aspnet/analyzers",
+    "url": "https://learn.microsoft.com/aspnet/core/diagnostics/asp0017",
     "description": null
   },
   {
@@ -172,7 +140,7 @@
     "message": "Unused route parameter",
     "severity": "Info",
     "category": "Usage",
-    "url": "https://aka.ms/aspnet/analyzers",
+    "url": "https://learn.microsoft.com/aspnet/core/diagnostics/asp0018",
     "description": null
   },
   {
@@ -180,7 +148,7 @@
     "message": "Suggest using IHeaderDictionary.Append or the indexer",
     "severity": "Warning",
     "category": "Usage",
-    "url": "https://aka.ms/aspnet/analyzers",
+    "url": "https://learn.microsoft.com/aspnet/core/diagnostics/asp0019",
     "description": null
   },
   {
@@ -188,7 +156,7 @@
     "message": "Complex types referenced by route parameters must be parsable",
     "severity": "Error",
     "category": "Usage",
-    "url": "https://aka.ms/aspnet/analyzers",
+    "url": "https://learn.microsoft.com/aspnet/core/diagnostics/asp0020",
     "description": null
   },
   {
@@ -196,7 +164,7 @@
     "message": "When implementing BindAsync(...) method, the return type must be ValueTask\u003CT\u003E",
     "severity": "Error",
     "category": "Usage",
-    "url": "https://aka.ms/aspnet/analyzers",
+    "url": "https://learn.microsoft.com/aspnet/core/diagnostics/asp0021",
     "description": null
   },
   {
@@ -204,7 +172,7 @@
     "message": "Route conflict detected between route handlers",
     "severity": "Warning",
     "category": "Usage",
-    "url": "https://aka.ms/aspnet/analyzers",
+    "url": "https://learn.microsoft.com/aspnet/core/diagnostics/asp0022",
     "description": null
   },
   {
@@ -212,7 +180,7 @@
     "message": "Route conflict detected between controller actions",
     "severity": "Warning",
     "category": "Usage",
-    "url": "https://aka.ms/aspnet/analyzers",
+    "url": "https://learn.microsoft.com/aspnet/core/diagnostics/asp0023",
     "description": null
   },
   {
@@ -220,7 +188,7 @@
     "message": "Route handler has multiple parameters with the [FromBody] attribute",
     "severity": "Error",
     "category": "Usage",
-    "url": "https://aka.ms/aspnet/analyzers",
+    "url": "https://learn.microsoft.com/aspnet/core/diagnostics/asp0024",
     "description": null
   },
   {
@@ -228,7 +196,7 @@
     "message": "Use AddAuthorizationBuilder",
     "severity": "Info",
     "category": "Usage",
-    "url": "https://aka.ms/aspnet/analyzers",
+    "url": "https://learn.microsoft.com/aspnet/core/diagnostics/asp0025",
     "description": null
   },
   {
@@ -236,7 +204,7 @@
     "message": "[Authorize] overridden by [AllowAnonymous] from farther away",
     "severity": "Warning",
     "category": "Security",
-    "url": "https://aka.ms/aspnet/analyzers",
+    "url": "https://learn.microsoft.com/aspnet/core/diagnostics/asp0026",
     "description": null
   },
   {
@@ -244,7 +212,7 @@
     "message": "Unnecessary public Program class declaration",
     "severity": "Info",
     "category": "Usage",
-    "url": "https://aka.ms/aspnet/analyzers",
+    "url": "https://learn.microsoft.com/aspnet/core/diagnostics/asp0027",
     "description": null
   },
   {
@@ -252,7 +220,7 @@
     "message": "Consider using ListenAnyIP() instead of Listen(IPAddress.Any)",
     "severity": "Info",
     "category": "Usage",
-    "url": "https://aka.ms/aspnet/analyzers",
+    "url": "https://learn.microsoft.com/aspnet/core/diagnostics/asp0028",
     "description": null
   },
   {
@@ -309,7 +277,7 @@
     "severity": "Warning",
     "category": "Usage",
     "url": null,
-    "description": null
+    "description": "Component parameters should be auto properties. Manipulating component parameters can result in infinite loops and unintended side effects. Use @bind:after or @bind:set instead to adjust values or trigger additional callbacks."
   },
   {
     "code": "BL0008",
@@ -326,6 +294,62 @@
     "category": "Usage",
     "url": null,
     "description": "The value of a property decorated with [PersistentState] and initialized with a property initializer can be overwritten when the component receives parameters. To ensure the initialized value is not overwritten, move the initialization to a component lifecycle method like OnInitialized or OnInitializedAsync"
+  },
+  {
+    "code": "BL0010",
+    "message": "Use InvokeVoidAsync instead of InvokeAsync\u003Cobject\u003E",
+    "severity": "Warning",
+    "category": "Usage",
+    "url": null,
+    "description": "JavaScript interop calls that do not expect a return value should use InvokeVoidAsync instead of InvokeAsync\u003Cobject\u003E. Using InvokeAsync\u003Cobject\u003E may cause serialization issues with non-serializable JavaScript values."
+  },
+  {
+    "code": "BL0011",
+    "message": "Virtualize with ItemsProvider requires ItemComparer",
+    "severity": "Warning",
+    "category": "Usage",
+    "url": null,
+    "description": "Without ItemComparer, the component cannot detect whether items were prepended or appended, causing the viewport to jump when items change dynamically."
+  },
+  {
+    "code": "BL0012",
+    "message": "Unnecessary StateHasChanged call",
+    "severity": "Warning",
+    "category": "Usage",
+    "url": null,
+    "description": "StateHasChanged is unnecessary in synchronous component lifecycle methods or event handlers. In async lifecycle methods or event handlers, it is unnecessary before the first await and after the final await because ComponentBase already schedules renders at those points."
+  },
+  {
+    "code": "BL0013",
+    "message": "AuthenticationStateProvider.GetAuthenticationStateAsync used without subscribing to AuthenticationStateChanged",
+    "severity": "Warning",
+    "category": "Usage",
+    "url": null,
+    "description": "When using AuthenticationStateProvider directly, you must subscribe to the AuthenticationStateChanged event to be notified of authentication state changes. Caching the result of GetAuthenticationStateAsync without subscribing to changes can result in stale authentication data being used. Use CascadingAuthenticationState or AuthorizeView instead, or subscribe to AuthenticationStateChanged and invalidate any cached state."
+  },
+  {
+    "code": "BL0014",
+    "message": "For loop iterator used inside a closure.",
+    "severity": "Warning",
+    "category": "Usage",
+    "url": null,
+    "description": "Using iterator variable inside a closure or RenderFragment/ChildContent could lead to unexpected runtime behavior. The variable is changed each loop and after the for loop completes, it holds the final iterator value. Since most closures don\u0027t execute when defined, they will most likely execute using the final iterator value."
+  },
+  {
+    "code": "BL0015",
+    "message": "[JSInvokable] methods should be public",
+    "severity": "Warning",
+    "category": "Usage",
+    "url": null,
+    "description": "Methods decorated with [JSInvokable] must be public to be callable from JavaScript."
+  },
+  {
+    "code": "BL0016",
+    "message": "Unguarded JS interop call",
+    "severity": "Warning",
+    "category": "Usage",
+    "url": null,
+    "description": "JS interop calls should be guarded with a try/catch block to handle potential exceptions."
   },
   {
     "code": "CA1000",
@@ -478,14 +502,6 @@
     "category": "Design",
     "url": "https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1031",
     "description": "A general exception such as System.Exception or System.SystemException or a disallowed exception type is caught in a catch statement, or a general catch clause is used. General and disallowed exceptions should not be caught."
-  },
-  {
-    "code": "CA1032",
-    "message": "Implement standard exception constructors",
-    "severity": "Warning",
-    "category": "Design",
-    "url": "https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1032",
-    "description": "Failure to provide the full set of constructors can make it difficult to correctly handle exceptions."
   },
   {
     "code": "CA1033",
@@ -712,14 +728,6 @@
     "description": "Do not declare virtual events in a base class. Overridden events in a derived class have undefined behavior. The C# compiler does not handle this correctly and it is unpredictable whether a subscriber to the derived event will actually be subscribing to the base class event."
   },
   {
-    "code": "CA1200",
-    "message": "Avoid using cref tags with a prefix",
-    "severity": "Hidden",
-    "category": "Documentation",
-    "url": "https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1200",
-    "description": "Use of cref tags with prefixes should be avoided, since it prevents the compiler from verifying references and the IDE from updating references during refactorings. It is permissible to suppress this error at a single documentation site if the cref must use a prefix because the type being mentioned is not findable by the compiler. For example, if a cref is mentioning a special attribute in the full framework but you\u0027re in a file that compiles against the portable framework, or if you want to reference a type at higher layer of Roslyn, you should suppress the error. You should not suppress the error just because you want to take a shortcut and avoid using the full syntax."
-  },
-  {
     "code": "CA1303",
     "message": "Do not pass literals as localized parameters",
     "severity": "Warning",
@@ -760,28 +768,12 @@
     "description": "Strings should be normalized to uppercase. A small group of characters cannot make a round trip when they are converted to lowercase. To make a round trip means to convert the characters from one locale to another locale that represents character data differently, and then to accurately retrieve the original characters from the converted characters."
   },
   {
-    "code": "CA1309",
-    "message": "Use ordinal string comparison",
-    "severity": "Hidden",
-    "category": "Globalization",
-    "url": "https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1309",
-    "description": "A string comparison operation that is nonlinguistic does not set the StringComparison parameter to either Ordinal or OrdinalIgnoreCase. By explicitly setting the parameter to either StringComparison.Ordinal or StringComparison.OrdinalIgnoreCase, your code often gains speed, becomes more correct, and becomes more reliable."
-  },
-  {
     "code": "CA1310",
     "message": "Specify StringComparison for correctness",
     "severity": "Hidden",
     "category": "Globalization",
     "url": "https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1310",
     "description": "A string comparison operation uses a method overload that does not set a StringComparison parameter, hence its behavior could vary based on the current user\u0027s locale settings. It is strongly recommended to use the overload with StringComparison parameter for correctness and clarity of intent. If the result will be displayed to the user, such as when sorting a list of items for display in a list box, specify \u0027StringComparison.CurrentCulture\u0027 or \u0027StringComparison.CurrentCultureIgnoreCase\u0027 as the \u0027StringComparison\u0027 parameter. If comparing case-insensitive identifiers, such as file paths, environment variables, or registry keys and values, specify \u0027StringComparison.OrdinalIgnoreCase\u0027. Otherwise, if comparing case-sensitive identifiers, specify \u0027StringComparison.Ordinal\u0027."
-  },
-  {
-    "code": "CA1311",
-    "message": "Specify a culture or use an invariant version",
-    "severity": "Hidden",
-    "category": "Globalization",
-    "url": "https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1311",
-    "description": "Specify culture to help avoid accidental implicit dependency on current culture. Using an invariant version yields consistent results regardless of the culture of an application."
   },
   {
     "code": "CA1401",
@@ -880,22 +872,6 @@
     "description": "This rule measures class coupling by counting the number of unique type references that a symbol contains. Symbols that have a high degree of class coupling can be difficult to maintain. It is a good practice to have types and methods that exhibit low coupling and high cohesion. To fix this violation, try to redesign the code to reduce the number of types to which it is coupled."
   },
   {
-    "code": "CA1507",
-    "message": "Use nameof to express symbol names",
-    "severity": "Info",
-    "category": "Maintainability",
-    "url": "https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1507",
-    "description": "Using nameof helps keep your code valid when refactoring."
-  },
-  {
-    "code": "CA1508",
-    "message": "Avoid dead conditional code",
-    "severity": "Warning",
-    "category": "Maintainability",
-    "url": "https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1508",
-    "description": null
-  },
-  {
     "code": "CA1509",
     "message": "Invalid entry in code metrics rule specification file",
     "severity": "Warning",
@@ -944,20 +920,12 @@
     "description": "An explicit length calculation can be error-prone and can be avoided when slicing to end of the buffer."
   },
   {
-    "code": "CA1515",
-    "message": "Consider making public types internal",
-    "severity": "Warning",
-    "category": "Maintainability",
-    "url": "https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1515",
-    "description": "Unlike a class library, an application\u0027s API isn\u0027t typically referenced publicly, so types can be marked internal."
-  },
-  {
-    "code": "CA1516",
-    "message": "Use cross-platform intrinsics",
+    "code": "CA1517",
+    "message": "Use \u0027ReadOnlySpan\u003CT\u003E\u0027 or \u0027ReadOnlyMemory\u003CT\u003E\u0027 instead of \u0027Span\u003CT\u003E\u0027 or \u0027Memory\u003CT\u003E\u0027",
     "severity": "Info",
     "category": "Maintainability",
-    "url": "https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1516",
-    "description": "This rule detects usage of platform-specific intrinsics that can be replaced with an equivalent cross-platform intrinsic instead."
+    "url": "https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1517",
+    "description": "Using \u0027ReadOnlySpan\u003CT\u003E\u0027 or \u0027ReadOnlyMemory\u003CT\u003E\u0027 instead of \u0027Span\u003CT\u003E\u0027 or \u0027Memory\u003CT\u003E\u0027 for parameters that are not written to can prevent errors, convey intent more clearly, and may improve performance."
   },
   {
     "code": "CA1700",
@@ -1072,22 +1040,6 @@
     "description": "Use PascalCase for named placeholders in the logging message template."
   },
   {
-    "code": "CA1802",
-    "message": "Use literals where appropriate",
-    "severity": "Warning",
-    "category": "Performance",
-    "url": "https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1802",
-    "description": "A field is declared static and read-only (Shared and ReadOnly in Visual Basic), and is initialized by using a value that is computable at compile time. Because the value that is assigned to the targeted field is computable at compile time, change the declaration to a const (Const in Visual Basic) field so that the value is computed at compile time instead of at runtime."
-  },
-  {
-    "code": "CA1805",
-    "message": "Do not initialize unnecessarily",
-    "severity": "Hidden",
-    "category": "Performance",
-    "url": "https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1805",
-    "description": "The .NET runtime initializes all fields of reference types to their default values before running the constructor. In most cases, explicitly initializing a field to its default value in a constructor is redundant, adding maintenance costs and potentially degrading performance (such as with increased assembly size), and the explicit initialization can be removed.  In some cases, such as with static readonly fields that permanently retain their default value, consider instead changing them to be constants or properties."
-  },
-  {
     "code": "CA1806",
     "message": "Do not ignore method results",
     "severity": "Info",
@@ -1102,14 +1054,6 @@
     "category": "Performance",
     "url": "https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1810",
     "description": "A reference type declares an explicit static constructor. To fix a violation of this rule, initialize all static data when it is declared and remove the static constructor."
-  },
-  {
-    "code": "CA1812",
-    "message": "Avoid uninstantiated internal classes",
-    "severity": "Warning",
-    "category": "Performance",
-    "url": "https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1812",
-    "description": "An instance of an assembly-level type is not created by code in the assembly."
   },
   {
     "code": "CA1813",
@@ -1184,22 +1128,6 @@
     "description": "Private fields were detected that do not appear to be accessed in the assembly."
   },
   {
-    "code": "CA1824",
-    "message": "Mark assemblies with NeutralResourcesLanguageAttribute",
-    "severity": "Info",
-    "category": "Performance",
-    "url": "https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1824",
-    "description": "The NeutralResourcesLanguage attribute informs the ResourceManager of the language that was used to display the resources of a neutral culture for an assembly. This improves lookup performance for the first resource that you load and can reduce your working set."
-  },
-  {
-    "code": "CA1825",
-    "message": "Avoid zero-length array allocations",
-    "severity": "Info",
-    "category": "Performance",
-    "url": "https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1825",
-    "description": null
-  },
-  {
     "code": "CA1826",
     "message": "Do not use Enumerable methods on indexable collections",
     "severity": "Info",
@@ -1237,7 +1165,7 @@
     "severity": "Info",
     "category": "Performance",
     "url": "https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1830",
-    "description": "StringBuilder.Append and StringBuilder.Insert provide overloads for multiple types beyond System.String.  When possible, prefer the strongly-typed overloads over using ToString() and the string-based overload."
+    "description": "StringBuilder.Append and StringBuilder.Insert provide overloads for multiple types beyond System.String.  When possible, prefer the strongly-typed overloads over using ToString() and the string-based overload. Additionally, prefer Append(char, int) over Append(new string(char, int))."
   },
   {
     "code": "CA1831",
@@ -1320,14 +1248,6 @@
     "description": "\u0027Environment.CurrentManagedThreadId\u0027 is simpler and faster than \u0027Thread.CurrentThread.ManagedThreadId\u0027."
   },
   {
-    "code": "CA1841",
-    "message": "Prefer Dictionary.Contains methods",
-    "severity": "Info",
-    "category": "Performance",
-    "url": "https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1841",
-    "description": "Many dictionary implementations lazily initialize the Values collection. To avoid unnecessary allocations, prefer \u0027ContainsValue\u0027 over \u0027Values.Contains\u0027."
-  },
-  {
     "code": "CA1842",
     "message": "Do not use \u0027WhenAll\u0027 with a single task",
     "severity": "Info",
@@ -1350,14 +1270,6 @@
     "category": "Performance",
     "url": "https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1844",
     "description": "To improve performance, override the memory-based async methods when subclassing \u0027Stream\u0027. Then implement the array-based methods in terms of the memory-based methods."
-  },
-  {
-    "code": "CA1845",
-    "message": "Use span-based \u0027string.Concat\u0027",
-    "severity": "Info",
-    "category": "Performance",
-    "url": "https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1845",
-    "description": "It is more efficient to use \u0027AsSpan\u0027 and \u0027string.Concat\u0027, instead of \u0027Substring\u0027 and a concatenation operator."
   },
   {
     "code": "CA1846",
@@ -1400,14 +1312,6 @@
     "description": "It is more efficient to use the static \u0027HashData\u0027 method over creating and managing a HashAlgorithm instance to call \u0027ComputeHash\u0027."
   },
   {
-    "code": "CA1851",
-    "message": "Possible multiple enumerations of \u0027IEnumerable\u0027 collection",
-    "severity": "Warning",
-    "category": "Performance",
-    "url": "https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1851",
-    "description": null
-  },
-  {
     "code": "CA1852",
     "message": "Seal internal types",
     "severity": "Hidden",
@@ -1430,30 +1334,6 @@
     "category": "Performance",
     "url": "https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1854",
     "description": "Prefer a \u0027TryGetValue\u0027 call over a Dictionary indexer access guarded by a \u0027ContainsKey\u0027 check. \u0027ContainsKey\u0027 and the indexer both would lookup the key under the hood, so using \u0027TryGetValue\u0027 removes the extra lookup."
-  },
-  {
-    "code": "CA1855",
-    "message": "Prefer \u0027Clear\u0027 over \u0027Fill\u0027",
-    "severity": "Info",
-    "category": "Performance",
-    "url": "https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1855",
-    "description": "It is more efficient to use \u0027Clear\u0027, instead of \u0027Fill\u0027 with default value."
-  },
-  {
-    "code": "CA1856",
-    "message": "Incorrect usage of ConstantExpected attribute",
-    "severity": "Error",
-    "category": "Performance",
-    "url": "https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1856",
-    "description": "ConstantExpected attribute is not applied correctly on the parameter."
-  },
-  {
-    "code": "CA1857",
-    "message": "A constant is expected for the parameter",
-    "severity": "Warning",
-    "category": "Performance",
-    "url": "https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1857",
-    "description": "The parameter expects a constant for optimal performance."
   },
   {
     "code": "CA1858",
@@ -1512,30 +1392,6 @@
     "description": "Prefer a \u0027TryAdd\u0027 call over an \u0027Add\u0027 call guarded by a \u0027ContainsKey\u0027 check. \u0027TryAdd\u0027 behaves the same as \u0027Add\u0027, except that when the specified key already exists, it returns \u0027false\u0027 instead of throwing an exception."
   },
   {
-    "code": "CA1865",
-    "message": "Use char overload",
-    "severity": "Info",
-    "category": "Performance",
-    "url": "https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1865",
-    "description": "The char overload is a better performing overload than a string with a single char."
-  },
-  {
-    "code": "CA1866",
-    "message": "Use char overload",
-    "severity": "Info",
-    "category": "Performance",
-    "url": "https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1866",
-    "description": "The char overload is a better performing overload than a string with a single char."
-  },
-  {
-    "code": "CA1867",
-    "message": "Use char overload",
-    "severity": "Warning",
-    "category": "Performance",
-    "url": "https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1867",
-    "description": "The char overload is a better performing overload than a string with a single char."
-  },
-  {
     "code": "CA1868",
     "message": "Unnecessary call to \u0027Contains(item)\u0027",
     "severity": "Info",
@@ -1550,14 +1406,6 @@
     "category": "Performance",
     "url": "https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1869",
     "description": "Avoid creating a new \u0027JsonSerializerOptions\u0027 instance for every serialization operation. Cache and reuse instances instead. Single use \u0027JsonSerializerOptions\u0027 instances can substantially degrade the performance of your application."
-  },
-  {
-    "code": "CA1870",
-    "message": "Use a cached \u0027SearchValues\u0027 instance",
-    "severity": "Info",
-    "category": "Performance",
-    "url": "https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1870",
-    "description": "Using a cached \u0027SearchValues\u0027 instance is more efficient than passing values to \u0027IndexOfAny\u0027/\u0027ContainsAny\u0027 directly."
   },
   {
     "code": "CA1871",
@@ -1598,6 +1446,22 @@
     "category": "Performance",
     "url": "https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1875",
     "description": "\u0027Regex.Count\u0027 is simpler and faster than \u0027Regex.Matches(...).Count\u0027."
+  },
+  {
+    "code": "CA1876",
+    "message": "Do not use \u0027AsParallel\u0027 in \u0027foreach\u0027",
+    "severity": "Info",
+    "category": "Performance",
+    "url": "https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1876",
+    "description": "Using \u0027AsParallel()\u0027 directly in a \u0027foreach\u0027 loop has no effect. The \u0027foreach\u0027 statement iterates serially through the collection regardless. To parallelize LINQ operations, call \u0027AsParallel()\u0027 earlier in the query chain before other LINQ operators. To parallelize the loop itself, use \u0027Parallel.ForEach\u0027 instead."
+  },
+  {
+    "code": "CA1877",
+    "message": "Collapse consecutive Path.Combine or Path.Join operations",
+    "severity": "Info",
+    "category": "Performance",
+    "url": "https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1877",
+    "description": "When multiple Path.Combine or Path.Join operations are nested, they can be collapsed into a single operation for better performance and readability."
   },
   {
     "code": "CA2000",
@@ -1664,28 +1528,12 @@
     "description": "Value type typed arguments are uniquely boxed for each call to this method, therefore the result can be unexpected."
   },
   {
-    "code": "CA2014",
-    "message": "Do not use stackalloc in loops",
-    "severity": "Warning",
-    "category": "Reliability",
-    "url": "https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca2014",
-    "description": "Stack space allocated by a stackalloc is only released at the end of the current method\u0027s invocation.  Using it in a loop can result in unbounded stack growth and eventual stack overflow conditions."
-  },
-  {
     "code": "CA2015",
     "message": "Do not define finalizers for types derived from MemoryManager\u003CT\u003E",
     "severity": "Warning",
     "category": "Reliability",
     "url": "https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca2015",
     "description": "Adding a finalizer to a type derived from MemoryManager\u003CT\u003E may permit memory to be freed while it is still in use by a Span\u003CT\u003E."
-  },
-  {
-    "code": "CA2016",
-    "message": "Forward the \u0027CancellationToken\u0027 parameter to methods",
-    "severity": "Info",
-    "category": "Reliability",
-    "url": "https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca2016",
-    "description": "Forward the \u0027CancellationToken\u0027 parameter to methods to ensure the operation cancellation notifications gets properly propagated, or pass in \u0027CancellationToken.None\u0027 explicitly to indicate intentionally not propagating the token."
   },
   {
     "code": "CA2017",
@@ -1710,14 +1558,6 @@
     "category": "Reliability",
     "url": "https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca2019",
     "description": "\u0027ThreadStatic\u0027 fields should be initialized lazily on use, not with inline initialization nor explicitly in a static constructor, which would only initialize the field on the thread that runs the type\u0027s static constructor."
-  },
-  {
-    "code": "CA2020",
-    "message": "Prevent behavioral change",
-    "severity": "Info",
-    "category": "Reliability",
-    "url": "https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca2020",
-    "description": "Some built-in operators added in .NET 7 behave differently when overflowing than did the corresponding user-defined operators in .NET 6 and earlier versions. Some operators that previously threw in an unchecked context now don\u0027t throw unless wrapped within a checked context. Also, some operators that did not previously throw in a checked context now throw unless wrapped in an unchecked context."
   },
   {
     "code": "CA2021",
@@ -1758,6 +1598,30 @@
     "category": "Reliability",
     "url": "https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca2025",
     "description": "Unawaited tasks that use \u0027IDisposable\u0027 instances may use those instances long after they have been disposed. Ensure tasks using those instances are completed before the instances are disposed."
+  },
+  {
+    "code": "CA2026",
+    "message": "Prefer JsonElement.Parse over JsonDocument.Parse().RootElement",
+    "severity": "Info",
+    "category": "Reliability",
+    "url": "https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca2026",
+    "description": "JsonDocument implements IDisposable and needs to be properly disposed. When only the RootElement is needed, prefer JsonElement.Parse which doesn\u0027t require disposal."
+  },
+  {
+    "code": "CA2027",
+    "message": "Cancel Task.Delay after Task.WhenAny completes",
+    "severity": "Info",
+    "category": "Reliability",
+    "url": "https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca2027",
+    "description": "When Task.Delay is used with Task.WhenAny to implement a timeout, the timer created by Task.Delay continues to run even after WhenAny completes, wasting resources. If your target framework supports Task.WaitAsync, use that instead as it has built-in timeout support without leaving timers running. Otherwise, pass a CancellationToken to Task.Delay that can be canceled when the operation completes."
+  },
+  {
+    "code": "CA2028",
+    "message": "Avoid redundant \u0027Regex.IsMatch\u0027 call before \u0027Regex.Match\u0027",
+    "severity": "Info",
+    "category": "Reliability",
+    "url": "https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca2028",
+    "description": "When \u0027Regex.IsMatch\u0027 is used to check for a match and then \u0027Regex.Match\u0027 is called with the same arguments, the regular expression is evaluated twice. Call \u0027Regex.Match\u0027 once and check \u0027Match.Success\u0027 to avoid redundant work."
   },
   {
     "code": "CA2100",
@@ -1912,14 +1776,6 @@
     "description": "In most programming languages there is no default implementation of the equality operator (==) for value types. If your programming language supports operator overloads, you should consider implementing the equality operator. Its behavior should be identical to that of Equals."
   },
   {
-    "code": "CA2234",
-    "message": "Pass system uri objects instead of strings",
-    "severity": "Warning",
-    "category": "Usage",
-    "url": "https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca2234",
-    "description": "A call is made to a method that has a string parameter whose name contains \u0022uri\u0022, \u0022URI\u0022, \u0022urn\u0022, \u0022URN\u0022, \u0022url\u0022, or \u0022URL\u0022. The declaring type of the method contains a corresponding method overload that has a System.Uri parameter."
-  },
-  {
     "code": "CA2235",
     "message": "Mark all non-serializable fields",
     "severity": "Warning",
@@ -2024,14 +1880,6 @@
     "description": "It is both clearer and likely faster to use \u0027string.Equals\u0027 instead of comparing the result of \u0027string.Compare\u0027 to zero."
   },
   {
-    "code": "CA2252",
-    "message": "This API requires opting into preview features",
-    "severity": "Error",
-    "category": "Usage",
-    "url": "https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca2252",
-    "description": "An assembly has to opt into preview features before using them."
-  },
-  {
     "code": "CA2253",
     "message": "Named placeholders should not be numeric values",
     "severity": "Info",
@@ -2088,14 +1936,6 @@
     "description": "\u0027ThreadStatic\u0027 only affects static fields. When applied to instance fields, it has no impact on behavior."
   },
   {
-    "code": "CA2260",
-    "message": "Use correct type parameter",
-    "severity": "Warning",
-    "category": "Usage",
-    "url": "https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca2260",
-    "description": "Generic math interfaces require the derived type itself to be used for the self recurring type parameter."
-  },
-  {
     "code": "CA2261",
     "message": "Do not use ConfigureAwaitOptions.SuppressThrowing with Task\u003CTResult\u003E",
     "severity": "Warning",
@@ -2112,14 +1952,6 @@
     "description": "The property \u0027MaxResponseHeadersLength\u0027 is measured in kilobytes, not in bytes. The provided value is multiplied by 1024, which might be greater than your intended maximum length."
   },
   {
-    "code": "CA2263",
-    "message": "Prefer generic overload when type is known",
-    "severity": "Info",
-    "category": "Usage",
-    "url": "https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca2263",
-    "description": "Using a generic overload is preferable to the \u0027System.Type\u0027 overload when the type is known, promoting cleaner and more type-safe code with improved compile-time checks."
-  },
-  {
     "code": "CA2264",
     "message": "Do not pass a non-nullable value to \u0027ArgumentNullException.ThrowIfNull\u0027",
     "severity": "Warning",
@@ -2134,14 +1966,6 @@
     "category": "Usage",
     "url": "https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca2265",
     "description": "Comparing a span to \u0027null\u0027 or \u0027default\u0027 might not do what you intended. \u0027default\u0027 and the \u0027null\u0027 literal are implicitly converted to \u0027Span\u003CT\u003E.Empty\u0027. Remove the redundant comparison or make the code more explicit by using \u0027IsEmpty\u0027."
-  },
-  {
-    "code": "CA2266",
-    "message": "File-based program entry point should start with \u0027#!\u0027",
-    "severity": "Warning",
-    "category": "Usage",
-    "url": "https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca2266",
-    "description": "When a file-based program consists of multiple files, the entry point file should start with a shebang (\u0027#!\u0027) line to clearly distinguish it from other included files."
   },
   {
     "code": "CA2300",
@@ -2280,59 +2104,11 @@
     "description": null
   },
   {
-    "code": "CA2352",
-    "message": "Unsafe DataSet or DataTable in serializable type can be vulnerable to remote code execution attacks",
-    "severity": "Warning",
-    "category": "Security",
-    "url": "https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca2352",
-    "description": null
-  },
-  {
-    "code": "CA2353",
-    "message": "Unsafe DataSet or DataTable in serializable type",
-    "severity": "Warning",
-    "category": "Security",
-    "url": "https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca2353",
-    "description": null
-  },
-  {
-    "code": "CA2354",
-    "message": "Unsafe DataSet or DataTable in deserialized object graph can be vulnerable to remote code execution attacks",
-    "severity": "Warning",
-    "category": "Security",
-    "url": "https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca2354",
-    "description": null
-  },
-  {
-    "code": "CA2355",
-    "message": "Unsafe DataSet or DataTable type found in deserializable object graph",
-    "severity": "Warning",
-    "category": "Security",
-    "url": "https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca2355",
-    "description": null
-  },
-  {
-    "code": "CA2356",
-    "message": "Unsafe DataSet or DataTable type in web deserializable object graph",
-    "severity": "Warning",
-    "category": "Security",
-    "url": "https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca2356",
-    "description": null
-  },
-  {
     "code": "CA2361",
     "message": "Ensure auto-generated class containing DataSet.ReadXml() is not used with untrusted data",
     "severity": "Warning",
     "category": "Security",
     "url": "https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca2361",
-    "description": null
-  },
-  {
-    "code": "CA2362",
-    "message": "Unsafe DataSet or DataTable in auto-generated serializable type can be vulnerable to remote code execution attacks",
-    "severity": "Warning",
-    "category": "Security",
-    "url": "https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca2362",
     "description": null
   },
   {
@@ -3089,7 +2865,7 @@
   },
   {
     "code": "CS0055",
-    "message": "Inconsistent accessibility: parameter type \u0027{1}\u0027 is less accessible than indexer \u0027{0}\u0027",
+    "message": "Inconsistent accessibility: parameter type \u0027{1}\u0027 is less accessible than indexer or property \u0027{0}\u0027",
     "severity": "Error",
     "category": "Compiler",
     "url": "https://learn.microsoft.com/dotnet/csharp/language-reference/compiler-messages/cs0055",
@@ -4345,7 +4121,7 @@
   },
   {
     "code": "CS0261",
-    "message": "Partial declarations of \u0027{0}\u0027 must be all classes, all record classes, all structs, all record structs, or all interfaces",
+    "message": "Partial declarations of \u0027{0}\u0027 must be all classes, all record classes, all structs, all unions, all record structs, or all interfaces",
     "severity": "Error",
     "category": "Compiler",
     "url": "https://learn.microsoft.com/dotnet/csharp/language-reference/compiler-messages/cs0261",
@@ -5665,7 +5441,7 @@
   },
   {
     "code": "CS0601",
-    "message": "The DllImport attribute must be specified on a method marked \u0027static\u0027 and \u0027extern\u0027",
+    "message": "The DllImport attribute must be specified on a method marked \u0027extern\u0027 that is either \u0027static\u0027 or an extension member",
     "severity": "Error",
     "category": "Compiler",
     "url": "https://learn.microsoft.com/dotnet/csharp/language-reference/compiler-messages/cs0601",
@@ -7329,7 +7105,7 @@
   },
   {
     "code": "CS1103",
-    "message": "The first parameter of an extension method cannot be of type \u0027{0}\u0027",
+    "message": "The receiver parameter of an extension cannot be of type \u0027{0}\u0027",
     "severity": "Error",
     "category": "Compiler",
     "url": "https://learn.microsoft.com/dotnet/csharp/language-reference/compiler-messages/cs1103",
@@ -9664,14 +9440,6 @@
     "description": null
   },
   {
-    "code": "CS1998",
-    "message": "This async method lacks \u0027await\u0027 operators and will run synchronously. Consider using the \u0027await\u0027 operator to await non-blocking API calls, or \u0027await Task.Run(...)\u0027 to do CPU-bound work on a background thread.",
-    "severity": "Warning",
-    "category": "Compiler",
-    "url": "https://learn.microsoft.com/dotnet/csharp/language-reference/compiler-messages/cs1998",
-    "description": null
-  },
-  {
     "code": "CS2001",
     "message": "Source file \u0027{0}\u0027 could not be found.",
     "severity": "Error",
@@ -10141,14 +9909,6 @@
     "severity": "Error",
     "category": "Compiler",
     "url": "https://learn.microsoft.com/dotnet/csharp/language-reference/compiler-messages/cs4003",
-    "description": null
-  },
-  {
-    "code": "CS4004",
-    "message": "Cannot await in an unsafe context",
-    "severity": "Error",
-    "category": "Compiler",
-    "url": "https://learn.microsoft.com/dotnet/csharp/language-reference/compiler-messages/cs4004",
     "description": null
   },
   {
@@ -10921,7 +10681,7 @@
   },
   {
     "code": "CS7083",
-    "message": "Expression must be implicitly convertible to Boolean or its type \u0027{0}\u0027 must define operator \u0027{1}\u0027.",
+    "message": "Expression must be implicitly convertible to Boolean or its type \u0027{0}\u0027 must not be an interface and must define operator \u0027{1}\u0027.",
     "severity": "Error",
     "category": "Compiler",
     "url": "https://learn.microsoft.com/dotnet/csharp/language-reference/compiler-messages/cs7083",
@@ -12337,7 +12097,7 @@
   },
   {
     "code": "CS8196",
-    "message": "Reference to an implicitly-typed out variable \u0027{0}\u0027 is not permitted in the same argument list.",
+    "message": "Reference to an implicitly-typed variable \u0027{0}\u0027 is not permitted in this location.",
     "severity": "Error",
     "category": "Compiler",
     "url": "https://learn.microsoft.com/dotnet/csharp/language-reference/compiler-messages/cs8196",
@@ -12465,7 +12225,7 @@
   },
   {
     "code": "CS8304",
-    "message": "Compiler version: \u0027{0}\u0027. Language version: {1}.",
+    "message": "Compiler version: \u0027{0}\u0027. Language version: {1}. Compiler path: \u0027{2}\u0027.",
     "severity": "Error",
     "category": "Compiler",
     "url": "https://learn.microsoft.com/dotnet/csharp/language-reference/compiler-messages/cs8304",
@@ -13389,6 +13149,14 @@
     "severity": "Warning",
     "category": "Compiler",
     "url": "https://learn.microsoft.com/dotnet/csharp/language-reference/compiler-messages/cs8524",
+    "description": null
+  },
+  {
+    "code": "CS8525",
+    "message": "A variable designator must come after a property pattern.",
+    "severity": "Error",
+    "category": "Compiler",
+    "url": "https://learn.microsoft.com/dotnet/csharp/language-reference/compiler-messages/cs8525",
     "description": null
   },
   {
@@ -14472,14 +14240,6 @@
     "description": null
   },
   {
-    "code": "CS8804",
-    "message": "Cannot specify /main if there is a compilation unit with top-level statements.",
-    "severity": "Error",
-    "category": "Compiler",
-    "url": "https://learn.microsoft.com/dotnet/csharp/language-reference/compiler-messages/cs8804",
-    "description": null
-  },
-  {
     "code": "CS8805",
     "message": "Program using top-level statements must be an executable.",
     "severity": "Error",
@@ -15457,7 +15217,7 @@
   },
   {
     "code": "CS8944",
-    "message": "\u0027{0}\u0027 is not an instance method, the receiver cannot be an interpolated string handler argument.",
+    "message": "\u0027{0}\u0027 is not an instance method, the receiver or extension receiver parameter cannot be an interpolated string handler argument.",
     "severity": "Error",
     "category": "Compiler",
     "url": "https://learn.microsoft.com/dotnet/csharp/language-reference/compiler-messages/cs8944",
@@ -16649,7 +16409,7 @@
   },
   {
     "code": "CS9103",
-    "message": "\u0027{0}\u0027 is defined in a module with an unrecognized RefSafetyRulesAttribute version, expecting \u002711\u0027.",
+    "message": "\u0027{0}\u0027 is defined in a module with an unrecognized {1} version, expecting \u0027{2}\u0027.",
     "severity": "Error",
     "category": "Compiler",
     "url": "https://learn.microsoft.com/dotnet/csharp/language-reference/compiler-messages/cs9103",
@@ -17273,7 +17033,7 @@
   },
   {
     "code": "CS9187",
-    "message": "Could not find an accessible \u0027{0}\u0027 method with the expected signature: a static method with a single parameter of type \u0027ReadOnlySpan\u003C{1}\u003E\u0027 and return type \u0027{2}\u0027.",
+    "message": "Could not find an accessible \u0027{0}\u0027 method with the expected signature: a static method whose last parameter is of type \u0027ReadOnlySpan\u003C{1}\u003E\u0027 and return type \u0027{2}\u0027.",
     "severity": "Error",
     "category": "Compiler",
     "url": "https://learn.microsoft.com/dotnet/csharp/language-reference/compiler-messages/cs9187",
@@ -17913,7 +17673,7 @@
   },
   {
     "code": "CS9271",
-    "message": "The type \u0027Microsoft.CodeAnalysis.EmbeddedAttribute\u0027 must be non-generic, internal, sealed, non-static, have a parameterless constructor, inherit from System.Attribute, and be able to be applied to any type.",
+    "message": "The type \u0027Microsoft.CodeAnalysis.EmbeddedAttribute\u0027 must be non-generic, internal, non-file, sealed, non-static, have a parameterless constructor, inherit from System.Attribute, and be able to be applied to any type.",
     "severity": "Error",
     "category": "Compiler",
     "url": "https://learn.microsoft.com/dotnet/csharp/language-reference/compiler-messages/cs9271",
@@ -18001,7 +17761,7 @@
   },
   {
     "code": "CS9282",
-    "message": "Extension declarations can include only methods or properties",
+    "message": "This member is not allowed in an extension block",
     "severity": "Error",
     "category": "Compiler",
     "url": "https://learn.microsoft.com/dotnet/csharp/language-reference/compiler-messages/cs9282",
@@ -18105,7 +17865,7 @@
   },
   {
     "code": "CS9295",
-    "message": "The extended type \u0027{0}\u0027 must reference all the type parameters declared by the extension, but type parameter \u0027{1}\u0027 is not referenced.",
+    "message": "The type parameter \u0060{0}\u0060 is not referenced by either the extension parameter or a parameter of this member",
     "severity": "Error",
     "category": "Compiler",
     "url": "https://learn.microsoft.com/dotnet/csharp/language-reference/compiler-messages/cs9295",
@@ -18113,7 +17873,7 @@
   },
   {
     "code": "CS9296",
-    "message": "An expression tree may not contain an extension property access",
+    "message": "An expression tree may not contain an extension property or indexer access",
     "severity": "Error",
     "category": "Compiler",
     "url": "https://learn.microsoft.com/dotnet/csharp/language-reference/compiler-messages/cs9296",
@@ -18129,7 +17889,7 @@
   },
   {
     "code": "CS9298",
-    "message": "\u0027#:\u0027 directives can be only used in file-based programs (\u0027/feature:FileBasedProgram\u0027)",
+    "message": "\u0027#:\u0027 directives can be only used in file-based programs (\u0027-features:FileBasedProgram\u0027)",
     "severity": "Error",
     "category": "Compiler",
     "url": "https://learn.microsoft.com/dotnet/csharp/language-reference/compiler-messages/cs9298",
@@ -18141,6 +17901,798 @@
     "severity": "Error",
     "category": "Compiler",
     "url": "https://learn.microsoft.com/dotnet/csharp/language-reference/compiler-messages/cs9299",
+    "description": null
+  },
+  {
+    "code": "CS9300",
+    "message": "The \u0027ref\u0027 receiver parameter of an extension block must be a value type or a generic type constrained to struct.",
+    "severity": "Error",
+    "category": "Compiler",
+    "url": "https://learn.microsoft.com/dotnet/csharp/language-reference/compiler-messages/cs9300",
+    "description": null
+  },
+  {
+    "code": "CS9301",
+    "message": "The \u0027in\u0027 or \u0027ref readonly\u0027 receiver parameter of extension must be a concrete (non-generic) value type.",
+    "severity": "Error",
+    "category": "Compiler",
+    "url": "https://learn.microsoft.com/dotnet/csharp/language-reference/compiler-messages/cs9301",
+    "description": null
+  },
+  {
+    "code": "CS9302",
+    "message": "\u0027{0}\u0027: new protected member declared in an extension block",
+    "severity": "Error",
+    "category": "Compiler",
+    "url": "https://learn.microsoft.com/dotnet/csharp/language-reference/compiler-messages/cs9302",
+    "description": null
+  },
+  {
+    "code": "CS9303",
+    "message": "\u0027{0}\u0027: cannot declare instance members in an extension block with an unnamed receiver parameter",
+    "severity": "Error",
+    "category": "Compiler",
+    "url": "https://learn.microsoft.com/dotnet/csharp/language-reference/compiler-messages/cs9303",
+    "description": null
+  },
+  {
+    "code": "CS9304",
+    "message": "\u0027{0}\u0027: cannot declare init-only accessors in an extension block",
+    "severity": "Error",
+    "category": "Compiler",
+    "url": "https://learn.microsoft.com/dotnet/csharp/language-reference/compiler-messages/cs9304",
+    "description": null
+  },
+  {
+    "code": "CS9305",
+    "message": "Cannot use modifiers on the unnamed receiver parameter of extension block",
+    "severity": "Error",
+    "category": "Compiler",
+    "url": "https://learn.microsoft.com/dotnet/csharp/language-reference/compiler-messages/cs9305",
+    "description": null
+  },
+  {
+    "code": "CS9306",
+    "message": "Types and aliases cannot be named \u0027extension\u0027.",
+    "severity": "Error",
+    "category": "Compiler",
+    "url": "https://learn.microsoft.com/dotnet/csharp/language-reference/compiler-messages/cs9306",
+    "description": null
+  },
+  {
+    "code": "CS9307",
+    "message": "An expression tree may not contain a named argument specification out of position",
+    "severity": "Error",
+    "category": "Compiler",
+    "url": "https://learn.microsoft.com/dotnet/csharp/language-reference/compiler-messages/cs9307",
+    "description": null
+  },
+  {
+    "code": "CS9308",
+    "message": "User-defined operator \u0027{0}\u0027 must be declared public",
+    "severity": "Error",
+    "category": "Compiler",
+    "url": "https://learn.microsoft.com/dotnet/csharp/language-reference/compiler-messages/cs9308",
+    "description": null
+  },
+  {
+    "code": "CS9309",
+    "message": "An extension member syntax is disallowed in nested position within an extension member syntax",
+    "severity": "Error",
+    "category": "Compiler",
+    "url": "https://learn.microsoft.com/dotnet/csharp/language-reference/compiler-messages/cs9309",
+    "description": null
+  },
+  {
+    "code": "CS9310",
+    "message": "The return type for this operator must be void",
+    "severity": "Error",
+    "category": "Compiler",
+    "url": "https://learn.microsoft.com/dotnet/csharp/language-reference/compiler-messages/cs9310",
+    "description": null
+  },
+  {
+    "code": "CS9311",
+    "message": "\u0027{0}\u0027 does not implement interface member \u0027{1}\u0027. \u0027{2}\u0027 cannot implement \u0027{1}\u0027 because one of them is not an operator.",
+    "severity": "Error",
+    "category": "Compiler",
+    "url": "https://learn.microsoft.com/dotnet/csharp/language-reference/compiler-messages/cs9311",
+    "description": null
+  },
+  {
+    "code": "CS9312",
+    "message": "\u0027{0}\u0027: cannot override inherited member \u0027{1}\u0027 because one of them is not an operator.",
+    "severity": "Error",
+    "category": "Compiler",
+    "url": "https://learn.microsoft.com/dotnet/csharp/language-reference/compiler-messages/cs9312",
+    "description": null
+  },
+  {
+    "code": "CS9313",
+    "message": "Overloaded compound assignment operator \u0027{0}\u0027 takes one parameter",
+    "severity": "Error",
+    "category": "Compiler",
+    "url": "https://learn.microsoft.com/dotnet/csharp/language-reference/compiler-messages/cs9313",
+    "description": null
+  },
+  {
+    "code": "CS9314",
+    "message": "\u0027#!\u0027 directives can be only used in scripts or file-based programs",
+    "severity": "Error",
+    "category": "Compiler",
+    "url": "https://learn.microsoft.com/dotnet/csharp/language-reference/compiler-messages/cs9314",
+    "description": null
+  },
+  {
+    "code": "CS9315",
+    "message": "Combined length of user strings used by the program exceeds allowed limit. Adding a string literal requires restarting the application.",
+    "severity": "Error",
+    "category": "Compiler",
+    "url": "https://learn.microsoft.com/dotnet/csharp/language-reference/compiler-messages/cs9315",
+    "description": null
+  },
+  {
+    "code": "CS9316",
+    "message": "Extension members are not allowed as an argument to \u0027nameof\u0027.",
+    "severity": "Error",
+    "category": "Compiler",
+    "url": "https://learn.microsoft.com/dotnet/csharp/language-reference/compiler-messages/cs9316",
+    "description": null
+  },
+  {
+    "code": "CS9317",
+    "message": "The parameter of a unary operator must be the extended type.",
+    "severity": "Error",
+    "category": "Compiler",
+    "url": "https://learn.microsoft.com/dotnet/csharp/language-reference/compiler-messages/cs9317",
+    "description": null
+  },
+  {
+    "code": "CS9318",
+    "message": "The parameter type for \u002B\u002B or -- operator must be the extended type.",
+    "severity": "Error",
+    "category": "Compiler",
+    "url": "https://learn.microsoft.com/dotnet/csharp/language-reference/compiler-messages/cs9318",
+    "description": null
+  },
+  {
+    "code": "CS9319",
+    "message": "One of the parameters of a binary operator must be the extended type.",
+    "severity": "Error",
+    "category": "Compiler",
+    "url": "https://learn.microsoft.com/dotnet/csharp/language-reference/compiler-messages/cs9319",
+    "description": null
+  },
+  {
+    "code": "CS9320",
+    "message": "The first operand of an overloaded shift operator must have the same type as the extended type",
+    "severity": "Error",
+    "category": "Compiler",
+    "url": "https://learn.microsoft.com/dotnet/csharp/language-reference/compiler-messages/cs9320",
+    "description": null
+  },
+  {
+    "code": "CS9321",
+    "message": "An extension block extending a static class cannot contain user-defined operators",
+    "severity": "Error",
+    "category": "Compiler",
+    "url": "https://learn.microsoft.com/dotnet/csharp/language-reference/compiler-messages/cs9321",
+    "description": null
+  },
+  {
+    "code": "CS9322",
+    "message": "Cannot declare instance operator for a struct unless containing extension block receiver parameter is a \u0027ref\u0027 parameter",
+    "severity": "Error",
+    "category": "Compiler",
+    "url": "https://learn.microsoft.com/dotnet/csharp/language-reference/compiler-messages/cs9322",
+    "description": null
+  },
+  {
+    "code": "CS9323",
+    "message": "Cannot declare instance extension operator for a type that is not known to be a struct and is not known to be a class",
+    "severity": "Error",
+    "category": "Compiler",
+    "url": "https://learn.microsoft.com/dotnet/csharp/language-reference/compiler-messages/cs9323",
+    "description": null
+  },
+  {
+    "code": "CS9324",
+    "message": "An expression tree may not contain \u0027\u0026\u0026\u0027 or \u0027||\u0027 operators that use extension user defined operators.",
+    "severity": "Error",
+    "category": "Compiler",
+    "url": "https://learn.microsoft.com/dotnet/csharp/language-reference/compiler-messages/cs9324",
+    "description": null
+  },
+  {
+    "code": "CS9325",
+    "message": "Interpolated string handler arguments are not allowed in this context.",
+    "severity": "Error",
+    "category": "Compiler",
+    "url": "https://learn.microsoft.com/dotnet/csharp/language-reference/compiler-messages/cs9325",
+    "description": null
+  },
+  {
+    "code": "CS9326",
+    "message": "\u0027{0}\u0027: extension member names cannot be the same as their extended type",
+    "severity": "Error",
+    "category": "Compiler",
+    "url": "https://learn.microsoft.com/dotnet/csharp/language-reference/compiler-messages/cs9326",
+    "description": null
+  },
+  {
+    "code": "CS9327",
+    "message": "Feature \u0027{0}\u0027 is not available in C# 14.0. Please use language version {1} or greater.",
+    "severity": "Error",
+    "category": "Compiler",
+    "url": "https://learn.microsoft.com/dotnet/csharp/language-reference/compiler-messages/cs9327",
+    "description": null
+  },
+  {
+    "code": "CS9328",
+    "message": "Method \u0027{0}\u0027 uses a feature that is not supported by runtime async. Opt the method out of runtime async by attributing it with \u0027System.Runtime.CompilerServices.RuntimeAsyncMethodGenerationAttribute(false)\u0027.",
+    "severity": "Error",
+    "category": "Compiler",
+    "url": "https://learn.microsoft.com/dotnet/csharp/language-reference/compiler-messages/cs9328",
+    "description": null
+  },
+  {
+    "code": "CS9329",
+    "message": "This extension block collides with another extension block. They result in conflicting content-based type names in metadata, so must be in separate enclosing static classes.",
+    "severity": "Error",
+    "category": "Compiler",
+    "url": "https://learn.microsoft.com/dotnet/csharp/language-reference/compiler-messages/cs9329",
+    "description": null
+  },
+  {
+    "code": "CS9330",
+    "message": "\u0027MethodImplAttribute.Async\u0027 cannot be manually applied to methods. Mark the method \u0027async\u0027.",
+    "severity": "Error",
+    "category": "Compiler",
+    "url": "https://learn.microsoft.com/dotnet/csharp/language-reference/compiler-messages/cs9330",
+    "description": null
+  },
+  {
+    "code": "CS9331",
+    "message": "\u0027{0}\u0027 cannot be applied manually.",
+    "severity": "Error",
+    "category": "Compiler",
+    "url": "https://learn.microsoft.com/dotnet/csharp/language-reference/compiler-messages/cs9331",
+    "description": null
+  },
+  {
+    "code": "CS9332",
+    "message": "Cannot use \u0027..\u0027 spread operator in the filter expression of a catch clause",
+    "severity": "Error",
+    "category": "Compiler",
+    "url": "https://learn.microsoft.com/dotnet/csharp/language-reference/compiler-messages/cs9332",
+    "description": null
+  },
+  {
+    "code": "CS9333",
+    "message": "\u0027{0}\u0027: type must be \u0027{1}\u0027 to match implemented member \u0027{2}\u0027",
+    "severity": "Error",
+    "category": "Compiler",
+    "url": "https://learn.microsoft.com/dotnet/csharp/language-reference/compiler-messages/cs9333",
+    "description": null
+  },
+  {
+    "code": "CS9334",
+    "message": "\u0027{0}\u0027: return type must be \u0027{1}\u0027 to match implemented member \u0027{2}\u0027",
+    "severity": "Error",
+    "category": "Compiler",
+    "url": "https://learn.microsoft.com/dotnet/csharp/language-reference/compiler-messages/cs9334",
+    "description": null
+  },
+  {
+    "code": "CS9336",
+    "message": "The pattern is redundant.",
+    "severity": "Warning",
+    "category": "Compiler",
+    "url": "https://learn.microsoft.com/dotnet/csharp/language-reference/compiler-messages/cs9336",
+    "description": null
+  },
+  {
+    "code": "CS9337",
+    "message": "The pattern is too complex to analyze for redundancy.",
+    "severity": "Hidden",
+    "category": "Compiler",
+    "url": "https://learn.microsoft.com/dotnet/csharp/language-reference/compiler-messages/cs9337",
+    "description": null
+  },
+  {
+    "code": "CS9338",
+    "message": "Inconsistent accessibility: type \u0027{1}\u0027 is less accessible than class \u0027{0}\u0027 ",
+    "severity": "Error",
+    "category": "Compiler",
+    "url": "https://learn.microsoft.com/dotnet/csharp/language-reference/compiler-messages/cs9338",
+    "description": null
+  },
+  {
+    "code": "CS9339",
+    "message": "The extension resolution is ambiguous between the following members: \u0027{0}\u0027 and \u0027{1}\u0027",
+    "severity": "Error",
+    "category": "Compiler",
+    "url": "https://learn.microsoft.com/dotnet/csharp/language-reference/compiler-messages/cs9339",
+    "description": null
+  },
+  {
+    "code": "CS9340",
+    "message": "Operator cannot be applied to operands of type \u0027{0}\u0027 and \u0027{1}\u0027. The closest inapplicable candidate is \u0027{2}\u0027",
+    "severity": "Error",
+    "category": "Compiler",
+    "url": "https://learn.microsoft.com/dotnet/csharp/language-reference/compiler-messages/cs9340",
+    "description": null
+  },
+  {
+    "code": "CS9341",
+    "message": "Operator cannot be applied to operand of type \u0027{0}\u0027. The closest inapplicable candidate is \u0027{1}\u0027",
+    "severity": "Error",
+    "category": "Compiler",
+    "url": "https://learn.microsoft.com/dotnet/csharp/language-reference/compiler-messages/cs9341",
+    "description": null
+  },
+  {
+    "code": "CS9342",
+    "message": "Operator resolution is ambiguous between the following members: \u0027{0}\u0027 and \u0027{1}\u0027",
+    "severity": "Error",
+    "category": "Compiler",
+    "url": "https://learn.microsoft.com/dotnet/csharp/language-reference/compiler-messages/cs9342",
+    "description": null
+  },
+  {
+    "code": "CS9343",
+    "message": "Cannot pass arguments to the base type without a parameter list on the type declaration.",
+    "severity": "Error",
+    "category": "Compiler",
+    "url": "https://learn.microsoft.com/dotnet/csharp/language-reference/compiler-messages/cs9343",
+    "description": null
+  },
+  {
+    "code": "CS9344",
+    "message": "The \u0027==\u0027 operator is not supported in a pattern.",
+    "severity": "Error",
+    "category": "Compiler",
+    "url": "https://learn.microsoft.com/dotnet/csharp/language-reference/compiler-messages/cs9344",
+    "description": null
+  },
+  {
+    "code": "CS9345",
+    "message": "The \u0027!=\u0027 operator is not supported in a pattern. Use \u0027not\u0027 to represent a negated pattern.",
+    "severity": "Error",
+    "category": "Compiler",
+    "url": "https://learn.microsoft.com/dotnet/csharp/language-reference/compiler-messages/cs9345",
+    "description": null
+  },
+  {
+    "code": "CS9346",
+    "message": "Update requires emitting explicit interface implementation, which is not supported by the runtime without restarting the application.",
+    "severity": "Error",
+    "category": "Compiler",
+    "url": "https://learn.microsoft.com/dotnet/csharp/language-reference/compiler-messages/cs9346",
+    "description": null
+  },
+  {
+    "code": "CS9347",
+    "message": "Static members cannot access the value of extension parameter \u0027{0}\u0027.",
+    "severity": "Error",
+    "category": "Compiler",
+    "url": "https://learn.microsoft.com/dotnet/csharp/language-reference/compiler-messages/cs9347",
+    "description": null
+  },
+  {
+    "code": "CS9348",
+    "message": "A compilation unit cannot directly contain members such as fields, methods or properties",
+    "severity": "Error",
+    "category": "Compiler",
+    "url": "https://learn.microsoft.com/dotnet/csharp/language-reference/compiler-messages/cs9348",
+    "description": null
+  },
+  {
+    "code": "CS9349",
+    "message": "The \u0027scoped\u0027 modifier cannot come after an \u0027in\u0027, \u0027out\u0027, \u0027ref\u0027 or \u0027readonly\u0027 modifier.",
+    "severity": "Error",
+    "category": "Compiler",
+    "url": "https://learn.microsoft.com/dotnet/csharp/language-reference/compiler-messages/cs9349",
+    "description": null
+  },
+  {
+    "code": "CS9350",
+    "message": "The \u0027{0}\u0027 modifier cannot immediately follow the \u0027scoped\u0027 modifier.",
+    "severity": "Error",
+    "category": "Compiler",
+    "url": "https://learn.microsoft.com/dotnet/csharp/language-reference/compiler-messages/cs9350",
+    "description": null
+  },
+  {
+    "code": "CS9351",
+    "message": "Use of \u0027StructLayoutAttribute\u0027 and \u0027ExtendedLayoutAttribute\u0027 on the same type is not allowed.",
+    "severity": "Error",
+    "category": "Compiler",
+    "url": "https://learn.microsoft.com/dotnet/csharp/language-reference/compiler-messages/cs9351",
+    "description": null
+  },
+  {
+    "code": "CS9352",
+    "message": "The target runtime does not support extended layout types.",
+    "severity": "Error",
+    "category": "Compiler",
+    "url": "https://learn.microsoft.com/dotnet/csharp/language-reference/compiler-messages/cs9352",
+    "description": null
+  },
+  {
+    "code": "CS9353",
+    "message": "\u0027{0}\u0027 does not contain a definition for \u0027{1}\u0027 and no accessible extension method \u0027{1}\u0027 accepting a first argument of type \u0027{0}\u0027 could be found (did you mean to iterate over the async collection with \u0027await foreach\u0027 instead?)",
+    "severity": "Error",
+    "category": "Compiler",
+    "url": "https://learn.microsoft.com/dotnet/csharp/language-reference/compiler-messages/cs9353",
+    "description": null
+  },
+  {
+    "code": "CS9354",
+    "message": "\u0027with(...)\u0027 element must be the first element",
+    "severity": "Error",
+    "category": "Compiler",
+    "url": "https://learn.microsoft.com/dotnet/csharp/language-reference/compiler-messages/cs9354",
+    "description": null
+  },
+  {
+    "code": "CS9355",
+    "message": "\u0027with(...)\u0027 elements are not supported for type \u0027{0}\u0027",
+    "severity": "Error",
+    "category": "Compiler",
+    "url": "https://learn.microsoft.com/dotnet/csharp/language-reference/compiler-messages/cs9355",
+    "description": null
+  },
+  {
+    "code": "CS9356",
+    "message": "\u0027with(...)\u0027 element arguments cannot be dynamic",
+    "severity": "Error",
+    "category": "Compiler",
+    "url": "https://learn.microsoft.com/dotnet/csharp/language-reference/compiler-messages/cs9356",
+    "description": null
+  },
+  {
+    "code": "CS9357",
+    "message": "\u0027with(...)\u0027 element for a read-only interface must be empty if present",
+    "severity": "Error",
+    "category": "Compiler",
+    "url": "https://learn.microsoft.com/dotnet/csharp/language-reference/compiler-messages/cs9357",
+    "description": null
+  },
+  {
+    "code": "CS9358",
+    "message": "Element type of this collection may not be a ref struct or a type parameter allowing ref structs",
+    "severity": "Error",
+    "category": "Compiler",
+    "url": "https://learn.microsoft.com/dotnet/csharp/language-reference/compiler-messages/cs9358",
+    "description": null
+  },
+  {
+    "code": "CS9359",
+    "message": "No overload for method \u0027{0}\u0027 takes {1} \u0027with(...)\u0027 element arguments",
+    "severity": "Error",
+    "category": "Compiler",
+    "url": "https://learn.microsoft.com/dotnet/csharp/language-reference/compiler-messages/cs9359",
+    "description": null
+  },
+  {
+    "code": "CS9360",
+    "message": "This operation may only be used in an unsafe context",
+    "severity": "Error",
+    "category": "Compiler",
+    "url": "https://learn.microsoft.com/dotnet/csharp/language-reference/compiler-messages/cs9360",
+    "description": null
+  },
+  {
+    "code": "CS9361",
+    "message": "stackalloc expression without an initializer inside SkipLocalsInit may only be used in an unsafe context",
+    "severity": "Error",
+    "category": "Compiler",
+    "url": "https://learn.microsoft.com/dotnet/csharp/language-reference/compiler-messages/cs9361",
+    "description": null
+  },
+  {
+    "code": "CS9362",
+    "message": "\u0027{0}\u0027 must be used in an unsafe context because it is marked as \u0027unsafe\u0027",
+    "severity": "Error",
+    "category": "Compiler",
+    "url": "https://learn.microsoft.com/dotnet/csharp/language-reference/compiler-messages/cs9362",
+    "description": null
+  },
+  {
+    "code": "CS9363",
+    "message": "\u0027{0}\u0027 must be used in an unsafe context because it has pointers in its signature",
+    "severity": "Error",
+    "category": "Compiler",
+    "url": "https://learn.microsoft.com/dotnet/csharp/language-reference/compiler-messages/cs9363",
+    "description": null
+  },
+  {
+    "code": "CS9364",
+    "message": "Unsafe member \u0027{0}\u0027 cannot override safe member \u0027{1}\u0027",
+    "severity": "Error",
+    "category": "Compiler",
+    "url": "https://learn.microsoft.com/dotnet/csharp/language-reference/compiler-messages/cs9364",
+    "description": null
+  },
+  {
+    "code": "CS9365",
+    "message": "Unsafe member \u0027{0}\u0027 cannot implicitly implement safe member \u0027{1}\u0027",
+    "severity": "Error",
+    "category": "Compiler",
+    "url": "https://learn.microsoft.com/dotnet/csharp/language-reference/compiler-messages/cs9365",
+    "description": null
+  },
+  {
+    "code": "CS9366",
+    "message": "Unsafe member \u0027{0}\u0027 cannot implement safe member \u0027{1}\u0027",
+    "severity": "Error",
+    "category": "Compiler",
+    "url": "https://learn.microsoft.com/dotnet/csharp/language-reference/compiler-messages/cs9366",
+    "description": null
+  },
+  {
+    "code": "CS9369",
+    "message": "An expression tree may not contain a union conversion.",
+    "severity": "Error",
+    "category": "Compiler",
+    "url": "https://learn.microsoft.com/dotnet/csharp/language-reference/compiler-messages/cs9369",
+    "description": null
+  },
+  {
+    "code": "CS9370",
+    "message": "A union declaration must specify at least one case type.",
+    "severity": "Error",
+    "category": "Compiler",
+    "url": "https://learn.microsoft.com/dotnet/csharp/language-reference/compiler-messages/cs9370",
+    "description": null
+  },
+  {
+    "code": "CS9371",
+    "message": "Cannot convert type \u0027{0}\u0027 to \u0027object\u0027 via an implicit reference or boxing conversion",
+    "severity": "Error",
+    "category": "Compiler",
+    "url": "https://learn.microsoft.com/dotnet/csharp/language-reference/compiler-messages/cs9371",
+    "description": null
+  },
+  {
+    "code": "CS9372",
+    "message": "An expression of type \u0027{0}\u0027 cannot be handled by this pattern, see additional errors at this location.",
+    "severity": "Error",
+    "category": "Compiler",
+    "url": "https://learn.microsoft.com/dotnet/csharp/language-reference/compiler-messages/cs9372",
+    "description": null
+  },
+  {
+    "code": "CS9373",
+    "message": "Instance fields, auto-properties or field-like events are not permitted in a \u0027union\u0027 declaration.",
+    "severity": "Error",
+    "category": "Compiler",
+    "url": "https://learn.microsoft.com/dotnet/csharp/language-reference/compiler-messages/cs9373",
+    "description": null
+  },
+  {
+    "code": "CS9374",
+    "message": "Explicitly declared public constructors with a single parameter are not permitted in a \u0027union\u0027 declaration.",
+    "severity": "Error",
+    "category": "Compiler",
+    "url": "https://learn.microsoft.com/dotnet/csharp/language-reference/compiler-messages/cs9374",
+    "description": null
+  },
+  {
+    "code": "CS9375",
+    "message": "A constructor declared in a \u0027union\u0027 declaration must have a \u0027this\u0027 initializer that calls a synthesized constructor or an explicitly declared constructor.",
+    "severity": "Error",
+    "category": "Compiler",
+    "url": "https://learn.microsoft.com/dotnet/csharp/language-reference/compiler-messages/cs9375",
+    "description": null
+  },
+  {
+    "code": "CS9376",
+    "message": "An unsafe context is required for constructor \u0027{0}\u0027 marked as \u0027unsafe\u0027 to satisfy the \u0027new()\u0027 constraint of type parameter \u0027{1}\u0027 in \u0027{2}\u0027",
+    "severity": "Error",
+    "category": "Compiler",
+    "url": "https://learn.microsoft.com/dotnet/csharp/language-reference/compiler-messages/cs9376",
+    "description": null
+  },
+  {
+    "code": "CS9377",
+    "message": "The \u0027unsafe\u0027 modifier does not have any effect here under the current memory safety rules.",
+    "severity": "Error",
+    "category": "Compiler",
+    "url": "https://learn.microsoft.com/dotnet/csharp/language-reference/compiler-messages/cs9377",
+    "description": null
+  },
+  {
+    "code": "CS9378",
+    "message": "\u0027#!\u0027 must be the first characters on the first line of the file",
+    "severity": "Error",
+    "category": "Compiler",
+    "url": "https://learn.microsoft.com/dotnet/csharp/language-reference/compiler-messages/cs9378",
+    "description": null
+  },
+  {
+    "code": "CS9379",
+    "message": "Do not use \u0027RequiresUnsafeAttribute\u0027 in source; use the \u0027unsafe\u0027 modifier instead.",
+    "severity": "Error",
+    "category": "Compiler",
+    "url": "https://learn.microsoft.com/dotnet/csharp/language-reference/compiler-messages/cs9379",
+    "description": null
+  },
+  {
+    "code": "CS9380",
+    "message": "Types and aliases cannot be named \u0027closed\u0027.",
+    "severity": "Error",
+    "category": "Compiler",
+    "url": "https://learn.microsoft.com/dotnet/csharp/language-reference/compiler-messages/cs9380",
+    "description": null
+  },
+  {
+    "code": "CS9381",
+    "message": "\u0027{0}\u0027: a closed type cannot be sealed or static",
+    "severity": "Error",
+    "category": "Compiler",
+    "url": "https://learn.microsoft.com/dotnet/csharp/language-reference/compiler-messages/cs9381",
+    "description": null
+  },
+  {
+    "code": "CS9382",
+    "message": "\u0027{0}\u0027: cannot use a closed type \u0027{1}\u0027 from another assembly as a base type.",
+    "severity": "Error",
+    "category": "Compiler",
+    "url": "https://learn.microsoft.com/dotnet/csharp/language-reference/compiler-messages/cs9382",
+    "description": null
+  },
+  {
+    "code": "CS9383",
+    "message": "\u0027{0}\u0027: The type parameter \u0027{1}\u0027 must be referenced in the base type \u0027{2}\u0027 because the base type is closed.",
+    "severity": "Error",
+    "category": "Compiler",
+    "url": "https://learn.microsoft.com/dotnet/csharp/language-reference/compiler-messages/cs9383",
+    "description": null
+  },
+  {
+    "code": "CS9384",
+    "message": "\u0027{0}\u0027: a closed type cannot be marked abstract because it is always implicitly abstract.",
+    "severity": "Error",
+    "category": "Compiler",
+    "url": "https://learn.microsoft.com/dotnet/csharp/language-reference/compiler-messages/cs9384",
+    "description": null
+  },
+  {
+    "code": "CS9385",
+    "message": "A union type must have at least one union creation member.",
+    "severity": "Error",
+    "category": "Compiler",
+    "url": "https://learn.microsoft.com/dotnet/csharp/language-reference/compiler-messages/cs9385",
+    "description": null
+  },
+  {
+    "code": "CS9386",
+    "message": "A union member provider type must have an instance \u0027Value\u0027 property of type \u0027object?\u0027 or \u0027object\u0027. The property must have a public get accessor.",
+    "severity": "Error",
+    "category": "Compiler",
+    "url": "https://learn.microsoft.com/dotnet/csharp/language-reference/compiler-messages/cs9386",
+    "description": null
+  },
+  {
+    "code": "CS9387",
+    "message": "A \u0027union\u0027 declaration cannot use a union member provider interface.",
+    "severity": "Error",
+    "category": "Compiler",
+    "url": "https://learn.microsoft.com/dotnet/csharp/language-reference/compiler-messages/cs9387",
+    "description": null
+  },
+  {
+    "code": "CS9388",
+    "message": "The \u0027safe\u0027 and \u0027unsafe\u0027 modifiers cannot be used together.",
+    "severity": "Error",
+    "category": "Compiler",
+    "url": "https://learn.microsoft.com/dotnet/csharp/language-reference/compiler-messages/cs9388",
+    "description": null
+  },
+  {
+    "code": "CS9389",
+    "message": "\u0027extern\u0027 member must be marked \u0027unsafe\u0027 or \u0027safe\u0027.",
+    "severity": "Error",
+    "category": "Compiler",
+    "url": "https://learn.microsoft.com/dotnet/csharp/language-reference/compiler-messages/cs9389",
+    "description": null
+  },
+  {
+    "code": "CS9390",
+    "message": "Both partial member declarations must be marked \u0027safe\u0027 or neither may be marked \u0027safe\u0027",
+    "severity": "Error",
+    "category": "Compiler",
+    "url": "https://learn.microsoft.com/dotnet/csharp/language-reference/compiler-messages/cs9390",
+    "description": null
+  },
+  {
+    "code": "CS9391",
+    "message": "Record member \u0027{0}\u0027 must be declared explicitly because \u0027{1}\u0027 is abstract.",
+    "severity": "Error",
+    "category": "Compiler",
+    "url": "https://learn.microsoft.com/dotnet/csharp/language-reference/compiler-messages/cs9391",
+    "description": null
+  },
+  {
+    "code": "CS9392",
+    "message": "Field in a type with explicit or extended layout, nonzero packing size, or nonzero size must be marked \u0027unsafe\u0027 or \u0027safe\u0027.",
+    "severity": "Error",
+    "category": "Compiler",
+    "url": "https://learn.microsoft.com/dotnet/csharp/language-reference/compiler-messages/cs9392",
+    "description": null
+  },
+  {
+    "code": "CS9393",
+    "message": "No enclosing loop or switch statement with the label \u0027{0}\u0027 out of which to break",
+    "severity": "Error",
+    "category": "Compiler",
+    "url": "https://learn.microsoft.com/dotnet/csharp/language-reference/compiler-messages/cs9393",
+    "description": null
+  },
+  {
+    "code": "CS9394",
+    "message": "No enclosing loop with the label \u0027{0}\u0027 out of which to continue",
+    "severity": "Error",
+    "category": "Compiler",
+    "url": "https://learn.microsoft.com/dotnet/csharp/language-reference/compiler-messages/cs9394",
+    "description": null
+  },
+  {
+    "code": "CS9395",
+    "message": "\u0027System.Runtime.CompilerServices.IsClosedTypeAttribute.DerivedTypes\u0027 must be an instance property with public get and set accessors, no parameters, and type \u0027System.Type[]\u0027.",
+    "severity": "Error",
+    "category": "Compiler",
+    "url": "https://learn.microsoft.com/dotnet/csharp/language-reference/compiler-messages/cs9395",
+    "description": null
+  },
+  {
+    "code": "CS9396",
+    "message": "Cannot specify \u0027unsafe\u0027 or \u0027safe\u0027 modifiers on both property or indexer \u0027{0}\u0027 and its accessor. Remove one of them.",
+    "severity": "Error",
+    "category": "Compiler",
+    "url": "https://learn.microsoft.com/dotnet/csharp/language-reference/compiler-messages/cs9396",
+    "description": null
+  },
+  {
+    "code": "CS9397",
+    "message": "Cannot specify the same \u0027unsafe\u0027 or \u0027safe\u0027 modifier on all accessors of property or indexer \u0027{0}\u0027. Instead, put that modifier on the property itself.",
+    "severity": "Error",
+    "category": "Compiler",
+    "url": "https://learn.microsoft.com/dotnet/csharp/language-reference/compiler-messages/cs9397",
+    "description": null
+  },
+  {
+    "code": "CS9398",
+    "message": "Cannot await in context of a \u0027fixed\u0027 statement",
+    "severity": "Error",
+    "category": "Compiler",
+    "url": "https://learn.microsoft.com/dotnet/csharp/language-reference/compiler-messages/cs9398",
+    "description": null
+  },
+  {
+    "code": "CS9399",
+    "message": "Feature \u0027{0}\u0027 is not available in C# 15.0. Please use language version {1} or greater.",
+    "severity": "Error",
+    "category": "Compiler",
+    "url": "https://learn.microsoft.com/dotnet/csharp/language-reference/compiler-messages/cs9399",
+    "description": null
+  },
+  {
+    "code": "CS9400",
+    "message": "Invalid \u0027{0}\u0027 value: \u0027{1}\u0027. Accepted values are: {2}",
+    "severity": "Error",
+    "category": "Compiler",
+    "url": "https://learn.microsoft.com/dotnet/csharp/language-reference/compiler-messages/cs9400",
+    "description": null
+  },
+  {
+    "code": "CS9401",
+    "message": "Unsafe or safe declaration modifiers may only appear if compiling with /unsafe.",
+    "severity": "Error",
+    "category": "Compiler",
+    "url": "https://learn.microsoft.com/dotnet/csharp/language-reference/compiler-messages/cs9401",
     "description": null
   },
   {
@@ -18412,7 +18964,7 @@
     "message": "Invalid format string",
     "severity": "Info",
     "category": "Compiler",
-    "url": null,
+    "url": "https://learn.microsoft.com/dotnet/fundamentals/code-analysis/style-rules/ide0043",
     "description": null
   },
   {
@@ -18800,6 +19352,14 @@
     "description": null
   },
   {
+    "code": "IDE0221",
+    "message": "Add explicit cast",
+    "severity": "Hidden",
+    "category": "Style",
+    "url": "https://learn.microsoft.com/dotnet/fundamentals/code-analysis/style-rules/ide0221",
+    "description": null
+  },
+  {
     "code": "IDE0230",
     "message": "Use UTF-8 string literal",
     "severity": "Hidden",
@@ -18957,6 +19517,54 @@
     "severity": "Hidden",
     "category": "Style",
     "url": "https://learn.microsoft.com/dotnet/fundamentals/code-analysis/style-rules/ide0350",
+    "description": null
+  },
+  {
+    "code": "IDE0360",
+    "message": "Simplify property accessor",
+    "severity": "Hidden",
+    "category": "Style",
+    "url": "https://learn.microsoft.com/dotnet/fundamentals/code-analysis/style-rules/ide0360",
+    "description": null
+  },
+  {
+    "code": "IDE0370",
+    "message": "Remove unnecessary suppression",
+    "severity": "Hidden",
+    "category": "Style",
+    "url": "https://learn.microsoft.com/dotnet/fundamentals/code-analysis/style-rules/ide0370",
+    "description": null
+  },
+  {
+    "code": "IDE0380",
+    "message": "Remove unnecessary \u0027unsafe\u0027 modifier",
+    "severity": "Hidden",
+    "category": "Style",
+    "url": "https://learn.microsoft.com/dotnet/fundamentals/code-analysis/style-rules/ide0380",
+    "description": null
+  },
+  {
+    "code": "IDE0390",
+    "message": "Make method synchronous",
+    "severity": "Hidden",
+    "category": "Style",
+    "url": "https://learn.microsoft.com/dotnet/fundamentals/code-analysis/style-rules/ide0390",
+    "description": null
+  },
+  {
+    "code": "IDE0391",
+    "message": "Make method synchronous",
+    "severity": "Hidden",
+    "category": "Style",
+    "url": "https://learn.microsoft.com/dotnet/fundamentals/code-analysis/style-rules/ide0391",
+    "description": null
+  },
+  {
+    "code": "IDE0410",
+    "message": "Use labeled jump statement",
+    "severity": "Hidden",
+    "category": "Style",
+    "url": "https://learn.microsoft.com/dotnet/fundamentals/code-analysis/style-rules/ide0410",
     "description": null
   },
   {

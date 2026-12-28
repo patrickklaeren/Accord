@@ -1,4 +1,4 @@
-<Project Sdk="Aspire.AppHost.Sdk/13.4.6">
+<Project Sdk="Microsoft.NET.Sdk">
 
     <PropertyGroup>
         <OutputType>Exe</OutputType>
@@ -7,12 +7,12 @@
     </PropertyGroup>
 
     <ItemGroup>
-        <ProjectReference Include="..\Accord.Web\Accord.Web.csproj" />
-    </ItemGroup>
-
-    <ItemGroup>
+        <PackageReference Include="Aspire.Hosting.AppHost" />
         <PackageReference Include="Aspire.Hosting.Docker" />
+        <PackageReference Include="Aspire.Hosting.Dotnet" />
         <PackageReference Include="Aspire.Hosting.PostgreSQL" />
+        <!-- Remove when Aspire resolves YamlDotNet 18.1.2 or later (GHSA-r5w3-c3gf-w53h). -->
+        <PackageReference Include="YamlDotNet" />
     </ItemGroup>
 
 </Project>

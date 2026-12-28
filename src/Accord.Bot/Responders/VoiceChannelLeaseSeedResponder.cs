@@ -4,8 +4,8 @@ using System.Threading;
 using System.Threading.Tasks;
 using Accord.Bot.Helpers;
 using Accord.Services;
+using Accord.Services.Messaging;
 using Accord.Services.VoiceChannelLeasing;
-using MediatR;
 using Remora.Discord.API.Abstractions.Gateway.Events;
 using Remora.Discord.Gateway.Responders;
 using Remora.Results;
@@ -15,7 +15,7 @@ namespace Accord.Bot.Responders;
 public class VoiceChannelLeaseSeedResponder(
     VoiceChannelLeaseOccupancyTracker occupancyTracker,
     DiscordConfiguration discordConfiguration,
-    IMediator mediator) : IResponder<IGuildCreate>
+    IDispatcher dispatcher) : IResponder<IGuildCreate>
 {
     public async Task<Result> RespondAsync(IGuildCreate gatewayEvent, CancellationToken ct = new CancellationToken())
     {
@@ -27,7 +27,7 @@ public class VoiceChannelLeaseSeedResponder(
         if (guild.ID.Value != discordConfiguration.GuildId)
             return Result.FromSuccess();
 
-        var activeLeases = await mediator.Send(new GetActiveVoiceChannelLeasesRequest(), ct);
+        var activeLeases = await dispatcher.Send(new GetActiveVoiceChannelLeasesRequest(), ct);
         var leasedChannelIds = activeLeases.Select(x => x.DiscordChannelId).ToList();
 
         var voiceStates = new List<(ulong UserId, ulong? ChannelId)>();

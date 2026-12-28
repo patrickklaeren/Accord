@@ -1,12 +1,13 @@
 ﻿using System.Threading;
 using System.Threading.Tasks;
 using Accord.Services;
-using MediatR;
+using Accord.Services.Messaging;
 using Remora.Discord.API.Abstractions.Rest;
 using Remora.Rest.Core;
 
 namespace Accord.Bot.Services;
 
+[RegisterTransient]
 public class GetGuildChannelHandler(IDiscordRestChannelAPI channelApi) 
     : IRequestHandler<GetDiscordGuildChannelRequest, ServiceResponse<DiscordGuildChannelDto>>
 {

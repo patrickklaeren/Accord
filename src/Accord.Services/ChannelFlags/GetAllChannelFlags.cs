@@ -4,7 +4,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using Accord.Domain;
 using Accord.Domain.Model;
-using MediatR;
+using Accord.Services.Messaging;
 using Microsoft.EntityFrameworkCore;
 
 namespace Accord.Services.ChannelFlags;
@@ -15,6 +15,7 @@ public sealed record GetAllChannelFlagsResponse(IReadOnlyCollection<ChannelFlagD
 
 public sealed record ChannelFlagDto(ulong DiscordChannelId, ChannelFlagType Type);
 
+[RegisterTransient]
 internal class GetAllChannelFlagsHandler(AccordContext db)
     : IRequestHandler<GetAllChannelFlagsRequest, GetAllChannelFlagsResponse>
 {

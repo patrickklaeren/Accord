@@ -3,13 +3,14 @@ using System.Threading;
 using System.Threading.Tasks;
 using Accord.Domain;
 using Accord.Domain.Model;
-using MediatR;
+using Accord.Services.Messaging;
 using Microsoft.EntityFrameworkCore;
 
 namespace Accord.Services.Starboard;
 
 public sealed record AddStarboardChannelRequest(ulong? DiscordChannelBeingStarredInId, ulong DiscordStarboardChannelId) : IRequest<ServiceResponse>;
 
+[RegisterTransient]
 internal class AddStarboardChannelHandler(AccordContext db) 
     : IRequestHandler<AddStarboardChannelRequest, ServiceResponse>
 {

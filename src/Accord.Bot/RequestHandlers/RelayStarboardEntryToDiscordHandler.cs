@@ -3,8 +3,8 @@ using System.Drawing;
 using System.Threading;
 using System.Threading.Tasks;
 using Accord.Bot.Helpers;
+using Accord.Services.Messaging;
 using Accord.Services.Starboard;
-using MediatR;
 using Remora.Discord.API.Abstractions.Objects;
 using Remora.Discord.API.Abstractions.Rest;
 using Remora.Discord.API.Objects;
@@ -13,6 +13,7 @@ using Remora.Results;
 
 namespace Accord.Bot.RequestHandlers;
 
+[RegisterTransient]
 public class RelayStarboardEntryToDiscordHandler(
     EmbedFactory embedFactory,
     IDiscordRestChannelAPI channelApi,
@@ -82,10 +83,11 @@ public class RelayStarboardEntryToDiscordHandler(
         var embedBuilder = embedFactory.FromMessage(starredMessage);
         
         embedBuilder.WithColour(Color.Gold);
-        
+        var author = starredMessage.Author.ID.ToUserMention();
         var jumpLink = jumpLinkHelper.FromMessage(starredMessage);
         var markdownLink = $"#{channel.Name} [(click here)]({jumpLink})";
-        embedBuilder.AddField(new EmbedField("Posted in", $"**{markdownLink}**"));
+        embedBuilder.AddField(new EmbedField("Posted in", $"**{markdownLink}**", true));
+        embedBuilder.AddField(new EmbedField("Author", author, true));
         
         var embed = embedBuilder.Build();
         return embed.IsSuccess ? embed.Entity : null;

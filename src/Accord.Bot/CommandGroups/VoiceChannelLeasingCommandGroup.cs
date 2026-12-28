@@ -1,8 +1,8 @@
 using System.ComponentModel;
 using System.Threading.Tasks;
 using Accord.Bot.Helpers;
+using Accord.Services.Messaging;
 using Accord.Services.VoiceChannelLeasing;
-using MediatR;
 using Remora.Commands.Attributes;
 using Remora.Discord.Commands.Attributes;
 using Remora.Discord.Commands.Contexts;
@@ -16,7 +16,7 @@ public class VoiceChannelLeasingCommandGroup(
     ICommandContext commandContext,
     FeedbackService feedbackService,
     PermissionUserFactory permissionUserFactory,
-    IMediator mediator)
+    IDispatcher dispatcher)
     : AccordCommandGroup
 {
     [Command("lease"), Description("Lease a voice channel that is automatically removed once everyone leaves"), Ephemeral]
@@ -30,11 +30,11 @@ public class VoiceChannelLeasingCommandGroup(
 
         var channelName = $"{commandContext.GetExecutingUser().Username}'s channel";
 
-        var response = await mediator.Send(new LeaseVoiceChannelRequest(
+        var response = await dispatcher.Send(new LeaseVoiceChannelRequest(
             executingUser,
             proxy.GuildId.Value,
             channelName,
-            maxUsers));
+            maxUsers), CancellationToken);
 
         await response.GetAction(
             async () => await feedbackService.SendContextualAsync(
@@ -49,7 +49,7 @@ public class VoiceChannelLeasingCommandGroup(
     {
         var executingUser = await commandContext.ToPermissionUser(permissionUserFactory);
 
-        var response = await mediator.Send(new DisbandVoiceChannelRequest(executingUser));
+        var response = await dispatcher.Send(new DisbandVoiceChannelRequest(executingUser), CancellationToken);
 
         await response.GetAction(
             async () => await feedbackService.SendContextualAsync(

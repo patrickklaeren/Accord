@@ -1,6 +1,6 @@
 using System.Threading;
 using System.Threading.Tasks;
-using MediatR;
+using Accord.Services.Messaging;
 
 namespace Accord.Services.Paste;
 
@@ -10,6 +10,7 @@ public sealed record CreatePasteRequest(
     string? Title = null
 ) : IRequest<ServiceResponse<string>>;
 
+[RegisterTransient]
 public class CreatePasteHandler(PasteApiService pasteApiService)
     : IRequestHandler<CreatePasteRequest, ServiceResponse<string>>
 {

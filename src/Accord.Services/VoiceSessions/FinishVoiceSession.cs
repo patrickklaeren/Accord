@@ -3,7 +3,7 @@ using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 using Accord.Domain;
-using MediatR;
+using Accord.Services.Messaging;
 using Microsoft.EntityFrameworkCore;
 
 namespace Accord.Services.VoiceSessions;
@@ -21,7 +21,8 @@ public sealed record LeftVoiceRequest(ulong DiscordGuildId, ulong DiscordUserId,
 // unique session ID, the same session ID could then be used for
 // subsequent voice connections. This sucks.
 // https://discord.com/developers/docs/resources/voice#voice-state-object
-internal class FinishVoiceSessionHandler(AccordContext db, IMediator mediator) : IRequestHandler<FinishVoiceSessionRequest>
+[RegisterTransient]
+internal class FinishVoiceSessionHandler(AccordContext db, IDispatcher dispatcher) : IRequestHandler<FinishVoiceSessionRequest>
 {
     public async Task Handle(FinishVoiceSessionRequest request, CancellationToken cancellationToken)
     {
@@ -40,7 +41,7 @@ internal class FinishVoiceSessionHandler(AccordContext db, IMediator mediator) :
 
         await db.SaveChangesAsync(cancellationToken);
 
-        await mediator.Publish(new LeftVoiceRequest(request.DiscordGuildId, session.UserId, session.DiscordChannelId, session.StartDateTime,
+        await dispatcher.Publish(new LeftVoiceRequest(request.DiscordGuildId, session.UserId, session.DiscordChannelId, session.StartDateTime,
             session.EndDateTime.Value, request.DiscordSessionId), cancellationToken);
     }
 }

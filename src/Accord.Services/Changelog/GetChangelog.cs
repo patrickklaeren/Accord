@@ -4,7 +4,7 @@ using System.Text.Json;
 using System.Text.Json.Serialization;
 using System.Threading;
 using System.Threading.Tasks;
-using MediatR;
+using Accord.Services.Messaging;
 
 namespace Accord.Services.Changelog;
 
@@ -12,6 +12,7 @@ public sealed record GetChangelogRequest : IRequest<ServiceResponse<ChangelogDto
 
 public sealed record ChangelogDto(string Name, DateTimeOffset PublishedAt, string Body, string Url);
 
+[RegisterTransient]
 internal class GetChangelogHandler(HttpClient httpClient) : IRequestHandler<GetChangelogRequest, ServiceResponse<ChangelogDto>>
 {
     public async Task<ServiceResponse<ChangelogDto>> Handle(GetChangelogRequest request, CancellationToken cancellationToken)

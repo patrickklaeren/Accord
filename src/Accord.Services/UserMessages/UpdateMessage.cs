@@ -4,18 +4,19 @@ using System.Threading.Tasks;
 using Accord.Domain;
 using Accord.Domain.Model;
 using Accord.Services.ChannelFlags;
+using Accord.Services.Messaging;
 using Accord.Services.Starboard;
-using MediatR;
 using Microsoft.EntityFrameworkCore;
 
 namespace Accord.Services.UserMessages;
 
 public sealed record UpdateMessageRequest(ulong DiscordMessageId, ulong DiscordUserId, string? NewContent) : IRequest, IEnsureUserExistsRequest;
 
+[RegisterTransient]
 internal class UpdateMessageHandler(AccordContext db,
     ChannelFlagService channelFlagService,
     StarboardService starboardService,
-    IMediator mediator) : IRequestHandler<UpdateMessageRequest>
+    IDispatcher dispatcher) : IRequestHandler<UpdateMessageRequest>
 {
     public async Task Handle(UpdateMessageRequest request, CancellationToken cancellationToken)
     {
@@ -24,7 +25,7 @@ internal class UpdateMessageHandler(AccordContext db,
             .Where(x => x.UserId == request.DiscordUserId)
             .SingleOrDefaultAsync(cancellationToken: cancellationToken);
 
-        if (message is null)
+        if (message is null || message.Content == request.NewContent)
             return;
 
         var oldContent = message.Content;
@@ -34,7 +35,7 @@ internal class UpdateMessageHandler(AccordContext db,
 
         if (!await channelFlagService.ChannelHasFlag(message.DiscordChannelId, ChannelFlagType.DoNotLogMessages, cancellationToken))
         {
-            await mediator.Publish(new RelayMessageUpdateToDiscord(request.DiscordMessageId,
+            await dispatcher.Publish(new RelayMessageUpdateToDiscord(request.DiscordMessageId,
                     message.DiscordChannelId,
                     request.DiscordUserId,
                     oldContent,

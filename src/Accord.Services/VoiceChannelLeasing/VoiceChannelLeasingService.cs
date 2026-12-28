@@ -5,9 +5,9 @@ using System.Threading;
 using System.Threading.Tasks;
 using Accord.Domain;
 using Accord.Domain.Model;
+using Accord.Services.Messaging;
 using Accord.Services.Permissions;
 using Accord.Services.Users;
-using MediatR;
 using Microsoft.EntityFrameworkCore;
 
 namespace Accord.Services.VoiceChannelLeasing;
@@ -16,7 +16,7 @@ namespace Accord.Services.VoiceChannelLeasing;
 public class VoiceChannelLeasingService(AccordContext db,
     UserService userService,
     UserPermissionService userPermissionService,
-    IMediator mediator)
+    IDispatcher dispatcher)
 {
     public const int MIN_USER_LIMIT = 2;
     public const int MAX_USER_LIMIT = 99;
@@ -57,7 +57,7 @@ public class VoiceChannelLeasingService(AccordContext db,
 
         await userService.EnsureUserExists(forUser.DiscordUserId, cancellationToken);
 
-        var createResponse = await mediator.Send(
+        var createResponse = await dispatcher.Send(
             new CreateLeasedVoiceChannelRequest(discordGuildId, trimmedName, maxUsers),
             cancellationToken);
 
@@ -135,7 +135,7 @@ public class VoiceChannelLeasingService(AccordContext db,
         ulong? closedByUserId,
         CancellationToken cancellationToken)
     {
-        await mediator.Send(new DeleteLeasedVoiceChannelRequest(lease.DiscordChannelId), cancellationToken);
+        await dispatcher.Send(new DeleteLeasedVoiceChannelRequest(lease.DiscordChannelId), cancellationToken);
 
         lease.ClosedDateTime = DateTimeOffset.UtcNow;
         lease.ClosedByUserId = closedByUserId;

@@ -3,13 +3,12 @@ using System.Threading;
 using System.Threading.Tasks;
 using Accord.Bot.Helpers;
 using Accord.Services;
-using MediatR;
+using Accord.Services.Guilds;
+using Accord.Services.Messaging;
 
 namespace Accord.Bot.Services;
 
-public sealed record GetGuildMemberRequest(ulong DiscordUserId) : IRequest<ServiceResponse<DiscordGuildMemberDto>>;
-public sealed record DiscordGuildMemberDto(string Username, string? Nickname, string? GuildAvatarHash, ulong[] RoleIds);
-
+[RegisterTransient]
 public class GetGuildMemberHandler(DiscordCache discordCache) 
     : IRequestHandler<GetGuildMemberRequest, ServiceResponse<DiscordGuildMemberDto>>
 {
@@ -19,7 +18,7 @@ public class GetGuildMemberHandler(DiscordCache discordCache)
 
         if (!discordMember.IsSuccess)
         {
-            return ServiceResponse.Fail<DiscordGuildMemberDto>("No way");
+            return ServiceResponse.Fail<DiscordGuildMemberDto>("Guild member could not be found.");
         }
 
         var member = discordMember.Entity;

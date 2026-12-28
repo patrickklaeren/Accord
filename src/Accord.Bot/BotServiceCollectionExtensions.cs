@@ -1,7 +1,9 @@
 using Accord.Bot.Autocomplete;
 using Accord.Bot.CommandGroups;
 using Accord.Bot.Infrastructure;
+using Accord.Bot.Helpers;
 using Accord.Bot.Responders;
+using Accord.Services.Permissions;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Remora.Commands.Extensions;
@@ -41,16 +43,20 @@ public static class BotServiceCollectionExtensions
             .AddParser<TimeSpanParser>()
             .AddAutocompleteProvider<DiagnosticAutocompleteProvider>();
 
-        services
+        var commands = services
             .AddPagination()
             .AddCommandTree()
             .WithCommandGroup<ParticipationCommandGroup>()
             .WithCommandGroup<ChannelFlagCommandGroup>()
             .WithCommandGroup<PermissionCommandGroup>()
             .WithCommandGroup<CampaignCommandGroup>()
+            .WithCommandGroup<GetRoleCommandGroup>()
             .WithCommandGroup<RunOptionCommandGroup>()
             .WithCommandGroup<ReminderCommandGroup>()
             .WithCommandGroup<ProfileCommandGroup>()
+            .WithCommandGroup<GuildInfoCommandGroup>()
+            .WithCommandGroup<JumboCommandGroup>()
+            .WithCommandGroup<AvatarCommandGroup>()
             .WithCommandGroup<HistoryCommandGroup>()
             .WithCommandGroup<NoteCommandGroup>()
             .WithCommandGroup<TagCommandGroup>()
@@ -59,6 +65,7 @@ public static class BotServiceCollectionExtensions
             .WithCommandGroup<StarboardCommandGroup>()
             .WithCommandGroup<HelpCommandGroup>()
             .WithCommandGroup<LookupCommandGroup>()
+            .WithCommandGroup<AiQuoteCommandGroup>()
             .WithCommandGroup<MuteCommandGroup>()
             .WithCommandGroup<UnmuteCommandGroup>()
             .WithCommandGroup<ChangelogCommandGroup>()
@@ -66,18 +73,28 @@ public static class BotServiceCollectionExtensions
             .WithCommandGroup<RssCommandGroup>()
             .WithCommandGroup<VoiceChannelLeasingCommandGroup>();
 
+        if (discordConfiguration.GetValue<bool>("ModMailEnabled"))
+            commands.WithCommandGroup<ModMailCommandGroup>();
+
+        services
+            .AddScoped<IPermissionUserProvider, PermissionUserFactory>()
+            .AddScoped<PermissionUserFactory>();
+
         services
             .AddResponder<ChannelUpdateResponder>()
             .AddResponder<GuildUpdateResponder>()
             .AddResponder<MemberJoinLeaveResponder>()
             .AddResponder<MemberUpdateResponder>()
             .AddResponder<MessageCreateDeleteResponder>()
+            .AddResponder<AiMessageAnalysisResponder>()
+            .AddResponder<AiQuoteMentionResponder>()
             .AddResponder<ModerationActionResponder>()
             .AddResponder<PromotionCampaignVoteResponder>()
             .AddResponder<ReactionResponder>()
             .AddResponder<ReadyResponder>()
             .AddResponder<RoleUpdateResponder>()
             .AddResponder<TagModalSubmitResponder>()
+            .AddResponder<GetRoleModalSubmitResponder>()
             .AddResponder<TagResponder>()
             .AddResponder<VoiceStateResponder>()
             .AddResponder<VoiceChannelLeaseSeedResponder>()

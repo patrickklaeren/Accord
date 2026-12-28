@@ -3,32 +3,33 @@ using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 using Accord.Domain.Model;
+using Accord.Services.Messaging;
 using Accord.Services.Permissions;
 using Accord.Services.RunOptions;
-using MediatR;
 
 namespace Accord.Services.DemocraticDownVoting;
 
 public sealed record DownVoteMessageRequest(PermissionUser UserBeingDownVoted,
     DateTimeOffset DiscordMessageSentAtDateTime,
-    ulong DiscordMessageId, 
+    ulong DiscordMessageId,
     ulong DiscordChannelId) : IRequest;
 
-internal class DownVoteMessageHandler(UserPermissionService userPermissionService, 
+[RegisterTransient]
+internal class DownVoteMessageHandler(UserPermissionService userPermissionService,
     RunOptionService runOptionService,
-    IMediator mediator) 
+    IDispatcher dispatcher)
     : IRequestHandler<DownVoteMessageRequest>
 {
     public async Task Handle(DownVoteMessageRequest request, CancellationToken cancellationToken)
     {
-        const int THRESHOLD_IN_MINUTES = 5;
+        const int THRESHOLD_IN_MINUTES = 60;
         var threshold = DateTimeOffset.Now.AddMinutes(-THRESHOLD_IN_MINUTES);
 
         if (request.DiscordMessageSentAtDateTime < threshold)
         {
             return;
         }
-        
+
         if (request.UserBeingDownVoted.IsAdministrator || request.UserBeingDownVoted.IsBotSelf)
         {
             return;
@@ -46,7 +47,7 @@ internal class DownVoteMessageHandler(UserPermissionService userPermissionServic
 
         var numberOfReactionsRequired = await runOptionService.GetOption<int>(RunOptionKey.DemocraticDownVotesRequired);
 
-        var messageWithReactions = await mediator
+        var messageWithReactions = await dispatcher
             .Send(new GetDiscordMessageReactionsRequest(request.DiscordChannelId, request.DiscordMessageId, DemocraticDownVotingConstants.EMOJI),
                 cancellationToken);
 
@@ -57,13 +58,13 @@ internal class DownVoteMessageHandler(UserPermissionService userPermissionServic
             .ReactedByUserIds
             .Where(userId => userId != request.UserBeingDownVoted.DiscordUserId)
             .ToList();
-        
+
         var numberOfReactions = downvotedByUserIds.Count;
 
         if (numberOfReactions < numberOfReactionsRequired)
             return;
 
-        await mediator
+        await dispatcher
             .Send(new RelayDownVotedMessageToDiscordRequest(request.DiscordMessageId, request.DiscordChannelId, request.UserBeingDownVoted.DiscordUserId, downvotedByUserIds),
                 cancellationToken);
     }

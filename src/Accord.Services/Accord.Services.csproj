@@ -4,8 +4,6 @@
     <PackageReference Include="HtmlAgilityPack" />
     <PackageReference Include="LazyCache" />
     <PackageReference Include="Magick.NET-Q8-AnyCPU" />
-    <PackageReference Include="MediatR" />
-    <PackageReference Include="Microsoft.Extensions.Hosting.Abstractions" />
     <PackageReference Include="Microsoft.Extensions.Http" />
     <PackageReference Include="protobuf-net" />
     <PackageReference Include="System.ServiceModel.Syndication" />

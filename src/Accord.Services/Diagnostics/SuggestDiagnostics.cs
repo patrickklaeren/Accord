@@ -1,12 +1,13 @@
 using System.Collections.Generic;
 using System.Threading;
 using System.Threading.Tasks;
-using MediatR;
+using Accord.Services.Messaging;
 
 namespace Accord.Services.Diagnostics;
 
 public sealed record SuggestDiagnosticsRequest(string Query, int Limit) : IRequest<IReadOnlyList<DiagnosticInfo>>;
 
+[RegisterTransient]
 public class SuggestDiagnosticsHandler(DiagnosticsCatalog catalog)
     : IRequestHandler<SuggestDiagnosticsRequest, IReadOnlyList<DiagnosticInfo>>
 {

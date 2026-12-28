@@ -2,11 +2,11 @@ using System.Threading;
 using System.Threading.Tasks;
 using Accord.Domain;
 using Accord.Domain.Model;
+using Accord.Services.Messaging;
 using Accord.Services.Moderation;
 using Accord.Services.Permissions;
 using Accord.Services.RunOptions;
 using Accord.Services.Users;
-using MediatR;
 using Microsoft.EntityFrameworkCore;
 
 namespace Accord.Services.Raid;
@@ -18,10 +18,11 @@ public sealed record RaidCalculationRequest(ulong DiscordGuildId, GuildUserDto U
 
 public sealed record RaidAlertRequest : IRequest;
 
+[RegisterTransient]
 internal class RaidCalculationHandler(
     RaidCalculator raidCalculator,
     RunOptionService runOptionService,
-    IMediator mediator,
+    IDispatcher dispatcher,
     UserService userService)
     : IRequestHandler<RaidCalculationRequest>
 {
@@ -47,7 +48,7 @@ internal class RaidCalculationHandler(
         {
             // If this is a raid and we haven't already detected a raid prior to this
             // request, send the alert
-            await mediator.Send(new RaidAlertRequest(), cancellationToken);
+            await dispatcher.Send(new RaidAlertRequest(), cancellationToken);
         }
 
         if (raidResult.IsRaid 
@@ -61,7 +62,7 @@ internal class RaidCalculationHandler(
                 user.Username ?? request.DiscordUserId.ToString(),
                 $"Auto detection - {raidResult.Reason}");
 
-            await mediator.Send(kickRequest, cancellationToken);
+            await dispatcher.Send(kickRequest, cancellationToken);
         }
     }
 }

@@ -4,8 +4,8 @@ using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 using Accord.Bot.Helpers;
+using Accord.Services.Messaging;
 using Accord.Services.PromotionCampaigns;
-using MediatR;
 using Remora.Discord.API.Abstractions.Objects;
 using Remora.Discord.API.Abstractions.Rest;
 using Remora.Discord.API.Objects;
@@ -13,6 +13,7 @@ using Remora.Rest.Core;
 
 namespace Accord.Bot.RequestHandlers;
 
+[RegisterTransient]
 public class RelayPromotionCampaignToDiscordHandler(IDiscordRestChannelAPI channelApi, IDiscordRestUserAPI userApi, PromotionCampaignMessageFactory promotionCampaignMessageFactory) 
     : IRequestHandler<RelayNewPromotionCampaignToDiscordRequest, ulong?>,
         IRequestHandler<RelayExistingPromotionCampaignToDiscordRequest>,

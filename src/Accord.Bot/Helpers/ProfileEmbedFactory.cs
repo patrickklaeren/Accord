@@ -5,9 +5,9 @@ using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
 using Accord.Services.Helpers;
+using Accord.Services.Messaging;
 using Accord.Services.Users;
 using Humanizer;
-using MediatR;
 using Remora.Discord.API.Abstractions.Objects;
 using Remora.Discord.API.Abstractions.Rest;
 using Remora.Discord.API.Objects;
@@ -17,7 +17,7 @@ namespace Accord.Bot.Helpers;
 
 [RegisterScoped]
 public class ProfileEmbedFactory(
-    IMediator mediator,
+    IDispatcher dispatcher,
     IDiscordRestUserAPI userApi,
     IDiscordRestGuildAPI guildApi,
     DiscordAvatarHelper discordAvatarHelper,
@@ -33,7 +33,7 @@ public class ProfileEmbedFactory(
         }
 
         var discordUser = discordUserResponse.Entity;
-        var response = await mediator.Send(new GetUserProfileRequest(userId.Value), ct);
+        var response = await dispatcher.Send(new GetUserProfileRequest(userId.Value), ct);
 
         UserDto? trackedUser = null;
         UserHistorySummaryDto? userHistory = null;

@@ -3,8 +3,8 @@ using System.ComponentModel;
 using System.Threading.Tasks;
 using Accord.Bot.Autocomplete;
 using Accord.Services.Diagnostics;
+using Accord.Services.Messaging;
 using Humanizer;
-using MediatR;
 using Remora.Commands.Attributes;
 using Remora.Discord.API.Abstractions.Objects;
 using Remora.Discord.API.Objects;
@@ -15,7 +15,7 @@ using Remora.Results;
 
 namespace Accord.Bot.CommandGroups;
 
-public class LookupCommandGroup(IMediator mediator,
+public class LookupCommandGroup(IDispatcher dispatcher,
     FeedbackService feedbackService) : AccordCommandGroup
 {
     private const int DESCRIPTION_LIMIT = 4000;
@@ -24,7 +24,7 @@ public class LookupCommandGroup(IMediator mediator,
     public async Task<IResult> Lookup(
         [Description("Diagnostic code to look up"), AutocompleteProvider(DiagnosticAutocompleteProvider.IDENTITY)] string code)
     {
-        var matches = await mediator.Send(new SearchDiagnosticsRequest(code));
+        var matches = await dispatcher.Send(new SearchDiagnosticsRequest(code));
 
         if (matches.Count == 0)
         {

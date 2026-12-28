@@ -4,8 +4,8 @@ using System.Threading;
 using System.Threading.Tasks;
 using Accord.Bot.Helpers;
 using Accord.Services;
+using Accord.Services.Messaging;
 using Accord.Services.UserBotMessages;
-using MediatR;
 using Remora.Discord.API.Abstractions.Gateway.Events;
 using Remora.Discord.API.Abstractions.Rest;
 using Remora.Discord.API.Objects;
@@ -20,7 +20,7 @@ public partial class LinkedMessageResponder(
     JumpLinkHelper jumpLinkHelper,
     EmbedFactory embedFactory,
     IDiscordRestChannelAPI channelApi,
-    IMediator mediator) : IResponder<IMessageCreate>
+    IDispatcher dispatcher) : IResponder<IMessageCreate>
 {
     [GeneratedRegex(
         @"^(?<Prelink>[\s\S]*?)?(?<OpenBrace><)?https?://(?:(?:ptb|canary)\.)?discord(app)?\.com/channels/(?<GuildId>\d+)/(?<ChannelId>\d+)/(?<MessageId>\d+)/?(?<CloseBrace>>)?(?<Postlink>[\s\S]*)?$",
@@ -96,7 +96,7 @@ public partial class LinkedMessageResponder(
                 if (!embedMessage.IsSuccess)
                     continue;
 
-                await mediator.Publish(new AddUserBotMessageRequest(embedMessage.Entity.ID.Value,
+                await dispatcher.Publish(new AddUserBotMessageRequest(embedMessage.Entity.ID.Value,
                         embedMessage.Entity.ChannelID.Value,
                         gatewayEvent.Author.ID.Value),
                     ct);
