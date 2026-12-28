@@ -1,6 +1,6 @@
 ﻿using System.Threading;
 using System.Threading.Tasks;
-using MediatR;
+using Accord.Services.Messaging;
 
 namespace Accord.Services.Starboard;
 
@@ -10,6 +10,7 @@ public sealed record StarMessageRequest(
     ulong? DiscordMessageChannelParentId,
     ulong DiscordMessageUserId) : IRequest;
 
+[RegisterTransient]
 internal class StarMessageHandler(StarboardService starboardService)
     : IRequestHandler<StarMessageRequest>
 {

@@ -1,15 +1,16 @@
 using System;
 using System.Threading;
 using System.Threading.Tasks;
-using MediatR;
+using Accord.Services.Messaging;
 using Microsoft.Extensions.Logging;
 using Remora.Discord.API.Abstractions.Rest;
 using Remora.Discord.API.Abstractions.Objects;
 
 namespace Accord.Bot.RequestHandlers;
 
-public record DeactivateForumPostRequest(IChannel Channel) : IRequest;
+public sealed record DeactivateForumPostRequest(IChannel Channel) : IRequest;
 
+[RegisterTransient]
 public class DeactivateForumPostHandler(IDiscordRestChannelAPI channelApi, ILogger<DeactivateForumPostHandler> logger) : IRequestHandler<DeactivateForumPostRequest>
 {
 

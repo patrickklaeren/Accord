@@ -6,15 +6,15 @@ using System.Threading.Tasks;
 using Accord.Domain;
 using Accord.Domain.Model;
 using Accord.Services.ChannelFlags;
+using Accord.Services.Messaging;
 using Accord.Services.RunOptions;
-using MediatR;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 
 namespace Accord.Services.Starboard;
 
 [RegisterScoped]
-internal class StarboardService(IMediator mediator,
+internal class StarboardService(IDispatcher dispatcher,
     AccordContext db,
     ChannelFlagService channelFlagService,
     RunOptionService runOptionService,
@@ -43,7 +43,7 @@ internal class StarboardService(IMediator mediator,
         var numberOfReactionsRequired = await runOptionService.GetOption<int>(RunOptionKey.StarboardNumberOfReactionsRequired);
         var allowSelfStarring = await runOptionService.GetOption<bool>(RunOptionKey.StarboardSelfStarring);
 
-        var message = await mediator
+        var message = await dispatcher
             .Send(new GetDiscordMessageReactionsRequest(channelId, messageId, StarboardConstants.EMOJI),
                 cancellationToken);
 
@@ -91,7 +91,7 @@ internal class StarboardService(IMediator mediator,
         if (!hasStarboardEntry)
             return;
         
-        var channel = await mediator.Send(new GetDiscordGuildChannelRequest(channelId), cancellationToken);
+        var channel = await dispatcher.Send(new GetDiscordGuildChannelRequest(channelId), cancellationToken);
 
         if (!channel.Success)
             return;
@@ -125,7 +125,7 @@ internal class StarboardService(IMediator mediator,
 
         foreach (var channel in channelIds)
         {
-            var discordStarboardMessageId = await mediator
+            var discordStarboardMessageId = await dispatcher
                 .Send(new RelayNewStarboardEntryToDiscordRequest(channel,
                         messageId,
                         channelId,
@@ -184,7 +184,7 @@ internal class StarboardService(IMediator mediator,
     {
         foreach (var output in entry.Outputs)
         {
-            await mediator
+            await dispatcher
                 .Send(new RelayExistingStarboardEntryToDiscordRequest(output.DiscordMessageId,
                         output.DiscordChannelId,
                         entry.StarredDiscordMessageId,
@@ -226,7 +226,7 @@ internal class StarboardService(IMediator mediator,
         {
             try
             {
-                await mediator.Send(new DeleteDiscordMessageRequest(output.DiscordMessageId,
+                await dispatcher.Send(new DeleteDiscordMessageRequest(output.DiscordMessageId,
                         output.DiscordChannelId),
                     cancellationToken);
             }

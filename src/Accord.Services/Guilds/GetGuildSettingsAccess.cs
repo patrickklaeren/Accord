@@ -1,8 +1,8 @@
 using System.Threading;
 using System.Threading.Tasks;
 using Accord.Domain.Model;
+using Accord.Services.Messaging;
 using Accord.Services.Permissions;
-using MediatR;
 
 namespace Accord.Services.Guilds;
 
@@ -13,16 +13,17 @@ public sealed record GuildSettingsAccessResponse(bool CanManagePermissions, bool
     public bool CanAccessSettings => CanManagePermissions || CanManageChannelFlags;
 }
 
-public sealed class GetGuildSettingsAccessHandler(IMediator mediator)
+[RegisterTransient]
+public sealed class GetGuildSettingsAccessHandler(IDispatcher dispatcher)
     : IRequestHandler<GetGuildSettingsAccessRequest, GuildSettingsAccessResponse>
 {
     public async Task<GuildSettingsAccessResponse> Handle(GetGuildSettingsAccessRequest request, CancellationToken cancellationToken)
     {
-        var access = await mediator.Send(new GetGuildAccessRequest(request.DiscordUserId), cancellationToken);
+        var access = await dispatcher.Send(new GetGuildAccessRequest(request.DiscordUserId), cancellationToken);
         if (access.User is not { } user)
             return new GuildSettingsAccessResponse(false, false);
 
-        var canManageFlags = await mediator.Send(new UserHasPermissionRequest(user, PermissionType.ManageFlags), cancellationToken);
+        var canManageFlags = await dispatcher.Send(new UserHasPermissionRequest(user, PermissionType.ManageFlags), cancellationToken);
         return new GuildSettingsAccessResponse(user.IsAdministrator, canManageFlags);
     }
 }

@@ -5,19 +5,19 @@ using System.Threading;
 using System.Threading.Tasks;
 using Accord.Services.Guilds;
 using Accord.Services.Helpers;
+using Accord.Services.Messaging;
 using Accord.Services.Users;
 using Accord.Web.DiscordServices;
 using Accord.Web.Models;
 using Humanizer;
-using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Logging;
 
 namespace Accord.Web.Controllers;
 
-public sealed class HomeController(IMediator mediator, DiscordUserService currentUser, ILogger<HomeController> logger)
-    : AccordController(mediator, currentUser)
+public sealed class HomeController(IDispatcher dispatcher, DiscordUserService currentUser, ILogger<HomeController> logger)
+    : AccordController(dispatcher, currentUser)
 {
     [HttpGet("/dashboard")]
     public async Task<IActionResult> Dashboard(CancellationToken ct)
@@ -34,7 +34,7 @@ public sealed class HomeController(IMediator mediator, DiscordUserService curren
 
         try
         {
-            var member = await Mediator.Send(new GetGuildMemberRequest(userId), ct);
+            var member = await Dispatcher.Send(new GetGuildMemberRequest(userId), ct);
             if (member.Success)
                 model = model with
                 {
@@ -44,7 +44,7 @@ public sealed class HomeController(IMediator mediator, DiscordUserService curren
                     IsGuildMember = true
                 };
 
-            var profile = await Mediator.Send(new GetUserProfileRequest(userId), ct);
+            var profile = await Dispatcher.Send(new GetUserProfileRequest(userId), ct);
             model = model with { Profile = profile };
             if (profile is not null)
             {
@@ -56,7 +56,7 @@ public sealed class HomeController(IMediator mediator, DiscordUserService curren
                 {
                     try
                     {
-                        channels = (await Mediator.Send(new GetGuildChannelsRequest(), ct)).Channels.ToArray();
+                        channels = (await Dispatcher.Send(new GetGuildChannelsRequest(), ct)).Channels.ToArray();
                     }
                     catch (Exception ex) when (ex is not OperationCanceledException)
                     {

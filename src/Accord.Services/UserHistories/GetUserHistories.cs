@@ -3,7 +3,7 @@ using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 using Accord.Domain;
-using MediatR;
+using Accord.Services.Messaging;
 using Microsoft.EntityFrameworkCore;
 
 namespace Accord.Services.UserHistories;
@@ -11,6 +11,7 @@ namespace Accord.Services.UserHistories;
 public sealed record GetUserHistoriesRequest(ulong DiscordUserId) 
     : IRequest<IReadOnlyCollection<UserHistoryDto>>;
 
+[RegisterTransient]
 public class GetUserHistoriesHandler(AccordContext db) 
     : IRequestHandler<GetUserHistoriesRequest, IReadOnlyCollection<UserHistoryDto>>
 {

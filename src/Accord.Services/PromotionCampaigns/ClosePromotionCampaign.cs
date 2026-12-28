@@ -1,12 +1,13 @@
 using System.Threading;
 using System.Threading.Tasks;
-using MediatR;
+using Accord.Services.Messaging;
 
 namespace Accord.Services.PromotionCampaigns;
 
 public sealed record ClosePromotionCampaignRequest(int PromotionCampaignId, ulong ClosedByUserId)
     : IRequest<ServiceResponse<PromotionCampaignDto>>;
 
+[RegisterTransient]
 internal class ClosePromotionCampaignHandler(PromotionCampaignService promotionCampaignService)
     : IRequestHandler<ClosePromotionCampaignRequest, ServiceResponse<PromotionCampaignDto>>
 {

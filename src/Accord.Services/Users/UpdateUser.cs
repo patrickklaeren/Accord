@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Threading;
 using System.Threading.Tasks;
-using MediatR;
+using Accord.Services.Messaging;
 
 namespace Accord.Services.Users;
 
@@ -13,6 +13,7 @@ public sealed record UpdateUserRequest(
     string? DiscordAvatarUrl,
     DateTimeOffset? JoinedDateTime) : IRequest;
 
+[RegisterTransient]
 internal class UpdateUserHandler(UserService userService) : IRequestHandler<UpdateUserRequest>
 {
     public async Task Handle(UpdateUserRequest request, CancellationToken cancellationToken)

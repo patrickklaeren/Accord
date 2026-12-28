@@ -5,7 +5,7 @@ using Accord.Bot.Helpers;
 using Accord.Bot.Infrastructure;
 using Accord.Domain.Model;
 using Accord.Services.ChannelFlags;
-using MediatR;
+using Accord.Services.Messaging;
 using Remora.Commands.Attributes;
 using Remora.Discord.API.Abstractions.Objects;
 using Remora.Discord.API.Abstractions.Rest;
@@ -17,7 +17,7 @@ namespace Accord.Bot.CommandGroups;
 
 [Group("channel-flag")]
 public class ChannelFlagCommandGroup(ICommandContext commandContext, 
-    IMediator mediator, 
+    IDispatcher dispatcher,
     PermissionUserFactory permissionUserFactory, 
     FeedbackService feedbackService) : AccordCommandGroup
 {
@@ -29,7 +29,7 @@ public class ChannelFlagCommandGroup(ICommandContext commandContext,
 
         var channelId = channel?.ID.Value ?? proxy.ChannelId.Value;
 
-        var response = await mediator.Send(new AddChannelFlagRequest(user, type, channelId));
+        var response = await dispatcher.Send(new AddChannelFlagRequest(user, type, channelId));
 
         await response.GetAction(
             async () => await feedbackService.SendContextualAsync($"{type} flag added"),
@@ -46,7 +46,7 @@ public class ChannelFlagCommandGroup(ICommandContext commandContext,
         var proxy = commandContext.GetCommandProxy();
         var channelId = channel?.ID.Value ?? proxy.ChannelId.Value;
 
-        var response = await mediator.Send(new DeleteChannelFlagRequest(user, type, channelId));
+        var response = await dispatcher.Send(new DeleteChannelFlagRequest(user, type, channelId));
 
         await response.GetAction(
             async () => await feedbackService.SendContextualAsync($"{type} flag removed"),

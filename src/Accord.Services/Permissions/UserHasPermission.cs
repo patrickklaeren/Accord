@@ -1,12 +1,13 @@
 ﻿using System.Threading;
 using System.Threading.Tasks;
 using Accord.Domain.Model;
-using MediatR;
+using Accord.Services.Messaging;
 
 namespace Accord.Services.Permissions;
 
 public sealed record UserHasPermissionRequest(PermissionUser User, PermissionType Permission) : IRequest<bool>;
 
+[RegisterTransient]
 internal class UserHasPermission(UserPermissionService userPermissionService) 
     : IRequestHandler<UserHasPermissionRequest, bool>
 {

@@ -2,7 +2,7 @@
 
 * Use the latest C# language features where appropriate.
 * Prefer modern C# patterns, including primary constructors.
-* Use `sealed record` types for MediatR request and response models.
+* Use `sealed record` types for requests, responses and notifications.
 
 ## Dependency Injection
 
@@ -16,13 +16,14 @@ Apply the appropriate attribute to classes that should be registered with the DI
 
 Do not manually register services unless there is a specific reason.
 
-## MediatR Usage
+## Application Workflows
 
-Use MediatR instead of direct dependency injection for application workflows.
+Inject `IDispatcher` from `Accord.Services.Messaging` for workflows that cross project boundaries.
 
-Prefer sending requests through MediatR rather than injecting and calling services directly across layers.
-
-MediatR handlers should use sealed records for request and response types.
+* Use `Send` for an `IRequest` or `IRequest<TResponse>` with exactly one handler.
+* Use `Publish` for an `INotification` with zero or more handlers. The dispatcher awaits them sequentially.
+* Mark handler classes with `[RegisterTransient]`. Keep the dispatcher scoped and resolve it inside each background work item's scope.
+* Await dispatch calls and forward the caller's cancellation token.
 
 ## Build Verification
 

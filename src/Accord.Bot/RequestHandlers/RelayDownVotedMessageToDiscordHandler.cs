@@ -7,7 +7,7 @@ using Accord.Bot.Helpers;
 using Accord.Domain.Model;
 using Accord.Services.ChannelFlags;
 using Accord.Services.DemocraticDownVoting;
-using MediatR;
+using Accord.Services.Messaging;
 using Remora.Discord.API.Abstractions.Objects;
 using Remora.Discord.API.Abstractions.Rest;
 using Remora.Discord.API.Objects;
@@ -15,9 +15,10 @@ using Remora.Rest.Core;
 
 namespace Accord.Bot.RequestHandlers;
 
+[RegisterTransient]
 public class RelayDownVotedMessageToDiscordHandler(
     IDiscordRestChannelAPI channelApi,
-    IMediator mediator)
+    IDispatcher dispatcher)
     : IRequestHandler<RelayDownVotedMessageToDiscordRequest>
 {
     public async Task Handle(RelayDownVotedMessageToDiscordRequest notification, CancellationToken cancellationToken)
@@ -25,12 +26,12 @@ public class RelayDownVotedMessageToDiscordHandler(
         var channelSnowflake = new Snowflake(notification.DownVotedMessageChannelId);
         var messageSnowflake = new Snowflake(notification.DownVotedMessageId);
 
-        var logChannels = await mediator.Send(new GetChannelsWithFlagRequest(ChannelFlagType.MessageLogs), cancellationToken);
+        var logChannels = await dispatcher.Send(new GetChannelsWithFlagRequest(ChannelFlagType.MessageLogs), cancellationToken);
         IMessage? originalMessage = null;
 
         if (logChannels.Count > 0)
         {
-            var excludedChannels = await mediator.Send(new GetChannelsWithFlagRequest(ChannelFlagType.DoNotLogMessages), cancellationToken);
+            var excludedChannels = await dispatcher.Send(new GetChannelsWithFlagRequest(ChannelFlagType.DoNotLogMessages), cancellationToken);
 
             if (excludedChannels.Contains(notification.DownVotedMessageChannelId))
             {

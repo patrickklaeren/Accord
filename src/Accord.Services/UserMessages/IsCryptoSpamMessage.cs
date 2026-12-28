@@ -2,7 +2,7 @@
 using System.Net.Http;
 using System.Threading;
 using System.Threading.Tasks;
-using MediatR;
+using Accord.Services.Messaging;
 
 namespace Accord.Services.UserMessages;
 
@@ -10,7 +10,8 @@ public sealed record IsCryptoSpamMessageRequest(ulong DiscordGuildId, ulong Disc
 
 public sealed record CryptoScamAlertRequest(ulong DiscordUserId, string FileUrl) : IRequest;
 
-public class IsCryptoSpamMessageHandler(IMediator mediator, HttpClient httpClient) : IRequestHandler<IsCryptoSpamMessageRequest>
+[RegisterTransient]
+public class IsCryptoSpamMessageHandler(IDispatcher dispatcher, HttpClient httpClient) : IRequestHandler<IsCryptoSpamMessageRequest>
 {
     private readonly ulong[] _knownHashes =
     [
@@ -38,7 +39,7 @@ public class IsCryptoSpamMessageHandler(IMediator mediator, HttpClient httpClien
                     continue;
                 }
 
-                await mediator.Send(new CryptoScamAlertRequest(request.DiscordUserId, fileUrl), cancellationToken);
+                await dispatcher.Send(new CryptoScamAlertRequest(request.DiscordUserId, fileUrl), cancellationToken);
             }
         }
     }

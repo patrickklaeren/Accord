@@ -5,7 +5,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using Accord.Domain;
 using Accord.Domain.Model;
-using MediatR;
+using Accord.Services.Messaging;
 
 namespace Accord.Services.UserMessages;
 
@@ -17,6 +17,7 @@ public sealed record AddMessageRequest(ulong DiscordMessageId,
     DateTimeOffset SentDateTime)
     : IRequest, IEnsureUserExistsRequest;
 
+[RegisterTransient]
 internal class AddMessageHandler(AccordContext db) : IRequestHandler<AddMessageRequest>
 {
     public async Task Handle(AddMessageRequest request, CancellationToken cancellationToken)

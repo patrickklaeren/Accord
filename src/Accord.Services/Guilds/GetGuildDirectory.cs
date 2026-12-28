@@ -1,6 +1,6 @@
 using System.Collections.Generic;
+using Accord.Services.Messaging;
 using Accord.Services.Permissions;
-using MediatR;
 
 namespace Accord.Services.Guilds;
 

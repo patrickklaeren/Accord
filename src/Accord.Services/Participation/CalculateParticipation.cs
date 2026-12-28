@@ -8,7 +8,7 @@ using Accord.Domain.Model;
 using Accord.Services.ChannelFlags;
 using Accord.Services.Extensions;
 using Accord.Services.Helpers;
-using MediatR;
+using Accord.Services.Messaging;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -16,7 +16,8 @@ namespace Accord.Services.Participation;
 
 public sealed record CalculateParticipationRequest : IRequest;
 
-internal class CalculateParticipation(IServiceScopeFactory serviceScopeFactory, IMediator mediator) : IRequestHandler<CalculateParticipationRequest>
+[RegisterTransient]
+internal class CalculateParticipation(IServiceScopeFactory serviceScopeFactory, IDispatcher dispatcher) : IRequestHandler<CalculateParticipationRequest>
 {
     public Task Handle(CalculateParticipationRequest request, CancellationToken cancellationToken) => Calculate();
 
@@ -37,7 +38,7 @@ internal class CalculateParticipation(IServiceScopeFactory serviceScopeFactory, 
                     .SetProperty(d => d.ParticipationRank, 0));
         }
 
-        var channelsExcludedFromXp = await mediator.Send(new GetChannelsWithFlagRequest(ChannelFlagType.IgnoredFromXp));
+        var channelsExcludedFromXp = await dispatcher.Send(new GetChannelsWithFlagRequest(ChannelFlagType.IgnoredFromXp));
 
         using var queryScope = serviceScopeFactory.CreateScope();
         await using var queryContext = queryScope.ServiceProvider.GetRequiredService<AccordContext>();

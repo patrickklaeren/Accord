@@ -1,13 +1,14 @@
 ﻿using System;
 using System.Threading;
 using System.Threading.Tasks;
+using Accord.Services.Messaging;
 using Accord.Services.Paste;
-using MediatR;
 
 namespace Accord.Services.CodeEvaluation;
 
 public sealed record ExecuteEvalRequest(string Content) : IRequest<ServiceResponse<ExecuteEvalResultDto>>;
 
+[RegisterTransient]
 public class ExecuteEvalHandler(CSharpReplApiService cSharpReplApiService,
     PasteApiService pasteApiService) 
     : IRequestHandler<ExecuteEvalRequest, ServiceResponse<ExecuteEvalResultDto>>

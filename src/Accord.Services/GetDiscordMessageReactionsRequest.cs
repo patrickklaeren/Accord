@@ -1,5 +1,5 @@
 ﻿using System.Collections.Generic;
-using MediatR;
+using Accord.Services.Messaging;
 
 namespace Accord.Services;
 

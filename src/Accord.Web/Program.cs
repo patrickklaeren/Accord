@@ -9,6 +9,7 @@ using Accord.Services.AiAnalysis;
 using Accord.Services.CodeEvaluation;
 using Accord.Services.DemocraticDownVoting;
 using Accord.Services.Godbolt;
+using Accord.Services.Messaging;
 using Accord.Services.Ollama;
 using Accord.Services.Paste;
 using Accord.Services.Rss;
@@ -53,12 +54,12 @@ builder
     .AddHttpContextAccessor()
     .AddHttpClient()
     .Configure<OllamaOptions>(builder.Configuration.GetSection(OllamaOptions.SECTION_NAME))
-    .AddMediatR(d => d.RegisterServicesFromAssemblies(typeof(BotClient).Assembly, typeof(ServiceResponse).Assembly))
     .AddDiscordBot(builder.Configuration)
     .AddSingleton(accordConfiguration)
     .AddSingleton(discordConfiguration)
     .AutoRegister()
-    .AutoRegisterFromAccordServices();
+    .AutoRegisterFromAccordServices()
+    .AddMessageRoutes(typeof(IDispatcher).Assembly, typeof(BotClient).Assembly);
 
 builder.Services
     .AddAuthentication(options =>

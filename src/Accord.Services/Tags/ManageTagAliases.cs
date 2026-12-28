@@ -1,7 +1,7 @@
 using System.Threading;
 using System.Threading.Tasks;
+using Accord.Services.Messaging;
 using Accord.Services.Permissions;
-using MediatR;
 
 namespace Accord.Services.Tags;
 
@@ -9,6 +9,7 @@ public sealed record AddTagAliasRequest(int TagId, string Name, PermissionUser U
 public sealed record RenameTagAliasRequest(int TagId, int AliasId, string Name, PermissionUser User) : IRequest<ServiceResponse>;
 public sealed record RemoveTagAliasRequest(int TagId, int AliasId, PermissionUser User) : IRequest<ServiceResponse>;
 
+[RegisterTransient]
 public sealed class ManageTagAliasesHandler(TagService tagService)
     : IRequestHandler<AddTagAliasRequest, ServiceResponse>,
       IRequestHandler<RenameTagAliasRequest, ServiceResponse>,

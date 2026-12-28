@@ -1,8 +1,8 @@
 using System.ComponentModel;
 using System.Threading.Tasks;
 using Accord.Services;
+using Accord.Services.Messaging;
 using Accord.Services.TimedRoles;
-using MediatR;
 using Remora.Commands.Attributes;
 using Remora.Discord.API.Abstractions.Objects;
 using Remora.Discord.API.Abstractions.Rest;
@@ -13,7 +13,7 @@ using Remora.Results;
 
 namespace Accord.Bot.CommandGroups;
 
-public class GetRoleCommandGroup(ICommandContext commandContext, IMediator mediator,
+public class GetRoleCommandGroup(ICommandContext commandContext, IDispatcher dispatcher,
     IDiscordRestInteractionAPI interactionApi, DiscordConfiguration configuration) : AccordCommandGroup
 {
     [Command("get-role"), Description("Request a role for 30 minutes by echoing a C# keyword")]
@@ -32,7 +32,7 @@ public class GetRoleCommandGroup(ICommandContext commandContext, IMediator media
                     new(new InteractionMessageCallbackData(Content: "Use this command in the server.", Flags: MessageFlags.Ephemeral))));
         }
 
-        var response = await mediator.Send(new StartRoleChallengeRequest(role.ID.Value));
+        var response = await dispatcher.Send(new StartRoleChallengeRequest(role.ID.Value));
         if (response.Failure)
         {
             return await interactionApi.CreateInteractionResponseAsync(interaction.ID, interaction.Token,

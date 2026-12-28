@@ -1,7 +1,7 @@
 using System;
 using System.Threading;
 using System.Threading.Tasks;
-using MediatR;
+using Accord.Services.Messaging;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
@@ -22,8 +22,8 @@ public sealed class AiMessageAnalysisQueueProcessor(
             {
                 request = await eventQueue.Dequeue(stoppingToken);
                 using var scope = serviceScopeFactory.CreateScope();
-                var mediator = scope.ServiceProvider.GetRequiredService<IMediator>();
-                var analysis = await mediator.Send(request, stoppingToken);
+                var dispatcher = scope.ServiceProvider.GetRequiredService<IDispatcher>();
+                var analysis = await dispatcher.Send(request, stoppingToken);
                 if (analysis is not null)
                 {
                     logger.LogInformation(

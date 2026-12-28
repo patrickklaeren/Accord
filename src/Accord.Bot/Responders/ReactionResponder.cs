@@ -3,9 +3,9 @@ using System.Threading.Tasks;
 using Accord.Bot.Helpers;
 using Accord.Services.DemocraticDownVoting;
 using Accord.Services.Helpers;
+using Accord.Services.Messaging;
 using Accord.Services.Starboard;
 using Accord.Services.UserBotMessages;
-using MediatR;
 using Remora.Discord.API.Abstractions.Gateway.Events;
 using Remora.Discord.API.Abstractions.Rest;
 using Remora.Discord.Gateway.Responders;
@@ -14,7 +14,7 @@ using Remora.Results;
 namespace Accord.Bot.Responders;
 
 public class ReactionResponder(
-    IMediator mediator,
+    IDispatcher dispatcher,
     DiscordCache discordCache,
     PermissionUserFactory permissionUserFactory,
     IDiscordRestChannelAPI channelApi,
@@ -41,7 +41,7 @@ public class ReactionResponder(
                 && gatewayEvent.MessageAuthorID.Value == selfSnowflake)
             {
                 var permissionUser = await permissionUserFactory.FromId(gatewayEvent.UserID.Value);
-                await mediator.Publish(new DeleteUserBotMessageRequest(permissionUser, gatewayEvent.MessageID.Value), ct);
+                await dispatcher.Publish(new DeleteUserBotMessageRequest(permissionUser, gatewayEvent.MessageID.Value), ct);
             }
         }
         else if (emojiString.Value is DemocraticDownVotingConstants.EMOJI && gatewayEvent.MessageAuthorID.HasValue)

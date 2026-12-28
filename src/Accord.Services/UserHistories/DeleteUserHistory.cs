@@ -3,8 +3,8 @@ using System.Threading;
 using System.Threading.Tasks;
 using Accord.Domain;
 using Accord.Domain.Model;
+using Accord.Services.Messaging;
 using Accord.Services.Permissions;
-using MediatR;
 using Microsoft.EntityFrameworkCore;
 
 namespace Accord.Services.UserHistories;
@@ -12,6 +12,7 @@ namespace Accord.Services.UserHistories;
 public sealed record DeleteUserHistoryRequest(int UserHistoryId, PermissionUser DeletedByUser) 
     : IRequest<ServiceResponse>;
 
+[RegisterTransient]
 public class DeleteUserHistoryHandler(AccordContext db, UserPermissionService userPermissionService) 
     : IRequestHandler<DeleteUserHistoryRequest, ServiceResponse>
 {

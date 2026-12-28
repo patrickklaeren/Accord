@@ -2,8 +2,8 @@
 using System.Threading;
 using System.Threading.Tasks;
 using Accord.Services;
+using Accord.Services.Messaging;
 using Accord.Services.VoiceSessions;
-using MediatR;
 using Remora.Discord.API.Abstractions.Gateway.Events;
 using Remora.Discord.Gateway.Responders;
 using Remora.Results;

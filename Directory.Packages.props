@@ -10,13 +10,12 @@
     <PackageVersion Include="Aspire.Hosting.Dotnet" Version="17.0.2" />
     <PackageVersion Include="Aspire.Hosting.PostgreSQL" Version="17.0.2" />
     <PackageVersion Include="AspNet.Security.OAuth.Discord" Version="11.0.1" />
-    <PackageVersion Include="AutoRegisterInject" Version="2.0.3" />
+    <PackageVersion Include="AutoRegisterInject" Version="2.0.4" />
     <PackageVersion Include="HtmlAgilityPack" Version="1.13.2" />
     <PackageVersion Include="Humanizer.Core" Version="3.0.10" />
     <PackageVersion Include="LazyCache" Version="2.4.0" />
     <PackageVersion Include="LazyCache.AspNetCore" Version="2.4.0" />
     <PackageVersion Include="Magick.NET-Q8-AnyCPU" Version="15.1.2" />
-    <PackageVersion Include="MediatR" Version="12.5.0" />
     <PackageVersion Include="Microsoft.AspNetCore.App.Ref" Version="11.0.1" />
     <PackageVersion Include="Microsoft.CodeAnalysis.CSharp" Version="5.13.0" />
     <PackageVersion Include="Microsoft.CodeAnalysis.CSharp.CodeStyle" Version="5.13.0" />
