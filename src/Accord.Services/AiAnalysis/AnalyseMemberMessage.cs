@@ -4,9 +4,9 @@ using System.Text.Json.Serialization;
 using System.Threading;
 using System.Threading.Tasks;
 using Accord.Domain.Model;
+using Accord.Services.Messaging;
 using Accord.Services.Ollama;
 using Accord.Services.RunOptions;
-using MediatR;
 
 namespace Accord.Services.AiAnalysis;
 
@@ -19,6 +19,7 @@ public sealed record AnalyseMemberMessageRequest(
 public sealed record AnalyseMemberMessageResponse(
     [property: JsonPropertyName("category")] string Category);
 
+[RegisterTransient]
 internal sealed class AnalyseMemberMessageHandler(OllamaService ollama, RunOptionService runOptionService)
     : IRequestHandler<AnalyseMemberMessageRequest, AnalyseMemberMessageResponse?>
 {

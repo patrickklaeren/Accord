@@ -1,11 +1,12 @@
 using System.Threading;
 using System.Threading.Tasks;
-using MediatR;
+using Accord.Services.Messaging;
 
 namespace Accord.Services.PromotionCampaigns;
 
 public sealed record GetPromotionCampaignRequest(int PromotionCampaignId) : IRequest<PromotionCampaignDto?>;
 
+[RegisterTransient]
 internal class GetPromotionCampaignHandler(PromotionCampaignService promotionCampaignService)
     : IRequestHandler<GetPromotionCampaignRequest, PromotionCampaignDto?>
 {

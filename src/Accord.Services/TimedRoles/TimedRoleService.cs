@@ -4,14 +4,14 @@ using System.Threading;
 using System.Threading.Tasks;
 using Accord.Domain;
 using Accord.Domain.Model;
-using MediatR;
+using Accord.Services.Messaging;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 
 namespace Accord.Services.TimedRoles;
 
 [RegisterScoped]
-public class TimedRoleService(AccordContext db, IMediator mediator, ILogger<TimedRoleService> logger)
+public class TimedRoleService(AccordContext db, IDispatcher dispatcher, ILogger<TimedRoleService> logger)
 {
     private static readonly string[] Keywords =
     [
@@ -120,7 +120,7 @@ public class TimedRoleService(AccordContext db, IMediator mediator, ILogger<Time
         if (await db.TimedRoles.AnyAsync(x => x.DiscordUserId == discordUserId && x.DiscordRoleId == discordRoleId, ct))
             return ServiceResponse.Fail("You already have a grant for this role.");
 
-        var check = await mediator.Send(new CheckRequestedDiscordRoleRequest(discordUserId, discordRoleId), ct);
+        var check = await dispatcher.Send(new CheckRequestedDiscordRoleRequest(discordUserId, discordRoleId), ct);
 
         if (check.Failure)
             return check;
@@ -135,7 +135,7 @@ public class TimedRoleService(AccordContext db, IMediator mediator, ILogger<Time
         db.TimedRoles.Add(role);
         await db.SaveChangesAsync(ct);
 
-        var response = await mediator.Send(new GrantRequestedDiscordRoleRequest(role.DiscordUserId, role.DiscordRoleId), ct);
+        var response = await dispatcher.Send(new GrantRequestedDiscordRoleRequest(role.DiscordUserId, role.DiscordRoleId), ct);
 
         if (response.Failure)
         {
@@ -161,7 +161,7 @@ public class TimedRoleService(AccordContext db, IMediator mediator, ILogger<Time
         {
             try
             {
-                await mediator.Send(new RevokeRequestedDiscordRoleRequest(role.DiscordUserId, role.DiscordRoleId), ct);
+                await dispatcher.Send(new RevokeRequestedDiscordRoleRequest(role.DiscordUserId, role.DiscordRoleId), ct);
             }
             catch (Exception ex)
             {

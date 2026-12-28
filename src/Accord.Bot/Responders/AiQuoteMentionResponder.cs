@@ -6,8 +6,8 @@ using Accord.Bot.Helpers;
 using Accord.Bot.Infrastructure;
 using Accord.Services;
 using Accord.Services.AiQuotes;
+using Accord.Services.Messaging;
 using Accord.Services.UserBotMessages;
-using MediatR;
 using Microsoft.Extensions.Options;
 using Remora.Discord.API.Abstractions.Gateway.Events;
 using Remora.Discord.API.Abstractions.Rest;
@@ -22,7 +22,7 @@ public sealed class AiQuoteMentionResponder(
     DiscordCache discordCache,
     IOptions<DiscordCommandResponderOptions> commandOptions,
     IDiscordRestChannelAPI channelApi,
-    IMediator mediator) : IResponder<IMessageCreate>
+    IDispatcher dispatcher) : IResponder<IMessageCreate>
 {
     public async Task<Result> RespondAsync(IMessageCreate gatewayEvent, CancellationToken ct = default)
     {
@@ -53,7 +53,7 @@ public sealed class AiQuoteMentionResponder(
             return Result.FromSuccess();
         }
 
-        var response = await mediator.Send(new GetAiQuoteRequest(), ct);
+        var response = await dispatcher.Send(new GetAiQuoteRequest(), ct);
         var reply = await channelApi.CreateMessageAsync(
             gatewayEvent.ChannelID,
             response.Quote,
@@ -70,7 +70,7 @@ public sealed class AiQuoteMentionResponder(
             return Result.FromError(reply.Error);
         }
 
-        await mediator.Publish(new AddUserBotMessageRequest(
+        await dispatcher.Publish(new AddUserBotMessageRequest(
             reply.Entity.ID.Value,
             reply.Entity.ChannelID.Value,
             gatewayEvent.Author.ID.Value), ct);

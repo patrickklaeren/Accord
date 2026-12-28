@@ -3,7 +3,7 @@ using Accord.Bot.Helpers;
 using Accord.Domain.Model;
 using Accord.Services;
 using Accord.Services.ChannelFlags;
-using MediatR;
+using Accord.Services.Messaging;
 using Microsoft.Extensions.Logging;
 using Remora.Commands.Attributes;
 using Remora.Discord.API.Abstractions.Objects;
@@ -17,7 +17,7 @@ using Remora.Results;
 namespace Accord.Bot.CommandGroups;
 
 public class ModMailCommandGroup(ICommandContext commandContext, FeedbackService feedbackService,
-    IMediator mediator, IDiscordRestChannelAPI channelApi, DiscordConfiguration configuration,
+    IDispatcher dispatcher, IDiscordRestChannelAPI channelApi, DiscordConfiguration configuration,
     JumpLinkHelper jumpLinks, ModMailRateLimiter rateLimiter, ILogger<ModMailCommandGroup> logger) : AccordCommandGroup
 {
     [Command("Report to ModMail"), CommandType(ApplicationCommandType.Message), Ephemeral]
@@ -30,7 +30,7 @@ public class ModMailCommandGroup(ICommandContext commandContext, FeedbackService
         if (context.GuildId.Value != configuration.GuildId)
             return await feedbackService.SendContextualAsync("ModMail is unavailable in this server.", ct: CancellationToken);
 
-        var channels = await mediator.Send(new GetChannelsWithFlagRequest(ChannelFlagType.ModMail), CancellationToken);
+        var channels = await dispatcher.Send(new GetChannelsWithFlagRequest(ChannelFlagType.ModMail), CancellationToken);
         if (channels is not [var channelId])
         {
             var setup = channels.Count == 0

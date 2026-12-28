@@ -7,10 +7,10 @@ using Accord.Bot.Extensions;
 using Accord.Bot.Helpers;
 using Accord.Domain.Model;
 using Accord.Services.Helpers;
+using Accord.Services.Messaging;
 using Accord.Services.Reminder;
 using Accord.Services.Users;
 using Humanizer;
-using MediatR;
 using Remora.Commands.Attributes;
 using Remora.Discord.API.Abstractions.Objects;
 using Remora.Discord.API.Abstractions.Rest;
@@ -27,7 +27,7 @@ namespace Accord.Bot.CommandGroups;
 
 [Group("remind")]
 public class ReminderCommandGroup(ICommandContext commandContext, 
-    IMediator mediator, 
+    IDispatcher dispatcher,
     IDiscordRestGuildAPI guildApi, 
     DiscordAvatarHelper discordAvatarHelper, 
     FeedbackService feedbackService) : AccordCommandGroup
@@ -41,7 +41,7 @@ public class ReminderCommandGroup(ICommandContext commandContext,
         commandContext.TryGetUserID(out var userId);
         commandContext.TryGetChannelID(out var channelId);
 
-        var response = await mediator.Send(new AddReminderRequest(
+        var response = await dispatcher.Send(new AddReminderRequest(
             userId.Value,
             channelId.Value,
             timeSpan,
@@ -78,7 +78,7 @@ public class ReminderCommandGroup(ICommandContext commandContext,
     {
         var proxy = commandContext.GetCommandProxy();
 
-        await mediator.Send(new DeleteReminderRequest(proxy.UserId.Value, reminderId));
+        await dispatcher.Send(new DeleteReminderRequest(proxy.UserId.Value, reminderId));
 
         return Result.FromSuccess();
     }
@@ -87,7 +87,7 @@ public class ReminderCommandGroup(ICommandContext commandContext,
      Description("Deletes a reminder of the specified user.")]
     public async Task<IResult> DeleteReminder(IGuildMember guildMember, int reminderId)
     {
-        await mediator.Send(new DeleteReminderRequest(guildMember.User.Value!.ID.Value, reminderId));
+        await dispatcher.Send(new DeleteReminderRequest(guildMember.User.Value!.ID.Value, reminderId));
         return Result.FromSuccess();
     }
 
@@ -96,7 +96,7 @@ public class ReminderCommandGroup(ICommandContext commandContext,
     {
         var proxy = commandContext.GetCommandProxy();
 
-        await mediator.Send(new DeleteAllRemindersRequest(proxy.UserId.Value));
+        await dispatcher.Send(new DeleteAllRemindersRequest(proxy.UserId.Value));
 
         return Result.FromSuccess();
     }
@@ -105,20 +105,20 @@ public class ReminderCommandGroup(ICommandContext commandContext,
      Description("Deletes all the reminders of the specified user.")]
     public async Task<IResult> DeleteAllReminders(IGuildMember guildMember)
     {
-        await mediator.Send(new DeleteAllRemindersRequest(guildMember.User.Value!.ID.Value));
+        await dispatcher.Send(new DeleteAllRemindersRequest(guildMember.User.Value!.ID.Value));
         return Result.FromSuccess();
     }
 
     private async Task<Embed> GetUserReminders(Snowflake id, int page = 0)
     {
-        var userResponse = await mediator.Send(new GetUserRequest(id.Value));
+        var userResponse = await dispatcher.Send(new GetUserRequest(id.Value));
 
         if (!userResponse.Success)
         {
             return new Embed(Description: userResponse.ErrorMessage);
         }
 
-        var response = await mediator.Send(new GetRemindersRequest(id.Value));
+        var response = await dispatcher.Send(new GetRemindersRequest(id.Value));
 
         var proxy = commandContext.GetCommandProxy();
 

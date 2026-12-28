@@ -4,8 +4,8 @@ using System.Drawing;
 using System.Linq;
 using System.Threading.Tasks;
 using Accord.Bot.Helpers;
+using Accord.Services.Messaging;
 using Accord.Services.Participation;
-using MediatR;
 using Remora.Commands.Attributes;
 using Remora.Discord.API.Abstractions.Objects;
 using Remora.Discord.API.Objects;
@@ -16,14 +16,14 @@ using Remora.Results;
 
 namespace Accord.Bot.CommandGroups;
 
-public class ParticipationCommandGroup(IMediator mediator, FeedbackService feedbackService) : AccordCommandGroup
+public class ParticipationCommandGroup(IDispatcher dispatcher, FeedbackService feedbackService) : AccordCommandGroup
 {
     private static readonly string[] Medals = ["🥇", "🥈", "🥉"];
 
     [Command("leaderboard"), Description("Get a leaderboard of XP")]
     public async Task<IResult> GetLeaderboard()
     {
-        var leaderboard = await mediator.Send(new GetLeaderboardRequest());
+        var leaderboard = await dispatcher.Send(new GetLeaderboardRequest());
 
         var topPoints = leaderboard.MessageUsers.FirstOrDefault()?.ParticipationPoints ?? 1;
 
@@ -59,7 +59,7 @@ public class ParticipationCommandGroup(IMediator mediator, FeedbackService feedb
     [RequireDiscordPermission(DiscordPermission.Administrator), Command("calculate-xp"), Description("Calculate XP, long running"), Ephemeral]
     public async Task<IResult> CalculateXp()
     {
-        await mediator.Send(new CalculateParticipationRequest());
+        await dispatcher.Send(new CalculateParticipationRequest());
         return await feedbackService.SendContextualAsync("Calculated!");
     }
 }

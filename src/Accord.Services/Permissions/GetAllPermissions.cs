@@ -4,7 +4,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using Accord.Domain;
 using Accord.Domain.Model;
-using MediatR;
+using Accord.Services.Messaging;
 using Microsoft.EntityFrameworkCore;
 
 namespace Accord.Services.Permissions;
@@ -18,6 +18,7 @@ public sealed record GetAllPermissionsResponse(
 public sealed record RolePermissionDto(ulong RoleId, PermissionType Type);
 public sealed record UserPermissionDto(ulong UserId, PermissionType Type);
 
+[RegisterTransient]
 public class GetAllPermissionsHandler(AccordContext db)
     : IRequestHandler<GetAllPermissionsRequest, GetAllPermissionsResponse>
 {

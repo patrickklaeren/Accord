@@ -3,8 +3,8 @@ using System.Threading;
 using System.Threading.Tasks;
 using Accord.Bot.Helpers;
 using Accord.Services;
+using Accord.Services.Messaging;
 using Accord.Services.Tags;
-using MediatR;
 using Remora.Discord.API.Abstractions.Gateway.Events;
 using Remora.Discord.API.Abstractions.Objects;
 using Remora.Discord.API.Abstractions.Rest;
@@ -15,7 +15,7 @@ using Remora.Results;
 namespace Accord.Bot.Responders;
 
 public class TagModalSubmitResponder(
-    IMediator mediator,
+    IDispatcher dispatcher,
     IDiscordRestInteractionAPI interactionApi,
     PermissionUserFactory permissionUserFactory
 ) : IResponder<IInteractionCreate>
@@ -46,13 +46,13 @@ public class TagModalSubmitResponder(
         {
             var name = values.GetValueOrDefault("tag-name", string.Empty);
             var content = values.GetValueOrDefault("tag-content", string.Empty);
-            response = await mediator.Send(new AddTagRequest(name, content, permissionUser), ct);
+            response = await dispatcher.Send(new AddTagRequest(name, content, permissionUser), ct);
         }
         else if (modalData.CustomID.StartsWith("tag-edit-"))
         {
             var id = int.Parse(modalData.CustomID.Replace("tag-edit-", string.Empty));
             var content = values.GetValueOrDefault("tag-content", string.Empty);
-            response = await mediator.Send(new UpdateTagRequest(id, content, permissionUser), ct);
+            response = await dispatcher.Send(new UpdateTagRequest(id, content, permissionUser), ct);
         }
         else
         {

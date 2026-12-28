@@ -2,15 +2,16 @@
 using System.Threading;
 using System.Threading.Tasks;
 using Accord.Domain;
+using Accord.Services.Messaging;
 using Accord.Services.Permissions;
-using MediatR;
 using Microsoft.EntityFrameworkCore;
 
 namespace Accord.Services.UserBotMessages;
 
 public sealed record DeleteUserBotMessageRequest(PermissionUser User, ulong DiscordMessageId) : INotification;
 
-internal class DeleteUserBotMessageHandler(AccordContext db, IMediator mediator) : INotificationHandler<DeleteUserBotMessageRequest>
+[RegisterTransient]
+internal class DeleteUserBotMessageHandler(AccordContext db, IDispatcher dispatcher) : INotificationHandler<DeleteUserBotMessageRequest>
 {
     public async Task Handle(DeleteUserBotMessageRequest request, CancellationToken cancellationToken)
     {
@@ -26,7 +27,7 @@ internal class DeleteUserBotMessageHandler(AccordContext db, IMediator mediator)
             return;
         }
 
-        var response = await mediator.Send(new DeleteDiscordMessageRequest(message.Id, message.DiscordChannelId), cancellationToken);
+        var response = await dispatcher.Send(new DeleteDiscordMessageRequest(message.Id, message.DiscordChannelId), cancellationToken);
 
         if (!response.Success)
             return;

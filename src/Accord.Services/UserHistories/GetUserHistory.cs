@@ -2,7 +2,7 @@ using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 using Accord.Domain;
-using MediatR;
+using Accord.Services.Messaging;
 using Microsoft.EntityFrameworkCore;
 
 namespace Accord.Services.UserHistories;
@@ -10,6 +10,7 @@ namespace Accord.Services.UserHistories;
 public sealed record GetUserHistoryRequest(int NoteId) 
     : IRequest<UserHistoryDto?>;
 
+[RegisterTransient]
 public class GetUserHistoryHandler(AccordContext db) 
     : IRequestHandler<GetUserHistoryRequest, UserHistoryDto?>
 {

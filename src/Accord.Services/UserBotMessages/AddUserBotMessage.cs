@@ -2,12 +2,13 @@
 using System.Threading.Tasks;
 using Accord.Domain;
 using Accord.Domain.Model;
-using MediatR;
+using Accord.Services.Messaging;
 
 namespace Accord.Services.UserBotMessages;
 
 public sealed record AddUserBotMessageRequest(ulong DiscordMessageId, ulong DiscordChannelId, ulong DiscordUserId) : INotification;
 
+[RegisterTransient]
 internal class AddUserBotMessageHandler(AccordContext db) : INotificationHandler<AddUserBotMessageRequest>
 {
     public async Task Handle(AddUserBotMessageRequest request, CancellationToken cancellationToken)

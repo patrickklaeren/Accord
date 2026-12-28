@@ -9,10 +9,10 @@ using Accord.Domain.Model;
 using Accord.Services;
 using Accord.Services.ChannelFlags;
 using Accord.Services.Helpers;
+using Accord.Services.Messaging;
 using Accord.Services.Moderation;
 using Accord.Services.Raid;
 using Accord.Services.Users;
-using MediatR;
 using Remora.Discord.API.Abstractions.Gateway.Events;
 using Remora.Discord.API.Abstractions.Rest;
 using Remora.Discord.API.Objects;
@@ -22,7 +22,7 @@ using Remora.Results;
 
 namespace Accord.Bot.Responders;
 
-public class MemberJoinLeaveResponder(IMediator mediator, 
+public class MemberJoinLeaveResponder(IDispatcher dispatcher,
     IDiscordRestChannelAPI channelApi, 
     CoreEventQueue eventQueue,
     DiscordAvatarHelper discordAvatarHelper, 
@@ -43,7 +43,7 @@ public class MemberJoinLeaveResponder(IMediator mediator,
         await eventQueue.Queue(new AddUserRequest(user.ID.Value, user.Username, avatarUrl, null, gatewayEvent.JoinedAt));
         await eventQueue.Queue(new RaidCalculationRequest(gatewayEvent.GuildID.Value, new GuildUserDto(user.ID.Value, user.Username, avatarUrl, gatewayEvent.JoinedAt)));
 
-        var channels = await mediator.Send(new GetChannelsWithFlagRequest(ChannelFlagType.JoinLeaveLogs), ct);
+        var channels = await dispatcher.Send(new GetChannelsWithFlagRequest(ChannelFlagType.JoinLeaveLogs), ct);
 
         if (channels.Any())
         {
@@ -73,7 +73,7 @@ public class MemberJoinLeaveResponder(IMediator mediator,
     public async Task<Result> RespondAsync(IGuildMemberRemove gatewayEvent, CancellationToken ct = new CancellationToken())
     {
         await eventQueue.Queue(new UpdateUserAsLeftRequest(gatewayEvent.User.ID.Value, DateTimeOffset.UtcNow));
-        var channels = await mediator.Send(new GetChannelsWithFlagRequest(ChannelFlagType.JoinLeaveLogs), ct);
+        var channels = await dispatcher.Send(new GetChannelsWithFlagRequest(ChannelFlagType.JoinLeaveLogs), ct);
 
         var image = thumbnailHelper.GetAvatar(gatewayEvent.User);
 

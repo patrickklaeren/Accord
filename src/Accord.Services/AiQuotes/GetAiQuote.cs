@@ -1,7 +1,7 @@
 using System;
 using System.Threading;
 using System.Threading.Tasks;
-using MediatR;
+using Accord.Services.Messaging;
 
 namespace Accord.Services.AiQuotes;
 
@@ -9,6 +9,7 @@ public sealed record GetAiQuoteRequest : IRequest<GetAiQuoteResponse>;
 
 public sealed record GetAiQuoteResponse(string Quote);
 
+[RegisterTransient]
 public sealed class GetAiQuoteHandler : IRequestHandler<GetAiQuoteRequest, GetAiQuoteResponse>
 {
     private static readonly string[] AiPushbackQuotes =

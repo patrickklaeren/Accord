@@ -5,8 +5,8 @@ using System.Threading;
 using System.Threading.Tasks;
 using Accord.Domain;
 using Accord.Domain.Model;
+using Accord.Services.Messaging;
 using LazyCache;
-using MediatR;
 using Microsoft.EntityFrameworkCore;
 
 namespace Accord.Services.Reminder;
@@ -15,6 +15,7 @@ public sealed record GetRemindersRequest(ulong DiscordUserId) : IRequest<IReadOn
 
 public sealed record GetRemindersToNotifyRequest : IRequest<IReadOnlyCollection<UserReminder>>;
 
+[RegisterTransient]
 public class GetRemindersHandler(UserReminderService userReminderService) : 
     IRequestHandler<GetRemindersRequest, IReadOnlyCollection<UserReminder>>, 
     IRequestHandler<GetRemindersToNotifyRequest, IReadOnlyCollection<UserReminder>>

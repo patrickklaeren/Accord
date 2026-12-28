@@ -4,14 +4,15 @@ using System.Threading.Tasks;
 using Accord.Bot.Helpers;
 using Accord.Services;
 using Accord.Services.Guilds;
+using Accord.Services.Messaging;
 using Accord.Services.Permissions;
-using MediatR;
 using Remora.Discord.API.Abstractions.Objects;
 using Remora.Discord.API.Abstractions.Rest;
 using Remora.Rest.Core;
 
 namespace Accord.Bot.Services;
 
+[RegisterTransient]
 public sealed class GetGuildDirectoryHandler(DiscordCache cache, IDiscordRestGuildAPI guildApi,
     DiscordConfiguration configuration)
     : IRequestHandler<GetGuildRolesRequest, GuildRolesResponse>,

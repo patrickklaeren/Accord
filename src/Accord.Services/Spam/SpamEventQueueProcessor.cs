@@ -1,7 +1,7 @@
 using System;
 using System.Threading;
 using System.Threading.Tasks;
-using MediatR;
+using Accord.Services.Messaging;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
@@ -24,8 +24,8 @@ public class SpamEventQueueProcessor(ILogger<SpamEventQueueProcessor> logger,
                 using var scope = serviceScopeFactory.CreateScope();
                 var services = scope.ServiceProvider;
 
-                var mediator = services.GetRequiredService<IMediator>();
-                await mediator.Send(queuedItem, stoppingToken);
+                var dispatcher = services.GetRequiredService<IDispatcher>();
+                await dispatcher.Send(queuedItem, stoppingToken);
             }
             catch (Exception ex)
             {

@@ -2,8 +2,8 @@
 using System.ComponentModel;
 using System.Threading.Tasks;
 using Accord.Bot.Helpers;
+using Accord.Services.Messaging;
 using Accord.Services.UserBotMessages;
-using MediatR;
 using Remora.Commands.Attributes;
 using Remora.Discord.API.Abstractions.Objects;
 using Remora.Discord.Commands.Contexts;
@@ -12,7 +12,7 @@ using Remora.Results;
 
 namespace Accord.Bot.CommandGroups;
 
-public class ProfileCommandGroup(IMediator mediator, 
+public class ProfileCommandGroup(IDispatcher dispatcher,
     ICommandContext commandContext,
     FeedbackService feedbackService, 
     ProfileEmbedFactory profileEmbedFactory) 
@@ -34,7 +34,7 @@ public class ProfileCommandGroup(IMediator mediator,
 
         if (message.IsSuccess)
         {
-            await mediator.Publish(new AddUserBotMessageRequest(message.Entity.ID.Value, message.Entity.ChannelID.Value, proxy.UserId.Value));   
+            await dispatcher.Publish(new AddUserBotMessageRequest(message.Entity.ID.Value, message.Entity.ChannelID.Value, proxy.UserId.Value));
         }
 
         return message;

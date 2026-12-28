@@ -3,8 +3,8 @@ using System.Threading;
 using System.Threading.Tasks;
 using Accord.Domain;
 using Accord.Domain.Model;
+using Accord.Services.Messaging;
 using Accord.Services.Users;
-using MediatR;
 using Microsoft.EntityFrameworkCore;
 
 namespace Accord.Services.VoiceSessions;
@@ -21,9 +21,10 @@ public sealed record JoinedVoiceRequest(ulong DiscordGuildId, ulong DiscordUserI
 // unique session ID, the same session ID could then be used for
 // subsequent voice connections. This sucks.
 // https://discord.com/developers/docs/resources/voice#voice-state-object
+[RegisterTransient]
 internal class StartVoiceSessionHandler(AccordContext db,
     UserService userService,
-    IMediator mediator) : IRequestHandler<StartVoiceSessionRequest>
+    IDispatcher dispatcher) : IRequestHandler<StartVoiceSessionRequest>
 {
     public async Task Handle(StartVoiceSessionRequest request, CancellationToken cancellationToken)
     {
@@ -44,7 +45,7 @@ internal class StartVoiceSessionHandler(AccordContext db,
 
         await db.SaveChangesAsync(cancellationToken);
 
-        await mediator.Publish(new JoinedVoiceRequest(request.DiscordGuildId, request.DiscordUserId, request.DiscordChannelId, request.ConnectedDateTime, request.DiscordSessionId), cancellationToken);
+        await dispatcher.Publish(new JoinedVoiceRequest(request.DiscordGuildId, request.DiscordUserId, request.DiscordChannelId, request.ConnectedDateTime, request.DiscordSessionId), cancellationToken);
         await userService.TryAutoVoiceUnmuteUser(request.DiscordUserId, cancellationToken);
     }
 }

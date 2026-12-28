@@ -3,9 +3,9 @@ using System.Threading;
 using System.Threading.Tasks;
 using Accord.Domain;
 using Accord.Domain.Model;
+using Accord.Services.Messaging;
 using Accord.Services.Permissions;
 using Accord.Services.Users;
-using MediatR;
 
 namespace Accord.Services.UserHistories;
 
@@ -15,8 +15,9 @@ public sealed record AddUserHistoryRequest(ulong TargetDiscordUserId,
     UserHistoryType Type) 
     : IRequest<ServiceResponse<int>>;
 
+[RegisterTransient]
 internal class AddUserHistoryHandler(AccordContext db,
-    IMediator mediator,
+    IDispatcher dispatcher,
     UserService userService,
     UserPermissionService userPermissionService) 
     : IRequestHandler<AddUserHistoryRequest, ServiceResponse<int>>
@@ -63,7 +64,7 @@ internal class AddUserHistoryHandler(AccordContext db,
 
         if (relayRequest is not null)
         {
-            await mediator.Publish(relayRequest, cancellationToken);
+            await dispatcher.Publish(relayRequest, cancellationToken);
         }
 
         return ServiceResponse.Ok(history.Id);

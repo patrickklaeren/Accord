@@ -1,23 +1,23 @@
 using System.Threading;
 using System.Threading.Tasks;
 using Accord.Domain.Model;
+using Accord.Services.Messaging;
 using Accord.Services.Tags;
 using Accord.Web.DiscordServices;
 using Accord.Web.Models;
-using MediatR;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Accord.Web.Controllers;
 
 [Route("tags")]
-public sealed class TagsController(IMediator mediator, DiscordUserService currentUser) : AccordController(mediator, currentUser)
+public sealed class TagsController(IDispatcher dispatcher, DiscordUserService currentUser) : AccordController(dispatcher, currentUser)
 {
     [HttpGet("")]
     public async Task<IActionResult> Index(string? search, int page, CancellationToken ct)
     {
         var user = await GetPermissionUser(ct);
         var canManage = await HasPermission(user, PermissionType.ManageTags, ct);
-        var tags = await Mediator.Send(new GetTagsRequest(Page: page, Search: search), ct);
+        var tags = await Dispatcher.Send(new GetTagsRequest(Page: page, Search: search), ct);
         return View(new TagsViewModel(tags, canManage));
     }
 
@@ -38,7 +38,7 @@ public sealed class TagsController(IMediator mediator, DiscordUserService curren
         if (!ModelState.IsValid)
             return View(input);
 
-        var result = await Mediator.Send(new AddTagRequest(input.Name.Trim(), input.Content.Trim(), user!), ct);
+        var result = await Dispatcher.Send(new AddTagRequest(input.Name.Trim(), input.Content.Trim(), user!), ct);
         if (result.Failure)
         {
             ModelState.AddModelError(string.Empty, result.ErrorMessage);
@@ -53,7 +53,7 @@ public sealed class TagsController(IMediator mediator, DiscordUserService curren
     {
         if (!await HasPermission(await GetPermissionUser(ct), PermissionType.ManageTags, ct))
             return AccessDenied("You need the Manage Tags permission to edit tags.");
-        var tag = await Mediator.Send(new GetTagByIdRequest(id), ct);
+        var tag = await Dispatcher.Send(new GetTagByIdRequest(id), ct);
         return tag is null ? NotFound() : View(new EditTagViewModel(tag.Id, tag.Name, new TagContentInputModel { Content = tag.Content }, tag.Aliases));
     }
 
@@ -63,12 +63,12 @@ public sealed class TagsController(IMediator mediator, DiscordUserService curren
         var user = await GetPermissionUser(ct);
         if (!await HasPermission(user, PermissionType.ManageTags, ct))
             return AccessDenied("You need the Manage Tags permission to edit tags.");
-        var tag = await Mediator.Send(new GetTagByIdRequest(id), ct);
+        var tag = await Dispatcher.Send(new GetTagByIdRequest(id), ct);
         if (tag is null)
             return NotFound();
         if (ModelState.IsValid)
         {
-            var result = await Mediator.Send(new UpdateTagRequest(id, input.Content, user!), ct);
+            var result = await Dispatcher.Send(new UpdateTagRequest(id, input.Content, user!), ct);
             if (result.Success)
             {
                 TempData["Success"] = "Tag updated.";
@@ -88,7 +88,7 @@ public sealed class TagsController(IMediator mediator, DiscordUserService curren
         if (!ModelState.IsValid)
             return InvalidForm(nameof(Edit), new { id });
 
-        var result = await Mediator.Send(new AddTagAliasRequest(id, input.Name, user!), ct);
+        var result = await Dispatcher.Send(new AddTagAliasRequest(id, input.Name, user!), ct);
         return Saved(result, nameof(Edit), "Alias added.", new { id });
     }
 
@@ -101,7 +101,7 @@ public sealed class TagsController(IMediator mediator, DiscordUserService curren
         if (!ModelState.IsValid)
             return InvalidForm(nameof(Edit), new { id });
 
-        var result = await Mediator.Send(new RenameTagAliasRequest(id, aliasId, input.Name, user!), ct);
+        var result = await Dispatcher.Send(new RenameTagAliasRequest(id, aliasId, input.Name, user!), ct);
         return Saved(result, nameof(Edit), "Alias updated.", new { id });
     }
 
@@ -112,7 +112,7 @@ public sealed class TagsController(IMediator mediator, DiscordUserService curren
         if (!await HasPermission(user, PermissionType.ManageTags, ct))
             return AccessDenied("You need the Manage Tags permission to manage aliases.");
 
-        var result = await Mediator.Send(new RemoveTagAliasRequest(id, aliasId, user!), ct);
+        var result = await Dispatcher.Send(new RemoveTagAliasRequest(id, aliasId, user!), ct);
         return Saved(result, nameof(Edit), "Alias removed.", new { id });
     }
 
@@ -121,7 +121,7 @@ public sealed class TagsController(IMediator mediator, DiscordUserService curren
     {
         if (!await HasPermission(await GetPermissionUser(ct), PermissionType.ManageTags, ct))
             return AccessDenied("You need the Manage Tags permission to delete tags.");
-        var tag = await Mediator.Send(new GetTagByIdRequest(id), ct);
+        var tag = await Dispatcher.Send(new GetTagByIdRequest(id), ct);
         return tag is null ? NotFound() : View(tag);
     }
 
@@ -131,10 +131,10 @@ public sealed class TagsController(IMediator mediator, DiscordUserService curren
         var user = await GetPermissionUser(ct);
         if (!await HasPermission(user, PermissionType.ManageTags, ct))
             return AccessDenied("You need the Manage Tags permission to delete tags.");
-        var tag = await Mediator.Send(new GetTagByIdRequest(id), ct);
+        var tag = await Dispatcher.Send(new GetTagByIdRequest(id), ct);
         if (tag is null)
             return NotFound();
-        var result = await Mediator.Send(new DeleteTagRequest(tag.Name, user!), ct);
+        var result = await Dispatcher.Send(new DeleteTagRequest(tag.Name, user!), ct);
         return Saved(result, nameof(Index), "Tag deleted.");
     }
 }

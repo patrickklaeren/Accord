@@ -9,8 +9,8 @@ using Accord.Bot.Helpers;
 using Accord.Services;
 using Accord.Services.Guilds;
 using Accord.Services.Helpers;
+using Accord.Services.Messaging;
 using LazyCache;
-using MediatR;
 using Remora.Commands.Attributes;
 using Remora.Discord.API.Abstractions.Objects;
 using Remora.Discord.API.Abstractions.Rest;
@@ -25,7 +25,7 @@ namespace Accord.Bot.CommandGroups;
 public sealed class GuildInfoCommandGroup(
     IDiscordRestGuildAPI guildApi,
     DiscordConfiguration configuration,
-    IMediator mediator,
+    IDispatcher dispatcher,
     IAppCache cache,
     ICommandContext commandContext,
     FeedbackService feedbackService) : AccordCommandGroup
@@ -45,7 +45,7 @@ public sealed class GuildInfoCommandGroup(
             return await feedbackService.SendContextualAsync("Could not retrieve guild information via the Discord API. Please try again later.", ct: CancellationToken);
 
         var guild = guildResult.Entity;
-        var participation = await mediator.Send(new GetGuildParticipationRequest(now), CancellationToken);
+        var participation = await dispatcher.Send(new GetGuildParticipationRequest(now), CancellationToken);
         var memberCacheKey = $"GuildInfo/Members/{guildId.Value}";
         var members = await cache.GetOrAddAsync(memberCacheKey,
             () => GetMemberCounts(guildId, CancellationToken), TimeSpan.FromMinutes(5));

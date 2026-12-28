@@ -4,8 +4,8 @@ using System.Threading.Tasks;
 using Accord.Bot.Helpers;
 using Accord.Bot.Infrastructure;
 using Accord.Services;
+using Accord.Services.Messaging;
 using Accord.Services.Users;
-using MediatR;
 using Microsoft.Extensions.Options;
 using Remora.Discord.API.Abstractions.Gateway.Events;
 using Remora.Discord.API.Abstractions.Objects;
@@ -23,11 +23,11 @@ public class ReadyResponder(DiscordGatewayClient discordGatewayClient,
     DiscordCache discordCache, 
     IDiscordRestGuildAPI guildApi, 
     DiscordConfiguration discordConfiguration,
-    IMediator mediator) : IResponder<IReady>
+    IDispatcher dispatcher) : IResponder<IReady>
 {
     public async Task<Result> RespondAsync(IReady gatewayEvent, CancellationToken ct = new())
     {
-        await mediator.Send(new EnsureUserExistsRequest(gatewayEvent.User.ID.Value), ct);
+        await dispatcher.Send(new EnsureUserExistsRequest(gatewayEvent.User.ID.Value), ct);
         await CacheGuild(gatewayEvent.User, ct);
 
         var updateCommand = new UpdatePresence(UserStatus.Online, false, null, [new Activity("for everything", ActivityType.Watching)]);

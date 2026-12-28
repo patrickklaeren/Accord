@@ -3,9 +3,9 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using Accord.Bot.Helpers;
+using Accord.Services.Messaging;
 using Accord.Services.Tags;
 using Humanizer;
-using MediatR;
 using Remora.Commands.Attributes;
 using Remora.Discord.API.Abstractions.Objects;
 using Remora.Discord.API.Abstractions.Rest;
@@ -19,7 +19,7 @@ namespace Accord.Bot.CommandGroups;
 
 [Group("tag")]
 public class TagCommandGroup(ICommandContext commandContext,
-    IMediator mediator,
+    IDispatcher dispatcher,
     PermissionUserFactory permissionUserFactory,
     FeedbackService feedbackService,
     IDiscordRestInteractionAPI interactionApi) : AccordCommandGroup
@@ -79,7 +79,7 @@ public class TagCommandGroup(ICommandContext commandContext,
             return Result.FromSuccess();
         }
 
-        var tag = await mediator.Send(new GetTagRequest(name));
+        var tag = await dispatcher.Send(new GetTagRequest(name));
 
         if (tag is null)
         {
@@ -127,7 +127,7 @@ public class TagCommandGroup(ICommandContext commandContext,
     {
         var user = await commandContext.ToPermissionUser(permissionUserFactory);
 
-        var response = await mediator.Send(new DeleteTagRequest(name, user));
+        var response = await dispatcher.Send(new DeleteTagRequest(name, user));
 
         await response.GetAction(
             async () => await feedbackService.SendContextualAsync($"Tag `{name}` deleted"),
@@ -141,7 +141,7 @@ public class TagCommandGroup(ICommandContext commandContext,
     {
         var user = await commandContext.ToPermissionUser(permissionUserFactory);
 
-        var response = await mediator.Send(new AddAliasRequest(name, newAlias, user));
+        var response = await dispatcher.Send(new AddAliasRequest(name, newAlias, user));
 
         await response.GetAction(
             async () => await feedbackService.SendContextualAsync($"Alias `{newAlias}` added to `{name}`"),
@@ -155,7 +155,7 @@ public class TagCommandGroup(ICommandContext commandContext,
     {
         var user = await commandContext.ToPermissionUser(permissionUserFactory);
 
-        var response = await mediator.Send(new DeleteAliasRequest(name, user));
+        var response = await dispatcher.Send(new DeleteAliasRequest(name, user));
 
         await response.GetAction(
             async () => await feedbackService.SendContextualAsync($"Alias `{name}` deleted"),
@@ -167,7 +167,7 @@ public class TagCommandGroup(ICommandContext commandContext,
     [Command("search"), Description("Search for tags")]
     public async Task<IResult> SearchTags(string searchTerm)
     {
-        var results = await mediator.Send(new SearchTagsRequest(searchTerm));
+        var results = await dispatcher.Send(new SearchTagsRequest(searchTerm));
 
         if (results.Count == 0)
         {
@@ -192,7 +192,7 @@ public class TagCommandGroup(ICommandContext commandContext,
     [Command("info"), Description("Get tag information")]
     public async Task<IResult> TagInfo(string name)
     {
-        var tag = await mediator.Send(new GetTagRequest(name));
+        var tag = await dispatcher.Send(new GetTagRequest(name));
 
         if (tag is null)
         {

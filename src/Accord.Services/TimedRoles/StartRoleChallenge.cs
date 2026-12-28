@@ -1,6 +1,6 @@
 using System.Threading;
 using System.Threading.Tasks;
-using MediatR;
+using Accord.Services.Messaging;
 
 namespace Accord.Services.TimedRoles;
 
@@ -8,6 +8,7 @@ public sealed record RoleChallenge(ulong DiscordRoleId, string Keyword);
 
 public sealed record StartRoleChallengeRequest(ulong DiscordRoleId) : IRequest<ServiceResponse<RoleChallenge>>;
 
+[RegisterTransient]
 public class StartRoleChallengeHandler(TimedRoleService timedRoleService)
     : IRequestHandler<StartRoleChallengeRequest, ServiceResponse<RoleChallenge>>
 {

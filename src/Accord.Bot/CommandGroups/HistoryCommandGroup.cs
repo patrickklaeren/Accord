@@ -5,10 +5,10 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using Accord.Bot.Helpers;
+using Accord.Services.Messaging;
 using Accord.Services.UserBotMessages;
 using Accord.Services.UserHistories;
 using Humanizer;
-using MediatR;
 using Remora.Commands.Attributes;
 using Remora.Discord.API.Abstractions.Objects;
 using Remora.Discord.API.Objects;
@@ -24,7 +24,7 @@ namespace Accord.Bot.CommandGroups;
 [Group("history")]
 public class HistoryCommandGroup(ICommandContext commandContext, 
     PermissionUserFactory permissionUserFactory,
-    IMediator mediator, 
+    IDispatcher dispatcher,
     FeedbackService feedbackService,
     ThumbnailHelper thumbnailHelper) 
     : AccordCommandGroup
@@ -32,7 +32,7 @@ public class HistoryCommandGroup(ICommandContext commandContext,
     [Command("get"), Description("Get a single history record")]
     public async Task<IResult> Get(int noteId)
     {
-        var history = await mediator.Send(new GetUserHistoryRequest(noteId));
+        var history = await dispatcher.Send(new GetUserHistoryRequest(noteId));
 
         if (history is null)
         {
@@ -63,7 +63,7 @@ public class HistoryCommandGroup(ICommandContext commandContext,
     {
         var user = await commandContext.ToPermissionUser(permissionUserFactory);
 
-        var response = await mediator.Send(new DeleteUserHistoryRequest(noteId, user));
+        var response = await dispatcher.Send(new DeleteUserHistoryRequest(noteId, user));
 
         await response.GetAction(
             async () => await feedbackService.SendContextualAsync($"Note #{noteId:0000} removed from history"),
@@ -76,7 +76,7 @@ public class HistoryCommandGroup(ICommandContext commandContext,
     [Command("list"), Description("List all history for a user")]
     public async Task<IResult> List(IUser user)
     {
-        var response = await mediator.Send(new GetUserHistoriesRequest(user.ID.Value));
+        var response = await dispatcher.Send(new GetUserHistoriesRequest(user.ID.Value));
 
         if (!response.Any())
         {
@@ -105,7 +105,7 @@ public class HistoryCommandGroup(ICommandContext commandContext,
 
         if (message.IsSuccess)
         {
-            await mediator.Publish(new AddUserBotMessageRequest(message.Entity.ID.Value,
+            await dispatcher.Publish(new AddUserBotMessageRequest(message.Entity.ID.Value,
                 message.Entity.ChannelID.Value, proxy.UserId.Value));
         }
 

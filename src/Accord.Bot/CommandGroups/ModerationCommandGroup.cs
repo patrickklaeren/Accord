@@ -4,8 +4,8 @@ using System.Threading.Tasks;
 using Accord.Bot.Extensions;
 using Accord.Bot.Helpers;
 using Accord.Domain.Model;
+using Accord.Services.Messaging;
 using Accord.Services.UserHistories;
-using MediatR;
 using Remora.Commands.Attributes;
 using Remora.Discord.API.Abstractions.Objects;
 using Remora.Discord.API.Abstractions.Rest;
@@ -23,7 +23,7 @@ namespace Accord.Bot.CommandGroups;
 public class NoteCommandGroup(ICommandContext commandContext,
     IDiscordRestChannelAPI channelApi,
     PermissionUserFactory permissionUserFactory,
-    IMediator mediator, 
+    IDispatcher dispatcher,
     FeedbackService feedbackService) 
     : AccordCommandGroup
 {
@@ -33,7 +33,7 @@ public class NoteCommandGroup(ICommandContext commandContext,
         var actingUser = await commandContext.ToPermissionUser(permissionUserFactory);
         var sanitized = content.SanitiseDiscordContent();
 
-        var response = await mediator.Send(new AddUserHistoryRequest(
+        var response = await dispatcher.Send(new AddUserHistoryRequest(
             user.ID.Value,
             actingUser,
             sanitized,
@@ -60,7 +60,7 @@ public class NoteCommandGroup(ICommandContext commandContext,
         var actingUser = await commandContext.ToPermissionUser(permissionUserFactory);
         var sanitized = content.SanitiseDiscordContent();
 
-        var response = await mediator.Send(new AddUserHistoryRequest(
+        var response = await dispatcher.Send(new AddUserHistoryRequest(
             user.ID.Value,
             actingUser,
             sanitized,
