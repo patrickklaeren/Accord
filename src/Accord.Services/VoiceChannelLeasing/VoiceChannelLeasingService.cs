@@ -9,6 +9,8 @@ using Accord.Services.Messaging;
 using Accord.Services.Permissions;
 using Accord.Services.Users;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Logging;
+using Npgsql;
 
 namespace Accord.Services.VoiceChannelLeasing;
 
@@ -16,7 +18,8 @@ namespace Accord.Services.VoiceChannelLeasing;
 public class VoiceChannelLeasingService(AccordContext db,
     UserService userService,
     UserPermissionService userPermissionService,
-    IDispatcher dispatcher)
+    IDispatcher dispatcher,
+    ILogger<VoiceChannelLeasingService> logger)
 {
     public const int MIN_USER_LIMIT = 2;
     public const int MAX_USER_LIMIT = 99;
@@ -43,104 +46,122 @@ public class VoiceChannelLeasingService(AccordContext db,
             return ServiceResponse.Fail<VoiceChannelLeaseDto>($"The maximum number of users must be between {MIN_USER_LIMIT} and {MAX_USER_LIMIT}");
         }
 
-        var hasExistingLease = await db.VoiceChannelLeases
-            .Where(x => x.ClosedDateTime == null)
-            .Where(x => x.OwnerUserId == forUser.DiscordUserId)
-            .AnyAsync(cancellationToken);
-
-        if (hasExistingLease)
-        {
-            return ServiceResponse.Fail<VoiceChannelLeaseDto>("You already have an active leased voice channel");
-        }
-
-        var trimmedName = channelName.Trim();
-
         await userService.EnsureUserExists(forUser.DiscordUserId, cancellationToken);
 
-        var createResponse = await dispatcher.Send(
-            new CreateLeasedVoiceChannelRequest(discordGuildId, trimmedName, maxUsers),
-            cancellationToken);
-
-        if (createResponse.Failure)
-        {
-            return ServiceResponse.Fail<VoiceChannelLeaseDto>(createResponse.ErrorMessage);
-        }
-
+        // Reserve the owner's lease before calling Discord. The transaction keeps
+        // the unfinished row invisible to cleanup and rolls back if creation fails.
+        await using var transaction = await db.Database.BeginTransactionAsync(cancellationToken);
         var lease = new VoiceChannelLease
         {
             OwnerUserId = forUser.DiscordUserId,
             DiscordGuildId = discordGuildId,
-            DiscordCategoryId = createResponse.Value!.ParentCategoryId ?? 0,
-            DiscordChannelId = createResponse.Value.ChannelId,
-            ChannelName = trimmedName,
+            ChannelName = channelName.Trim(),
             MaxUsers = maxUsers,
             CreatedDateTime = DateTimeOffset.UtcNow,
         };
-
         db.VoiceChannelLeases.Add(lease);
-        await db.SaveChangesAsync(cancellationToken);
+
+        try
+        {
+            await db.SaveChangesAsync(cancellationToken);
+        }
+        catch (DbUpdateException ex) when (ex.InnerException is PostgresException
+            { SqlState: PostgresErrorCodes.UniqueViolation, ConstraintName: "IX_VoiceChannelLeases_OwnerUserId" })
+        {
+            // Only the unsaved reservation is tracked here. The existing lease belongs to another request.
+            db.VoiceChannelLeases.Remove(lease);
+            return ServiceResponse.Fail<VoiceChannelLeaseDto>("You already have an active leased voice channel");
+        }
+
+        var created = await dispatcher.Send(
+            new CreateLeasedVoiceChannelRequest(discordGuildId, lease.OwnerUserId, lease.ChannelName, maxUsers),
+            cancellationToken);
+
+        if (created.Failure)
+            return ServiceResponse.Fail<VoiceChannelLeaseDto>(created.ErrorMessage);
+
+        lease.DiscordChannelId = created.Value!.ChannelId;
+        lease.DiscordCategoryId = created.Value.ParentCategoryId ?? 0;
+        lease.CreatedDateTime = DateTimeOffset.UtcNow;
+
+        try
+        {
+            await db.SaveChangesAsync(cancellationToken);
+            await transaction.CommitAsync(cancellationToken);
+        }
+        catch
+        {
+            await RemoveUnrecordedChannel(lease.DiscordChannelId);
+            throw;
+        }
 
         return ServiceResponse.Ok(ToDto(lease));
+    }
+
+    private async Task RemoveUnrecordedChannel(ulong channelId)
+    {
+        // The command may already have been cancelled when persistence failed.
+        using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(15));
+        try
+        {
+            var result = await dispatcher.Send(
+                new DeleteLeasedVoiceChannelRequest(channelId, OnlyIfEmpty: false), timeout.Token);
+            if (result.Failure)
+                logger.LogError("Failed to remove unrecorded voice channel {ChannelId}: {Error}", channelId, result.ErrorMessage);
+        }
+        catch (Exception ex)
+        {
+            logger.LogError(ex, "Failed to remove unrecorded voice channel {ChannelId}", channelId);
+        }
     }
 
     public async Task<ServiceResponse<VoiceChannelLeaseDto>> DisbandOwnedChannel(
         PermissionUser forUser,
         CancellationToken cancellationToken)
     {
-        var lease = await db.VoiceChannelLeases
-            .Where(x => x.ClosedDateTime == null)
-            .FirstOrDefaultAsync(x => x.OwnerUserId == forUser.DiscordUserId, cancellationToken);
+        var lease = await db.VoiceChannelLeases.AsNoTracking()
+            .SingleOrDefaultAsync(x => x.OwnerUserId == forUser.DiscordUserId, cancellationToken);
 
         if (lease is null)
-        {
             return ServiceResponse.Fail<VoiceChannelLeaseDto>("You do not have an active leased voice channel");
-        }
 
-        var dto = ToDto(lease);
-        await CloseInternal(lease, forUser.DiscordUserId, cancellationToken);
-
-        return ServiceResponse.Ok(dto);
+        var result = await CloseLease(lease, onlyIfEmpty: false, cancellationToken);
+        return result.Success
+            ? ServiceResponse.Ok(ToDto(lease))
+            : ServiceResponse.Fail<VoiceChannelLeaseDto>(result.ErrorMessage);
     }
 
     public async Task<IReadOnlyList<VoiceChannelLeaseDto>> GetActiveLeases(CancellationToken cancellationToken)
     {
-        var leases = await db.VoiceChannelLeases
-            .Where(x => x.ClosedDateTime == null)
+        return await db.VoiceChannelLeases
+            .Select(x => new VoiceChannelLeaseDto(x.Id, x.DiscordChannelId, x.ChannelName, x.CreatedDateTime))
             .ToListAsync(cancellationToken);
-
-        return leases.Select(ToDto).ToList();
     }
 
-    public async Task<ServiceResponse> CloseLease(
-        int leaseId,
-        ulong? closedByUserId,
-        CancellationToken cancellationToken)
+    public async Task<ServiceResponse> CloseEmptyLease(int leaseId, CancellationToken cancellationToken)
     {
-        var lease = await db.VoiceChannelLeases
-            .Where(x => x.ClosedDateTime == null)
-            .FirstOrDefaultAsync(x => x.Id == leaseId, cancellationToken);
+        var lease = await db.VoiceChannelLeases.AsNoTracking()
+            .SingleOrDefaultAsync(x => x.Id == leaseId, cancellationToken);
 
-        if (lease is null)
-        {
-            return ServiceResponse.Ok(); // we are returning OK even tho it's null cuz something else might have closed/removed the lease ~ Theos
-        }
-
-        await CloseInternal(lease, closedByUserId, cancellationToken);
-
-        return ServiceResponse.Ok();
+        return lease is null
+            ? ServiceResponse.Ok()
+            : await CloseLease(lease, onlyIfEmpty: true, cancellationToken);
     }
 
-    private async Task CloseInternal(
+    private async Task<ServiceResponse> CloseLease(
         VoiceChannelLease lease,
-        ulong? closedByUserId,
+        bool onlyIfEmpty,
         CancellationToken cancellationToken)
     {
-        await dispatcher.Send(new DeleteLeasedVoiceChannelRequest(lease.DiscordChannelId), cancellationToken);
+        var result = await dispatcher.Send(
+            new DeleteLeasedVoiceChannelRequest(lease.DiscordChannelId, onlyIfEmpty), cancellationToken);
 
-        lease.ClosedDateTime = DateTimeOffset.UtcNow;
-        lease.ClosedByUserId = closedByUserId;
+        if (result.Failure)
+            return result;
 
-        await db.SaveChangesAsync(cancellationToken);
+        // Disband and cleanup may race. Never delete a replacement lease for this owner.
+        await db.VoiceChannelLeases.Where(x => x.Id == lease.Id).ExecuteDeleteAsync(cancellationToken);
+        return ServiceResponse.Ok();
     }
 
     private static VoiceChannelLeaseDto ToDto(VoiceChannelLease lease)

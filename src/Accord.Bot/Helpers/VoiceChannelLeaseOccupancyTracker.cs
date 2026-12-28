@@ -1,78 +1,74 @@
-using System.Collections.Concurrent;
 using System.Collections.Generic;
+using System.Threading;
 
 namespace Accord.Bot.Helpers;
 
 [RegisterSingleton]
-public class VoiceChannelLeaseOccupancyTracker
+public sealed class VoiceChannelLeaseOccupancyTracker
 {
-    private sealed class ChannelState
+    private readonly Lock _gate = new();
+    private readonly Dictionary<ulong, ulong> _channelByUser = [];
+    private readonly HashSet<ulong> _occupiedSinceSeed = [];
+    private bool _seeded;
+
+    public bool IsReady
     {
-        public ConcurrentDictionary<ulong, byte> Occupants { get; } = new(); // there is no such thing as ConcurrentHashSet so as a workaround I just did a Dictionary and we ignore the value ~ Theos
-        public volatile bool HasEverBeenOccupied;
+        get
+        {
+            lock (_gate)
+                return _seeded;
+        }
     }
 
-    private readonly ConcurrentDictionary<ulong, ChannelState> _channels = new();
-
-    public bool HasSeeded { get; private set; }
-
-    public void StartTracking(ulong channelId)
+    public void Invalidate()
     {
-        _channels.TryAdd(channelId, new ChannelState());
+        lock (_gate)
+            _seeded = false;
     }
 
-    public void StopTracking(ulong channelId)
+    public void Seed(IEnumerable<(ulong UserId, ulong ChannelId)> occupants)
     {
-        _channels.TryRemove(channelId, out _);
+        lock (_gate)
+        {
+            _seeded = false;
+            _channelByUser.Clear();
+            _occupiedSinceSeed.Clear();
+            foreach (var (userId, channelId) in occupants)
+            {
+                _channelByUser[userId] = channelId;
+                _occupiedSinceSeed.Add(channelId);
+            }
+            _seeded = true;
+        }
     }
 
+    // Track the guild, including joins received before a newly created lease is saved.
     public void ApplyVoiceState(ulong userId, ulong? channelId)
     {
-        foreach (var (trackedChannelId, state) in _channels)
+        lock (_gate)
         {
-            if (channelId != trackedChannelId)
+            if (channelId is { } id)
             {
-                state.Occupants.TryRemove(userId, out _);
+                _channelByUser[userId] = id;
+                _occupiedSinceSeed.Add(id);
+            }
+            else
+            {
+                _channelByUser.Remove(userId);
             }
         }
-
-        if (channelId is not (null or 0)
-            && _channels.TryGetValue(channelId.Value, out var target))
-        {
-            target.Occupants[userId] = 0;
-            target.HasEverBeenOccupied = true;
-        }
     }
 
-    public void Seed(IEnumerable<ulong> leasedChannelIds, IEnumerable<(ulong UserId, ulong? ChannelId)> voiceStates)
+    public bool CanDelete(ulong channelId, bool requirePreviousOccupant = false)
     {
-        _channels.Clear();
-
-        foreach (var channelId in leasedChannelIds)
-        {
-            _channels.TryAdd(channelId, new ChannelState());
-        }
-
-        foreach (var (userId, channelId) in voiceStates)
-        {
-            if (channelId is not (null or 0)
-                && _channels.TryGetValue(channelId.Value, out var state))
-            {
-                state.Occupants[userId] = 0;
-                state.HasEverBeenOccupied = true;
-            }
-        }
-
-        HasSeeded = true;
+        lock (_gate)
+            return _seeded && !_channelByUser.ContainsValue(channelId)
+                && (!requirePreviousOccupant || _occupiedSinceSeed.Contains(channelId));
     }
 
-    public bool IsChannelEmpty(ulong channelId)
+    public void Forget(ulong channelId)
     {
-        return _channels.TryGetValue(channelId, out var state) && state.Occupants.IsEmpty;
-    }
-
-    public bool HasEverBeenOccupied(ulong channelId)
-    {
-        return _channels.TryGetValue(channelId, out var state) && state.HasEverBeenOccupied;
+        lock (_gate)
+            _occupiedSinceSeed.Remove(channelId);
     }
 }

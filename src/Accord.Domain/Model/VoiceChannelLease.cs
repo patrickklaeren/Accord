@@ -1,14 +1,14 @@
 ﻿using System;
-using System.ComponentModel.DataAnnotations.Schema;
+using Microsoft.EntityFrameworkCore;
 
 namespace Accord.Domain.Model;
 
+[Index(nameof(OwnerUserId), IsUnique = true)]
 public class VoiceChannelLease
 {
     public int Id { get; set; }
 
     public ulong OwnerUserId { get; set; }
-    [InverseProperty(nameof(User.VoiceChannelLeasesOwned))]
     public User? OwnerUser { get; set; }
 
     public ulong DiscordGuildId { get; set; }
@@ -18,9 +18,4 @@ public class VoiceChannelLease
     public int? MaxUsers { get; set; }
 
     public DateTimeOffset CreatedDateTime { get; set; }
-    public DateTimeOffset? ClosedDateTime { get; set; }
-
-    public ulong? ClosedByUserId { get; set; }
-    [InverseProperty(nameof(User.VoiceChannelLeasesClosedByUser))]
-    public User? ClosedByUser { get; set; }
 }

@@ -1,55 +1,55 @@
 using System.Collections.Generic;
-using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 using Accord.Bot.Helpers;
 using Accord.Services;
-using Accord.Services.Messaging;
-using Accord.Services.VoiceChannelLeasing;
 using Remora.Discord.API.Abstractions.Gateway.Events;
+using Remora.Discord.API.Abstractions.Objects;
 using Remora.Discord.Gateway.Responders;
 using Remora.Results;
 
 namespace Accord.Bot.Responders;
 
-public class VoiceChannelLeaseSeedResponder(
+public sealed class VoiceChannelLeaseSeedResponder(
     VoiceChannelLeaseOccupancyTracker occupancyTracker,
-    DiscordConfiguration discordConfiguration,
-    IDispatcher dispatcher) : IResponder<IGuildCreate>
+    DiscordConfiguration discordConfiguration)
+    : IResponder<IGuildCreate>, IResponder<IGuildDelete>, IResponder<IReady>
 {
-    public async Task<Result> RespondAsync(IGuildCreate gatewayEvent, CancellationToken ct = new CancellationToken())
+    public Task<Result> RespondAsync(IReady gatewayEvent, CancellationToken ct = default)
     {
-        if (!gatewayEvent.Guild.IsT0)
-            return Result.FromSuccess();
+        occupancyTracker.Invalidate();
+        return Task.FromResult(Result.FromSuccess());
+    }
 
-        var guild = gatewayEvent.Guild.AsT0;
+    public Task<Result> RespondAsync(IGuildDelete gatewayEvent, CancellationToken ct = default)
+    {
+        if (gatewayEvent.ID.Value == discordConfiguration.GuildId)
+            occupancyTracker.Invalidate();
 
-        if (guild.ID.Value != discordConfiguration.GuildId)
-            return Result.FromSuccess();
+        return Task.FromResult(Result.FromSuccess());
+    }
 
-        var activeLeases = await dispatcher.Send(new GetActiveVoiceChannelLeasesRequest(), ct);
-        var leasedChannelIds = activeLeases.Select(x => x.DiscordChannelId).ToList();
+    public Task<Result> RespondAsync(IGuildCreate gatewayEvent, CancellationToken ct = default)
+    {
+        if (gatewayEvent.Guild.IsT1 && gatewayEvent.Guild.AsT1.ID.Value == discordConfiguration.GuildId)
+            occupancyTracker.Invalidate();
+        else if (gatewayEvent.Guild.IsT0 && gatewayEvent.Guild.AsT0.ID.Value == discordConfiguration.GuildId)
+            occupancyTracker.Seed(GetOccupants(gatewayEvent.Guild.AsT0.VoiceStates));
 
-        var voiceStates = new List<(ulong UserId, ulong? ChannelId)>();
+        return Task.FromResult(Result.FromSuccess());
+    }
 
-        foreach (var voiceState in guild.VoiceStates)
+    private static IEnumerable<(ulong UserId, ulong ChannelId)> GetOccupants(IEnumerable<IPartialVoiceState> states)
+    {
+        foreach (var state in states)
         {
-            if (!voiceState.UserID.HasValue)
+            if (!state.UserID.HasValue || !state.ChannelID.HasValue || state.ChannelID.Value is not { } channel)
                 continue;
 
-            if (voiceState.Member.HasValue
-                && voiceState.Member.Value.User.HasValue
-                && voiceState.Member.Value.User.Value.IsBot.HasValue
-                && voiceState.Member.Value.User.Value.IsBot.Value)
+            if (state.Member.HasValue && state.Member.Value.User.HasValue && state.Member.Value.User.Value.IsBot == true)
                 continue;
 
-            var channelId = voiceState.ChannelID.HasValue ? voiceState.ChannelID.Value?.Value : null;
-
-            voiceStates.Add((voiceState.UserID.Value.Value, channelId));
+            yield return (state.UserID.Value.Value, channel.Value);
         }
-
-        occupancyTracker.Seed(leasedChannelIds, voiceStates);
-
-        return Result.FromSuccess();
     }
 }

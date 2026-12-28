@@ -37,5 +37,4 @@ public class User
     public ICollection<PromotionCampaignVote> PromotionCampaignsVotes { get; set; } = new HashSet<PromotionCampaignVote>();
 
     public ICollection<VoiceChannelLease> VoiceChannelLeasesOwned { get; set; } = new HashSet<VoiceChannelLease>();
-    public ICollection<VoiceChannelLease> VoiceChannelLeasesClosedByUser { get; set; } = new HashSet<VoiceChannelLease>();
 }

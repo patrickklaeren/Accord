@@ -12,18 +12,20 @@ using Remora.Results;
 namespace Accord.Bot.Responders;
 
 public class VoiceStateResponder(CoreEventQueue eventQueue,
+    DiscordConfiguration configuration,
     VoiceChannelLeaseOccupancyTracker occupancyTracker) : IResponder<IVoiceStateUpdate>
 {
     public async Task<Result> RespondAsync(IVoiceStateUpdate gatewayEvent, CancellationToken ct = new CancellationToken())
     {
-        if (!gatewayEvent.Member.HasValue
-            || !gatewayEvent.Member.Value.User.HasValue)
+        if (!gatewayEvent.GuildID.HasValue || gatewayEvent.GuildID.Value.Value != configuration.GuildId)
             return Result.FromSuccess();
 
-        if (gatewayEvent.Member.Value.User.Value.IsBot == true)
-            return Result.FromSuccess();
+        var hasUser = gatewayEvent.Member.HasValue && gatewayEvent.Member.Value.User.HasValue;
+        var isBot = hasUser && gatewayEvent.Member.Value.User.Value.IsBot == true;
+        occupancyTracker.ApplyVoiceState(gatewayEvent.UserID.Value, isBot ? null : gatewayEvent.ChannelID?.Value);
 
-        occupancyTracker.ApplyVoiceState(gatewayEvent.UserID.Value, gatewayEvent.ChannelID?.Value);
+        if (!hasUser || isBot)
+            return Result.FromSuccess();
 
         IRequest type = gatewayEvent.ChannelID.HasValue
             ? new StartVoiceSessionRequest(gatewayEvent.GuildID.Value.Value,
